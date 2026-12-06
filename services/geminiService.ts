@@ -24,7 +24,7 @@ export const generateStudyPlan = async (request: ConsultationRequest) => {
     CORE VALUES (Must be integrated into the study plan):
     - Academic Excellence & Technical Mastery.
     - Character Building (Responsibility & Discipline).
-    - Fear of God (including Bible study twice a month).
+    - Positive Study Habits & Integrity (accountability, focus, and leadership).
     
     Additional context: ${request.description}.
     

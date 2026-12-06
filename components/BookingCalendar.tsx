@@ -95,7 +95,7 @@ const BookingCalendar: React.FC<{ onBack: () => void }> = ({ onBack }) => {
           onClick={onBack}
           className="w-full py-5 bg-slate-900 text-white rounded-2xl font-extrabold uppercase tracking-widest text-sm shadow-xl hover:bg-indigo-600 hover:-translate-y-1 transition-all duration-300"
         >
-          Return to Dashboard
+          Back to Homepage
         </button>
       </div>
     );
@@ -112,7 +112,7 @@ const BookingCalendar: React.FC<{ onBack: () => void }> = ({ onBack }) => {
           <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
           </svg>
-          Return to Dashboard
+          Back to Homepage
         </button>
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight mb-8 leading-[1.1]">
           Book Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-blue-500">Direct Consultation</span>

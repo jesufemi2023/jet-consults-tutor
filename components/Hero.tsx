@@ -153,8 +153,8 @@ const Hero: React.FC<{ onStart: () => void; onStories: () => void }> = ({ onStar
                 <div className="w-5 h-5 bg-emerald-600 rounded-full"></div>
               </div>
               <div>
-                <h4 className="font-bold text-slate-900 text-sm">Faith & Character</h4>
-                <p className="text-slate-500 text-xs mt-1">Fear of God, responsibility, and bi-monthly Bible study.</p>
+                <h4 className="font-bold text-slate-900 text-sm">Discipline & Character</h4>
+                <p className="text-slate-500 text-xs mt-1">Building responsibility, self-discipline, and strong study habits.</p>
               </div>
             </div>
           </motion.div>

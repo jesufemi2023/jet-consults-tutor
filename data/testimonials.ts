@@ -44,7 +44,7 @@ export const testimonials: Testimonial[] = [
     improvement: "Foundational Gap Closed",
     videoUrl: "https://www.youtube.com/shorts/CG7AeHG7MPs",
     videoPoster: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80",
-    characterFocus: "Academic Confidence, Godly character"
+    characterFocus: "Academic Confidence & Strong Character"
   },
   {
     id: "3",
@@ -65,6 +65,6 @@ export const testimonials: Testimonial[] = [
     improvement: "B to A+",
     videoUrl: "https://www.youtube.com/shorts/ewqOsjcmeEc",
     videoPoster: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80",
-    characterFocus: "Hard Work, Persistence, Academy excellence, Godly morale"
+    characterFocus: "Hard Work, Persistence, Academic Excellence & Discipline"
   }
 ];

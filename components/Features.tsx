@@ -14,7 +14,7 @@ const features = [
   },
   {
     title: "Values & Character",
-    description: "Our aim is to raise responsible, disciplined, and God-fearing individuals who are ready to make a positive impact on society.",
+    description: "Our aim is to raise responsible, disciplined, and principled individuals who are ready to make a positive impact on society.",
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
@@ -43,8 +43,8 @@ const features = [
     color: "bg-teal-600"
   },
   {
-    title: "Spiritual Growth",
-    description: "One of our core values is instilling the fear of God. We conduct character-focused Bible study sessions twice a month to build moral foundation alongside academic excellence.",
+    title: "Character & Discipline",
+    description: "One of our core values is building strong personal character. We mentor students in accountability, focus, and consistent study habits alongside academic excellence.",
     icon: (
       <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
         <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
@@ -54,7 +54,7 @@ const features = [
   },
   {
     title: "Result-Oriented Guarantee",
-    description: "If an assigned teacher isn't performing, parents can request an immediate replacement. However, we rarely face such issues, as our professional teachers are highly disciplined, well-mannered, and possess the fear of God.",
+    description: "If an assigned teacher isn't performing, parents can request an immediate replacement. However, we rarely face such issues, as our professional teachers are highly disciplined, well-mannered, and committed to high ethical standards.",
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />

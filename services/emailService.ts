@@ -15,14 +15,14 @@ export interface RegistrationEmailPayload {
 }
 
 export const sendRegistrationEmail = async (data: RegistrationEmailPayload) => {
-  const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-  const adminTemplateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID_REGISTER;
-  const parentTemplateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID_PARENT_CONFIRM;
-  const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-  const adminEmail = CONTACT.email;
+  const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim();
+  const adminTemplateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID_REGISTER?.trim();
+  const parentTemplateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID_PARENT_CONFIRM?.trim();
+  const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim();
+  const adminEmail = CONTACT.email.trim();
 
   if (!serviceId || !publicKey) {
-    console.warn("EmailJS credentials are not configured in environment variables.");
+    console.warn("EmailJS credentials are not configured in environment variables (missing VITE_EMAILJS_SERVICE_ID or VITE_EMAILJS_PUBLIC_KEY).");
     return false;
   }
 
@@ -50,12 +50,14 @@ export const sendRegistrationEmail = async (data: RegistrationEmailPayload) => {
           whatsapp_link: `https://wa.me/${CONTACT.whatsappNumber}`,
           reply_to: data.parentEmail,
         },
-        publicKey
+        { publicKey }
       );
       adminSent = true;
-    } catch (error) {
-      console.error("Failed to send admin registration notification:", error);
+    } catch (error: any) {
+      console.error("Failed to send registration email:", error?.status, error?.text || error);
     }
+  } else {
+    console.warn("VITE_EMAILJS_TEMPLATE_ID_REGISTER is not set.");
   }
 
   if (parentTemplateId && data.parentEmail) {
@@ -76,10 +78,10 @@ export const sendRegistrationEmail = async (data: RegistrationEmailPayload) => {
           whatsapp_link: `https://wa.me/${CONTACT.whatsappNumber}`,
           reply_to: adminEmail,
         },
-        publicKey
+        { publicKey }
       );
-    } catch (error) {
-      console.error("Failed to send parent confirmation email:", error);
+    } catch (error: any) {
+      console.error("Failed to send parent confirmation email:", error?.status, error?.text || error);
     }
   }
 
@@ -93,10 +95,10 @@ export const sendBookingEmail = async (data: {
   date: string;
   time: string;
 }) => {
-  const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-  const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID_BOOKING;
-  const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-  const adminEmail = import.meta.env.VITE_ADMIN_EMAIL || 'consultsjet@gmail.com';
+  const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim();
+  const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID_BOOKING?.trim();
+  const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim();
+  const adminEmail = CONTACT.email.trim();
 
   if (!serviceId || !templateId || !publicKey) {
     console.warn("EmailJS credentials are not configured in environment variables.");
@@ -116,11 +118,11 @@ export const sendBookingEmail = async (data: {
         booking_time: data.time,
         reply_to: data.email,
       },
-      publicKey
+      { publicKey }
     );
     return true;
-  } catch (error) {
-    console.error("Failed to send booking email:", error);
+  } catch (error: any) {
+    console.error("Failed to send booking email:", error?.status, error?.text || error);
     return false;
   }
 };

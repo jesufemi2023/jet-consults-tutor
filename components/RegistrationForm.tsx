@@ -427,7 +427,7 @@ const RegistrationForm: React.FC<{ onBack: () => void }> = ({ onBack }) => {
           <div className="space-y-10 animate-in slide-in-from-right-8 duration-500 relative z-10">
             <div>
               <h3 className="text-3xl font-extrabold text-slate-900 mb-3 tracking-tight">Holistic Development</h3>
-              <p className="text-lg text-slate-500 font-medium">Our mission includes building responsible, disciplined, and God-fearing individuals.</p>
+              <p className="text-lg text-slate-500 font-medium">Our mission includes building responsible, disciplined, and confident individuals.</p>
             </div>
             <div className="space-y-6">
               <div className="space-y-3">
@@ -436,7 +436,7 @@ const RegistrationForm: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                   value={characterFocus}
                   onChange={(e) => setCharacterFocus(e.target.value)}
                   className="w-full px-6 py-5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all font-medium text-slate-900 placeholder-slate-400 h-40 resize-none"
-                  placeholder="E.g. Building discipline in homework, responsibility, confidence, and spiritual growth..."
+                  placeholder="E.g. Building discipline in homework, responsibility, focus, and confidence..."
                 ></textarea>
               </div>
               <div className="p-8 bg-indigo-50 rounded-3xl border border-indigo-100 flex items-start space-x-5">
@@ -446,7 +446,7 @@ const RegistrationForm: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                 <div>
                   <h4 className="text-indigo-900 font-extrabold text-sm uppercase tracking-widest mb-2">Our Core Values</h4>
                   <p className="text-base text-indigo-700 leading-relaxed font-medium">
-                    We prioritize 1-on-1 mentorship (and small peer groups up to 4 students) alongside character-building Bible study sessions twice a month.
+                    We prioritize 1-on-1 mentorship (and small peer groups up to 4 students) focused on academic mastery, self-discipline, and strong personal character.
                   </p>
                 </div>
               </div>

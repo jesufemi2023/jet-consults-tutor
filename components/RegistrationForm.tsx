@@ -1,7 +1,8 @@
-
 import React, { useState } from 'react';
 import { supabase } from '../services/supabase';
 import { sendRegistrationEmail } from '../services/emailService';
+import { CONTACT } from '../constants';
+import { Phone, Mail, CheckCircle2, ArrowRight } from 'lucide-react';
 
 const SUBJECT_PRICES: Record<string, number> = {
   'Reading & Writing (Ages 4-8)': 100,
@@ -23,17 +24,37 @@ const SUBJECT_OLD_PRICES: Record<string, number> = {
   'Coding': 150,
 };
 
+const COUNTRIES = [
+  'United States',
+  'United Kingdom',
+  'Canada',
+  'Germany',
+  'France',
+  'Netherlands',
+  'Ireland',
+  'Nigeria',
+  'Other (Europe / International)',
+];
+
 const getPrice = (sub: string) => SUBJECT_PRICES[sub] || 120;
 const getOldPrice = (sub: string) => SUBJECT_OLD_PRICES[sub] || 150;
 const calculateTotal = (subjects: string[]) => subjects.reduce((sum, sub) => sum + getPrice(sub), 0);
+
+const isValidEmail = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+const isValidPhone = (phone: string) => phone.replace(/\D/g, '').length >= 7;
 
 const RegistrationForm: React.FC<{ onBack: () => void }> = ({ onBack }) => {
   const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [stepError, setStepError] = useState<string | null>(null);
 
-  // Form State
+  // Parent & Student Form State
+  const [parentName, setParentName] = useState('');
+  const [parentEmail, setParentEmail] = useState('');
+  const [parentWhatsapp, setParentWhatsapp] = useState('');
+  const [country, setCountry] = useState('United States');
   const [studentName, setStudentName] = useState('');
   const [grade, setGrade] = useState('Grade 7');
   const [schoolName, setSchoolName] = useState('');
@@ -41,13 +62,40 @@ const RegistrationForm: React.FC<{ onBack: () => void }> = ({ onBack }) => {
   const [selectedSubjects, setSelectedSubjects] = useState<string[]>([]);
 
   const toggleSubject = (sub: string) => {
-    setSelectedSubjects(prev => 
+    setSelectedSubjects(prev =>
       prev.includes(sub) ? prev.filter(s => s !== sub) : [...prev, sub]
     );
   };
 
-  const nextStep = () => setStep(s => s + 1);
-  const prevStep = () => setStep(s => s - 1);
+  const handleStepOneNext = () => {
+    if (!parentName.trim()) {
+      setStepError('Please enter the parent or guardian full name.');
+      return;
+    }
+    if (!isValidEmail(parentEmail)) {
+      setStepError('Please enter a valid parent email address.');
+      return;
+    }
+    if (!isValidPhone(parentWhatsapp)) {
+      setStepError('Please enter a valid WhatsApp number including country code (e.g. +1 or +44).');
+      return;
+    }
+    if (!studentName.trim() || !schoolName.trim()) {
+      setStepError("Please enter the student's name and school name.");
+      return;
+    }
+    setStepError(null);
+    setStep(2);
+  };
+
+  const nextStep = () => {
+    setStepError(null);
+    setStep(s => s + 1);
+  };
+  const prevStep = () => {
+    setStepError(null);
+    setStep(s => s - 1);
+  };
 
   const handleSubmit = async () => {
     if (!supabase) {
@@ -58,31 +106,44 @@ const RegistrationForm: React.FC<{ onBack: () => void }> = ({ onBack }) => {
     setIsSubmitting(true);
     setError(null);
 
+    const totalFee = calculateTotal(selectedSubjects);
+    const cleanedWhatsapp = parentWhatsapp.trim();
+
     try {
-      const { error } = await supabase
+      const { error: dbError } = await supabase
         .from('registrations')
         .insert([
-          { 
-            student_name: studentName, 
-            grade, 
-            school_name: schoolName, 
-            subjects: selectedSubjects, 
-            character_focus: characterFocus,
-            total_monthly_fee: calculateTotal(selectedSubjects)
+          {
+            parent_name: parentName.trim(),
+            parent_email: parentEmail.trim(),
+            parent_whatsapp: cleanedWhatsapp,
+            country,
+            student_name: studentName.trim(),
+            grade,
+            school_name: schoolName.trim(),
+            subjects: selectedSubjects,
+            character_focus: characterFocus.trim(),
+            total_monthly_fee: totalFee,
+            payment_status: 'Pending',
           }
         ]);
 
-      if (error) throw error;
-      
-      // Attempt to send email notification
+      if (dbError) throw dbError;
+
+      // Send immediate notification email
       await sendRegistrationEmail({
-        studentName,
+        parentName: parentName.trim(),
+        parentEmail: parentEmail.trim(),
+        parentWhatsapp: cleanedWhatsapp,
+        country,
+        studentName: studentName.trim(),
         grade,
-        schoolName,
+        schoolName: schoolName.trim(),
         subjects: selectedSubjects,
-        totalFee: calculateTotal(selectedSubjects)
+        characterFocus: characterFocus.trim(),
+        totalFee,
       });
-      
+
       setSubmitted(true);
     } catch (err: any) {
       console.error('Error saving registration:', err);
@@ -92,33 +153,82 @@ const RegistrationForm: React.FC<{ onBack: () => void }> = ({ onBack }) => {
     }
   };
 
+  const buildWhatsappSummaryUrl = () => {
+    const totalFee = calculateTotal(selectedSubjects);
+    const message = [
+      `Hello Jet Consults Academy, I just submitted an enrollment registration:`,
+      ``,
+      `Parent: ${parentName.trim()}`,
+      `Country: ${country}`,
+      `Email: ${parentEmail.trim()}`,
+      `WhatsApp: ${parentWhatsapp.trim()}`,
+      `Student: ${studentName.trim()} (${grade})`,
+      `School: ${schoolName.trim()}`,
+      `Subjects: ${selectedSubjects.join(', ')}`,
+      `Estimated Monthly Tuition: $${totalFee}/month`,
+      ``,
+      `Please share payment instructions and available schedule options.`,
+    ].join('\n');
+
+    return `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(message)}`;
+  };
+
   if (submitted) {
+    const totalFee = calculateTotal(selectedSubjects);
     return (
       <div className="max-w-2xl mx-auto bg-white p-10 sm:p-16 rounded-[3.5rem] shadow-2xl shadow-indigo-100/50 text-center animate-in zoom-in duration-500 border border-slate-100 relative overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-emerald-400 to-teal-500"></div>
-        <div className="w-24 h-24 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-10 shadow-inner border border-emerald-100">
-          <svg className="w-12 h-12 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
+        <div className="w-24 h-24 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-8 shadow-inner border border-emerald-100">
+          <CheckCircle2 className="w-12 h-12 text-emerald-500" />
         </div>
-        <h2 className="text-4xl sm:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight">Payment Initiated</h2>
-        <p className="text-xl text-slate-600 font-medium mb-12 leading-relaxed max-w-lg mx-auto">
-          Thank you for enrolling! Once your monthly payment of <span className="text-indigo-600 font-extrabold bg-indigo-50 px-3 py-1 rounded-lg mx-1">${calculateTotal(selectedSubjects)}</span> is confirmed, our Academic Director will assign your child's mentor and share the Google Meet schedule.
+        <h2 className="text-4xl sm:text-5xl font-extrabold text-slate-900 mb-5 tracking-tight">Registration Received!</h2>
+        <p className="text-lg text-slate-600 font-medium mb-8 leading-relaxed max-w-lg mx-auto">
+          Thank you, <span className="font-bold text-slate-900">{parentName}</span>! We have registered{' '}
+          <span className="font-bold text-slate-900">{studentName}</span> with an estimated monthly tuition of{' '}
+          <span className="text-indigo-600 font-extrabold bg-indigo-50 px-3 py-1 rounded-lg mx-1">${totalFee}/mo</span>.
         </p>
-        <button 
-          onClick={onBack}
-          className="w-full py-5 bg-slate-900 text-white rounded-2xl font-extrabold uppercase tracking-widest text-sm shadow-xl hover:bg-indigo-600 hover:-translate-y-1 transition-all duration-300"
-        >
-          Return to Home
-        </button>
+
+        <div className="bg-slate-50 border border-slate-100 rounded-3xl p-6 sm:p-8 text-left space-y-4 mb-10">
+          <p className="text-xs font-black uppercase tracking-widest text-indigo-600">What Happens Next</p>
+          <div className="flex items-start gap-3">
+            <Mail className="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" />
+            <p className="text-sm text-slate-600 font-medium leading-relaxed">
+              Our Academic Director has been notified immediately and will send payment instructions and enrollment details to <strong className="text-slate-900">{parentEmail}</strong>.
+            </p>
+          </div>
+          <div className="flex items-start gap-3">
+            <Phone className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+            <p className="text-sm text-slate-600 font-medium leading-relaxed">
+              We will also contact you on WhatsApp (<strong className="text-slate-900">{parentWhatsapp}</strong>) to finalize your preferred schedule and complete tuition payment before assigning your child's tutor.
+            </p>
+          </div>
+        </div>
+
+        <div className="space-y-4">
+          <a
+            href={buildWhatsappSummaryUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full py-5 bg-[#25D366] text-white rounded-2xl font-extrabold uppercase tracking-widest text-sm shadow-xl shadow-emerald-200 hover:bg-[#20bd5a] hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-3"
+          >
+            <Phone className="w-5 h-5 fill-current" />
+            <span>Message Us on WhatsApp Now</span>
+          </a>
+          <button
+            onClick={onBack}
+            className="w-full py-5 bg-slate-900 text-white rounded-2xl font-extrabold uppercase tracking-widest text-sm shadow-xl hover:bg-indigo-600 hover:-translate-y-1 transition-all duration-300"
+          >
+            Return to Home
+          </button>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-12">
+    <div className="max-w-4xl mx-auto px-4 pt-32 pb-12 sm:pt-40">
       <div className="mb-16">
-        <button 
+        <button
           onClick={onBack}
           className="group flex items-center text-indigo-600 font-bold text-xs uppercase tracking-[0.2em] mb-10 hover:text-indigo-800 transition-colors"
         >
@@ -131,8 +241,8 @@ const RegistrationForm: React.FC<{ onBack: () => void }> = ({ onBack }) => {
         </div>
         {/* Progress Bar */}
         <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-          <div 
-            className="bg-indigo-600 h-full transition-all duration-700 ease-out" 
+          <div
+            className="bg-indigo-600 h-full transition-all duration-700 ease-out"
             style={{ width: `${(step / 4) * 100}%` }}
           ></div>
         </div>
@@ -140,28 +250,82 @@ const RegistrationForm: React.FC<{ onBack: () => void }> = ({ onBack }) => {
 
       <div className="bg-white p-8 sm:p-12 md:p-16 rounded-[3.5rem] border border-slate-100 shadow-2xl shadow-slate-200/40 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-50/50 rounded-full blur-3xl pointer-events-none"></div>
-        
+
         {step === 1 && (
           <div className="space-y-10 animate-in slide-in-from-right-8 duration-500 relative z-10">
             <div>
-              <h3 className="text-3xl font-extrabold text-slate-900 mb-3 tracking-tight">Basic Information</h3>
-              <p className="text-lg text-slate-500 font-medium">Let's start with the student's details.</p>
+              <h3 className="text-3xl font-extrabold text-slate-900 mb-3 tracking-tight">Parent & Student Details</h3>
+              <p className="text-lg text-slate-500 font-medium">Enter your contact details so we can send payment instructions and schedule options.</p>
             </div>
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
               <div className="space-y-3">
+                <label className="text-xs font-bold text-slate-500 uppercase tracking-widest ml-2">Parent / Guardian Name</label>
+                <input
+                  type="text"
+                  value={parentName}
+                  onChange={(e) => setParentName(e.target.value)}
+                  className="w-full px-6 py-4 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all font-medium text-slate-900 placeholder-slate-400"
+                  placeholder="Sarah Johnson"
+                />
+              </div>
+              <div className="space-y-3">
+                <label className="text-xs font-bold text-slate-500 uppercase tracking-widest ml-2">Parent Email Address</label>
+                <input
+                  type="email"
+                  value={parentEmail}
+                  onChange={(e) => setParentEmail(e.target.value)}
+                  className="w-full px-6 py-4 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all font-medium text-slate-900 placeholder-slate-400"
+                  placeholder="parent@example.com"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+              <div className="space-y-3">
+                <label className="text-xs font-bold text-slate-500 uppercase tracking-widest ml-2">WhatsApp Number (with Country Code)</label>
+                <input
+                  type="tel"
+                  value={parentWhatsapp}
+                  onChange={(e) => setParentWhatsapp(e.target.value)}
+                  className="w-full px-6 py-4 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all font-medium text-slate-900 placeholder-slate-400"
+                  placeholder="+1 555 234 5678 / +44 7700 900077"
+                />
+              </div>
+              <div className="space-y-3">
+                <label className="text-xs font-bold text-slate-500 uppercase tracking-widest ml-2">Country / Region</label>
+                <div className="relative">
+                  <select
+                    value={country}
+                    onChange={(e) => setCountry(e.target.value)}
+                    className="w-full px-6 py-4 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all font-medium text-slate-900 appearance-none cursor-pointer"
+                  >
+                    {COUNTRIES.map((c) => (
+                      <option key={c} value={c}>{c}</option>
+                    ))}
+                  </select>
+                  <div className="absolute inset-y-0 right-0 flex items-center px-6 pointer-events-none text-slate-400">
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" /></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-8">
+              <div className="space-y-3">
                 <label className="text-xs font-bold text-slate-500 uppercase tracking-widest ml-2">Student Full Name</label>
-                <input 
-                  type="text" 
+                <input
+                  type="text"
                   value={studentName}
                   onChange={(e) => setStudentName(e.target.value)}
-                  className="w-full px-6 py-4 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all font-medium text-slate-900 placeholder-slate-400" 
-                  placeholder="Jane Doe" 
+                  className="w-full px-6 py-4 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all font-medium text-slate-900 placeholder-slate-400"
+                  placeholder="Jane Doe"
                 />
               </div>
               <div className="space-y-3">
                 <label className="text-xs font-bold text-slate-500 uppercase tracking-widest ml-2">Current Grade</label>
                 <div className="relative">
-                  <select 
+                  <select
                     value={grade}
                     onChange={(e) => setGrade(e.target.value)}
                     className="w-full px-6 py-4 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all font-medium text-slate-900 appearance-none cursor-pointer"
@@ -184,25 +348,32 @@ const RegistrationForm: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                 </div>
               </div>
             </div>
+
             <div className="space-y-3">
               <label className="text-xs font-bold text-slate-500 uppercase tracking-widest ml-2">School Name</label>
-              <input 
-                type="text" 
+              <input
+                type="text"
                 value={schoolName}
                 onChange={(e) => setSchoolName(e.target.value)}
-                className="w-full px-6 py-4 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all font-medium text-slate-900 placeholder-slate-400" 
-                placeholder="Lakeside Secondary School" 
+                className="w-full px-6 py-4 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all font-medium text-slate-900 placeholder-slate-400"
+                placeholder="Lakeside Secondary School"
               />
-              <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-2 ml-2">We group students from the same school to ensure curriculum alignment.</p>
+              <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-2 ml-2">We align tutoring with your child's school curriculum and time zone.</p>
             </div>
-            <div className="pt-6">
-              <button 
-                onClick={nextStep} 
-                disabled={!studentName.trim() || !schoolName.trim()}
-                className="w-full py-5 bg-indigo-600 text-white rounded-2xl font-extrabold uppercase tracking-widest text-sm shadow-xl shadow-indigo-200 hover:bg-indigo-700 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center group disabled:opacity-50 disabled:hover:-translate-y-0 disabled:shadow-none"
+
+            {stepError && (
+              <div className="p-4 bg-red-50 text-red-600 rounded-xl border border-red-100 text-sm font-medium">
+                {stepError}
+              </div>
+            )}
+
+            <div className="pt-4">
+              <button
+                onClick={handleStepOneNext}
+                className="w-full py-5 bg-indigo-600 text-white rounded-2xl font-extrabold uppercase tracking-widest text-sm shadow-xl shadow-indigo-200 hover:bg-indigo-700 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center group"
               >
                 Continue to Academic Profile
-                <svg className="w-5 h-5 ml-3 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                <ArrowRight className="w-5 h-5 ml-3 group-hover:translate-x-1 transition-transform" />
               </button>
             </div>
           </div>
@@ -223,10 +394,10 @@ const RegistrationForm: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                   </div>
                   <div className="flex flex-col w-full">
                     <div className="flex justify-between items-center w-full">
-                       <span className={`font-bold text-lg ${selectedSubjects.includes(sub) ? 'text-indigo-900' : 'text-slate-700'}`}>{sub}</span>
-                       {getOldPrice(sub) > getPrice(sub) && (
-                         <span className="text-[10px] bg-red-100 text-red-600 px-2 py-0.5 rounded-full font-bold">SAVE ${(getOldPrice(sub) - getPrice(sub))}</span>
-                       )}
+                      <span className={`font-bold text-lg ${selectedSubjects.includes(sub) ? 'text-indigo-900' : 'text-slate-700'}`}>{sub}</span>
+                      {getOldPrice(sub) > getPrice(sub) && (
+                        <span className="text-[10px] bg-red-100 text-red-600 px-2 py-0.5 rounded-full font-bold">SAVE ${(getOldPrice(sub) - getPrice(sub))}</span>
+                      )}
                     </div>
                     <div className="flex items-center space-x-2 mt-1">
                       <span className="text-sm font-black text-indigo-600">${getPrice(sub)}<span className="text-[10px] text-indigo-500 uppercase tracking-widest font-bold">/mo</span></span>
@@ -240,13 +411,13 @@ const RegistrationForm: React.FC<{ onBack: () => void }> = ({ onBack }) => {
             </div>
             <div className="flex gap-4 pt-6">
               <button onClick={prevStep} className="flex-1 py-5 bg-slate-100 text-slate-600 rounded-2xl font-extrabold uppercase tracking-widest text-sm hover:bg-slate-200 transition-colors">Back</button>
-              <button 
-                onClick={nextStep} 
+              <button
+                onClick={nextStep}
                 disabled={selectedSubjects.length === 0}
                 className="flex-[2] py-5 bg-indigo-600 text-white rounded-2xl font-extrabold uppercase tracking-widest text-sm shadow-xl shadow-indigo-200 hover:bg-indigo-700 hover:-translate-y-1 transition-all duration-300 disabled:opacity-50 disabled:hover:translate-y-0 disabled:shadow-none flex items-center justify-center group"
               >
                 Character & Values
-                <svg className="w-5 h-5 ml-3 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                <ArrowRight className="w-5 h-5 ml-3 group-hover:translate-x-1 transition-transform" />
               </button>
             </div>
           </div>
@@ -256,16 +427,16 @@ const RegistrationForm: React.FC<{ onBack: () => void }> = ({ onBack }) => {
           <div className="space-y-10 animate-in slide-in-from-right-8 duration-500 relative z-10">
             <div>
               <h3 className="text-3xl font-extrabold text-slate-900 mb-3 tracking-tight">Holistic Development</h3>
-              <p className="text-lg text-slate-500 font-medium">Our mission includes building responsible, disciplined individuals.</p>
+              <p className="text-lg text-slate-500 font-medium">Our mission includes building responsible, disciplined, and God-fearing individuals.</p>
             </div>
             <div className="space-y-6">
               <div className="space-y-3">
                 <label className="text-xs font-bold text-slate-500 uppercase tracking-widest ml-2">Character Focus Areas</label>
-                <textarea 
+                <textarea
                   value={characterFocus}
                   onChange={(e) => setCharacterFocus(e.target.value)}
-                  className="w-full px-6 py-5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all font-medium text-slate-900 placeholder-slate-400 h-40 resize-none" 
-                  placeholder="E.g. Building discipline in homework, responsibility for chores, community impact projects..."
+                  className="w-full px-6 py-5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all font-medium text-slate-900 placeholder-slate-400 h-40 resize-none"
+                  placeholder="E.g. Building discipline in homework, responsibility, confidence, and spiritual growth..."
                 ></textarea>
               </div>
               <div className="p-8 bg-indigo-50 rounded-3xl border border-indigo-100 flex items-start space-x-5">
@@ -273,9 +444,9 @@ const RegistrationForm: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                   <svg className="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                 </div>
                 <div>
-                  <h4 className="text-indigo-900 font-extrabold text-sm uppercase tracking-widest mb-2">Our Promise</h4>
+                  <h4 className="text-indigo-900 font-extrabold text-sm uppercase tracking-widest mb-2">Our Core Values</h4>
                   <p className="text-base text-indigo-700 leading-relaxed font-medium">
-                    Classes are limited to 5 students per group to ensure high engagement and moral mentorship.
+                    We prioritize 1-on-1 mentorship (and small peer groups up to 4 students) alongside character-building Bible study sessions twice a month.
                   </p>
                 </div>
               </div>
@@ -283,8 +454,8 @@ const RegistrationForm: React.FC<{ onBack: () => void }> = ({ onBack }) => {
             <div className="flex gap-4 pt-6">
               <button onClick={prevStep} className="flex-1 py-5 bg-slate-100 text-slate-600 rounded-2xl font-extrabold uppercase tracking-widest text-sm hover:bg-slate-200 transition-colors">Back</button>
               <button onClick={nextStep} className="flex-[2] py-5 bg-indigo-600 text-white rounded-2xl font-extrabold uppercase tracking-widest text-sm shadow-xl shadow-indigo-200 hover:bg-indigo-700 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center group">
-                Finalize & Pay
-                <svg className="w-5 h-5 ml-3 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                Review Enrollment
+                <ArrowRight className="w-5 h-5 ml-3 group-hover:translate-x-1 transition-transform" />
               </button>
             </div>
           </div>
@@ -293,9 +464,23 @@ const RegistrationForm: React.FC<{ onBack: () => void }> = ({ onBack }) => {
         {step === 4 && (
           <div className="space-y-10 animate-in slide-in-from-right-8 duration-500 relative z-10">
             <div>
-              <h3 className="text-3xl font-extrabold text-slate-900 mb-3 tracking-tight">Billing Summary</h3>
-              <p className="text-lg text-slate-500 font-medium">Payments are monthly and must be made before classes begin.</p>
+              <h3 className="text-3xl font-extrabold text-slate-900 mb-3 tracking-tight">Enrollment Summary</h3>
+              <p className="text-lg text-slate-500 font-medium">No payment is charged on this page. Submit your registration and we will contact you via WhatsApp and email with payment instructions.</p>
             </div>
+
+            <div className="bg-indigo-50/60 p-6 rounded-2xl border border-indigo-100 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <div>
+                <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 block">Parent / Guardian</span>
+                <span className="font-bold text-slate-900">{parentName}</span>
+                <span className="block text-slate-500 text-xs">{parentEmail} • {parentWhatsapp}</span>
+              </div>
+              <div>
+                <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 block">Student & Region</span>
+                <span className="font-bold text-slate-900">{studentName} ({grade})</span>
+                <span className="block text-slate-500 text-xs">{schoolName} • {country}</span>
+              </div>
+            </div>
+
             <div className="bg-slate-50 p-8 sm:p-10 rounded-[2.5rem] border border-slate-100 space-y-6">
               {selectedSubjects.map(sub => (
                 <div key={sub} className="flex justify-between items-center pb-6 border-b border-slate-200 last:border-0 last:pb-0">
@@ -312,13 +497,13 @@ const RegistrationForm: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                 </div>
               ))}
               <div className="pt-6 flex justify-between items-center">
-                <span className="font-extrabold text-slate-900 text-xl">Total Monthly Fee</span>
+                <span className="font-extrabold text-slate-900 text-xl">Estimated Monthly Fee</span>
                 <span className="font-black text-indigo-600 text-4xl">${calculateTotal(selectedSubjects)}.00</span>
               </div>
             </div>
-            
+
             <div className="p-6 bg-slate-900 rounded-2xl text-xs font-medium text-slate-300 leading-relaxed">
-              <span className="text-indigo-400 font-bold mr-2">* Note:</span> Classes are held on <strong className="text-white">Google Meet</strong>. Teachers are assigned only after the first monthly payment is confirmed. Fees are subject to review based on student challenges.
+              <span className="text-indigo-400 font-bold mr-2">* Note:</span> Classes are held on <strong className="text-white">Google Meet</strong>. Teachers are assigned once the first monthly payment is confirmed via our WhatsApp & email onboarding team. Fees are subject to review based on student challenges.
             </div>
 
             {error && (
@@ -333,9 +518,9 @@ const RegistrationForm: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                 {isSubmitting ? (
                   <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                 ) : (
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+                  <CheckCircle2 className="w-5 h-5" />
                 )}
-                <span>{isSubmitting ? 'Processing...' : 'Proceed to Payment'}</span>
+                <span>{isSubmitting ? 'Submitting...' : 'Complete Registration'}</span>
               </button>
             </div>
           </div>

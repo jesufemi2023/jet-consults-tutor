@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { supabase } from '../services/supabase';
 import { 
   Users, Calendar, Trash2, Edit2, Plus, 
-  X, Check, AlertCircle, RefreshCw, Lock
+  X, Check, AlertCircle, RefreshCw, Lock, Phone, Mail
 } from 'lucide-react';
 
 type Tab = 'registrations' | 'bookings';
@@ -263,10 +263,10 @@ export default function AdminDashboard() {
                   <tr className="bg-slate-50 border-b border-slate-100 text-slate-500 uppercase text-[10px] tracking-widest font-black">
                     {activeTab === 'registrations' && (
                       <>
-                        <th className="p-4 pl-6">Student</th>
-                        <th className="p-4">Grade & School</th>
+                        <th className="p-4 pl-6">Parent & Contact</th>
+                        <th className="p-4">Student & School</th>
                         <th className="p-4">Subjects</th>
-                        <th className="p-4">Monthly Fee</th>
+                        <th className="p-4">Fee & Status</th>
                       </>
                     )}
                     {activeTab === 'bookings' && (
@@ -280,17 +280,33 @@ export default function AdminDashboard() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {data.map((item) => (
+                  {data.map((item) => {
+                    const whatsappDigits = (item.parent_whatsapp || '').replace(/\D/g, '');
+                    const followUpMessage = encodeURIComponent(
+                      `Hello ${item.parent_name || 'Parent'}, thank you for registering ${item.student_name || 'your child'} with Jet Consults Academy! Your estimated monthly tuition is $${item.total_monthly_fee || 0}/month. Here are your payment instructions and next steps:`
+                    );
+                    const statusStyle =
+                      item.payment_status === 'Paid'
+                        ? 'bg-emerald-100 text-emerald-700'
+                        : item.payment_status === 'Contacted'
+                        ? 'bg-blue-100 text-blue-700'
+                        : 'bg-amber-100 text-amber-700';
+
+                    return (
                     <tr key={item.id} className="hover:bg-slate-50/50 transition-colors group">
                       {activeTab === 'registrations' && (
                         <>
                           <td className="p-4 pl-6">
-                            <div className="font-bold text-slate-900">{item.student_name}</div>
-                            <div className="text-xs text-slate-500 max-w-[200px] truncate">{item.character_focus}</div>
+                            <div className="font-bold text-slate-900">{item.parent_name || '—'}</div>
+                            <div className="text-xs text-slate-500">{item.parent_email || 'No email'}</div>
+                            <div className="text-xs text-slate-500 font-mono">{item.parent_whatsapp || 'No WhatsApp'} {item.country ? `• ${item.country}` : ''}</div>
                           </td>
                           <td className="p-4">
-                            <div className="font-medium text-slate-700">{item.grade}</div>
-                            <div className="text-xs text-slate-500">{item.school_name}</div>
+                            <div className="font-bold text-slate-800">{item.student_name}</div>
+                            <div className="text-xs text-slate-500">{item.grade} • {item.school_name}</div>
+                            {item.character_focus && (
+                              <div className="text-xs text-slate-400 max-w-[200px] truncate mt-0.5">{item.character_focus}</div>
+                            )}
                           </td>
                           <td className="p-4 text-xs">
                             <div className="flex flex-wrap gap-1 max-w-[200px]">
@@ -299,8 +315,11 @@ export default function AdminDashboard() {
                               ))}
                             </div>
                           </td>
-                          <td className="p-4 font-mono text-sm text-slate-600">
-                            ${item.total_monthly_fee}
+                          <td className="p-4">
+                            <div className="font-mono text-sm font-bold text-slate-700">${item.total_monthly_fee}</div>
+                            <span className={`inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${statusStyle}`}>
+                              {item.payment_status || 'Pending'}
+                            </span>
                           </td>
                         </>
                       )}
@@ -317,22 +336,43 @@ export default function AdminDashboard() {
                           </td>
                         </>
                       )}
-                      <td className="p-4 pr-6 text-right space-x-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <td className="p-4 pr-6 text-right space-x-1 whitespace-nowrap">
+                        {activeTab === 'registrations' && whatsappDigits && (
+                          <a
+                            href={`https://wa.me/${whatsappDigits}?text=${followUpMessage}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title="Contact Parent on WhatsApp"
+                            className="inline-flex p-2 text-emerald-600 hover:bg-emerald-50 rounded-lg transition-colors border border-transparent hover:border-emerald-100"
+                          >
+                            <Phone className="w-4 h-4" />
+                          </a>
+                        )}
+                        {activeTab === 'registrations' && item.parent_email && (
+                          <a
+                            href={`mailto:${encodeURIComponent(item.parent_email)}?subject=${encodeURIComponent(`Jet Consults Academy Enrollment - ${item.student_name}`)}`}
+                            title="Email Parent"
+                            className="inline-flex p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors border border-transparent hover:border-blue-100"
+                          >
+                            <Mail className="w-4 h-4" />
+                          </a>
+                        )}
                         <button 
                           onClick={() => openForm(item)}
-                          className="p-2 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors border border-transparent hover:border-indigo-100"
+                          className="p-2 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors border border-transparent hover:border-indigo-100 opacity-70 group-hover:opacity-100"
                         >
                           <Edit2 className="w-4 h-4" />
                         </button>
                         <button 
                           onClick={() => handleDelete(item.id, activeTab)}
-                          className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors border border-transparent hover:border-red-100"
+                          className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors border border-transparent hover:border-red-100 opacity-70 group-hover:opacity-100"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </td>
                     </tr>
-                  ))}
+                    );
+                  })}
                 </tbody>
               </table>
             )}
@@ -361,6 +401,26 @@ export default function AdminDashboard() {
                 <>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="col-span-2 sm:col-span-1 border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
+                      <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Parent Name</label>
+                      <input name="parent_name" defaultValue={editingItem?.parent_name} required className="w-full bg-transparent outline-none font-medium text-slate-900" />
+                    </div>
+                    <div className="col-span-2 sm:col-span-1 border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
+                      <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Parent Email</label>
+                      <input name="parent_email" type="email" defaultValue={editingItem?.parent_email} required className="w-full bg-transparent outline-none font-medium text-slate-900" />
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="col-span-2 sm:col-span-1 border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
+                      <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Parent WhatsApp</label>
+                      <input name="parent_whatsapp" defaultValue={editingItem?.parent_whatsapp} required className="w-full bg-transparent outline-none font-medium text-slate-900" />
+                    </div>
+                    <div className="col-span-2 sm:col-span-1 border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
+                      <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Country</label>
+                      <input name="country" defaultValue={editingItem?.country || 'United States'} required className="w-full bg-transparent outline-none font-medium text-slate-900" />
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="col-span-2 sm:col-span-1 border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
                       <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Student Name</label>
                       <input name="student_name" defaultValue={editingItem?.student_name} required className="w-full bg-transparent outline-none font-medium text-slate-900" />
                     </div>
@@ -381,9 +441,19 @@ export default function AdminDashboard() {
                     <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Character Focus Needs</label>
                     <textarea name="character_focus" defaultValue={editingItem?.character_focus} className="w-full bg-transparent outline-none font-medium text-slate-900 resize-none" rows={3}></textarea>
                   </div>
-                  <div className="border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
-                    <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Monthly Fee</label>
-                    <input name="total_monthly_fee" type="number" step="0.01" defaultValue={editingItem?.total_monthly_fee} required className="w-full bg-transparent outline-none font-medium text-slate-900" />
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="col-span-2 sm:col-span-1 border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
+                      <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Monthly Fee</label>
+                      <input name="total_monthly_fee" type="number" step="0.01" defaultValue={editingItem?.total_monthly_fee} required className="w-full bg-transparent outline-none font-medium text-slate-900" />
+                    </div>
+                    <div className="col-span-2 sm:col-span-1 border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
+                      <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Payment Status</label>
+                      <select name="payment_status" defaultValue={editingItem?.payment_status || 'Pending'} className="w-full bg-transparent outline-none font-medium text-slate-900">
+                        <option value="Pending">Pending</option>
+                        <option value="Contacted">Contacted</option>
+                        <option value="Paid">Paid</option>
+                      </select>
+                    </div>
                   </div>
                 </>
               ) : (

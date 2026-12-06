@@ -8,6 +8,8 @@ const SUBJECT_PRICES: Record<string, number> = {
   'Reading & Writing (Ages 4-8)': 100,
   'English (Grades 3-9)': 100,
   'Math (Grades 3-9)': 100,
+  'Yoruba Language': 70,
+  'Igbo Language': 70,
   'Mathematics': 120,
   'Physics': 120,
   'Chemistry': 120,
@@ -18,6 +20,8 @@ const SUBJECT_OLD_PRICES: Record<string, number> = {
   'Reading & Writing (Ages 4-8)': 130,
   'English (Grades 3-9)': 130,
   'Math (Grades 3-9)': 130,
+  'Yoruba Language': 100,
+  'Igbo Language': 100,
   'Mathematics': 150,
   'Physics': 150,
   'Chemistry': 150,
@@ -383,10 +387,10 @@ const RegistrationForm: React.FC<{ onBack: () => void }> = ({ onBack }) => {
           <div className="space-y-10 animate-in slide-in-from-right-8 duration-500 relative z-10">
             <div>
               <h3 className="text-3xl font-extrabold text-slate-900 mb-3 tracking-tight">Academic Profile</h3>
-              <p className="text-lg text-slate-500 font-medium">Which subjects need reinforcement? <span className="text-indigo-600 font-bold">(Starting at $100/subject)</span></p>
+              <p className="text-lg text-slate-500 font-medium">Which subjects need reinforcement? <span className="text-indigo-600 font-bold">(Starting at $70/subject)</span></p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {['Reading & Writing (Ages 4-8)', 'English (Grades 3-9)', 'Math (Grades 3-9)', 'Mathematics', 'Physics', 'Chemistry', 'Coding'].map(sub => (
+              {['Reading & Writing (Ages 4-8)', 'English (Grades 3-9)', 'Math (Grades 3-9)', 'Yoruba Language', 'Igbo Language', 'Mathematics', 'Physics', 'Chemistry', 'Coding'].map(sub => (
                 <label key={sub} className={`flex items-center p-6 rounded-2xl border-2 cursor-pointer transition-all duration-300 ${selectedSubjects.includes(sub) ? 'bg-indigo-50 border-indigo-600 shadow-md' : 'bg-slate-50 border-transparent hover:border-indigo-200 hover:bg-white'}`}>
                   <input type="checkbox" className="hidden" checked={selectedSubjects.includes(sub)} onChange={() => toggleSubject(sub)} />
                   <div className={`w-6 h-6 rounded-md flex items-center justify-center mr-4 transition-colors ${selectedSubjects.includes(sub) ? 'bg-indigo-600 text-white' : 'bg-white border-2 border-slate-300'}`}>

@@ -6,7 +6,9 @@ export enum Subject {
   CODING = 'Coding/Computer Science',
   BIOLOGY = 'Biology',
   ENGLISH = 'English Prep',
-  LITERACY = 'Early Literacy (Reading & Writing)'
+  LITERACY = 'Early Literacy (Reading & Writing)',
+  YORUBA = 'Yoruba Language',
+  IGBO = 'Igbo Language'
 }
 
 export enum GradeLevel {

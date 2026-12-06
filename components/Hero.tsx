@@ -120,41 +120,41 @@ const Hero: React.FC<{ onStart: () => void; onStories: () => void }> = ({ onStar
             We help your child master school subjects from Grades 3-12 and build the character they need to lead. From early reading (Ages 4-8) to advanced STEM, we bridge learning gaps and prepare your child for total success.
           </motion.p>
 
-          <motion.div variants={itemVariants} className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-12 max-w-2xl">
-            <div className="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-100 shadow-sm transition-all hover:shadow-md">
-              <div className="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center shrink-0">
+          <motion.div variants={itemVariants} className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-12">
+            <div className="flex items-start gap-4 p-5 sm:p-6 rounded-2xl bg-white border border-slate-100 shadow-sm transition-all hover:shadow-md text-left">
+              <div className="w-11 h-11 rounded-xl bg-indigo-50 flex items-center justify-center shrink-0">
                 <Star className="w-5 h-5 text-indigo-600" />
               </div>
               <div>
-                <h4 className="font-bold text-slate-900 text-sm">STEM Mastery</h4>
-                <p className="text-slate-500 text-xs mt-1">Advanced Physics, Chemistry & Math reinforcement for Grades 3-12.</p>
+                <h4 className="font-extrabold text-slate-900 text-base sm:text-lg leading-snug">STEM Mastery</h4>
+                <p className="text-slate-600 text-sm sm:text-[15px] mt-1.5 leading-relaxed font-medium">Advanced Physics, Chemistry & Math reinforcement for Grades 3-12.</p>
               </div>
             </div>
-            <div className="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-100 shadow-sm transition-all hover:shadow-md">
-              <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center shrink-0">
+            <div className="flex items-start gap-4 p-5 sm:p-6 rounded-2xl bg-white border border-slate-100 shadow-sm transition-all hover:shadow-md text-left">
+              <div className="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center shrink-0">
                 <CheckCircle2 className="w-5 h-5 text-blue-600" />
               </div>
               <div>
-                <h4 className="font-bold text-slate-900 text-sm">Early Literacy</h4>
-                <p className="text-slate-500 text-xs mt-1">Foundation reading & writing excellence for children ages 4-8.</p>
+                <h4 className="font-extrabold text-slate-900 text-base sm:text-lg leading-snug">Early Literacy</h4>
+                <p className="text-slate-600 text-sm sm:text-[15px] mt-1.5 leading-relaxed font-medium">Foundation reading & writing excellence for children ages 4-8.</p>
               </div>
             </div>
-            <div className="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-100 shadow-sm transition-all hover:shadow-md">
-              <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center shrink-0">
-                <Play className="w-4 h-4 text-orange-600 fill-current" />
+            <div className="flex items-start gap-4 p-5 sm:p-6 rounded-2xl bg-white border border-slate-100 shadow-sm transition-all hover:shadow-md text-left">
+              <div className="w-11 h-11 rounded-xl bg-orange-50 flex items-center justify-center shrink-0">
+                <Play className="w-5 h-5 text-orange-600 fill-current" />
               </div>
               <div>
-                <h4 className="font-bold text-slate-900 text-sm">Specialized Support</h4>
-                <p className="text-slate-500 text-xs mt-1">1:1 dedicated sessions tailored to bridge unique learning gaps.</p>
+                <h4 className="font-extrabold text-slate-900 text-base sm:text-lg leading-snug">Specialized Support</h4>
+                <p className="text-slate-600 text-sm sm:text-[15px] mt-1.5 leading-relaxed font-medium">1:1 dedicated sessions tailored to bridge unique learning gaps.</p>
               </div>
             </div>
-            <div className="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-100 shadow-sm transition-all hover:shadow-md">
-              <div className="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center shrink-0">
+            <div className="flex items-start gap-4 p-5 sm:p-6 rounded-2xl bg-white border border-slate-100 shadow-sm transition-all hover:shadow-md text-left">
+              <div className="w-11 h-11 rounded-xl bg-emerald-50 flex items-center justify-center shrink-0">
                 <div className="w-5 h-5 bg-emerald-600 rounded-full"></div>
               </div>
               <div>
-                <h4 className="font-bold text-slate-900 text-sm">Discipline & Character</h4>
-                <p className="text-slate-500 text-xs mt-1">Building responsibility, self-discipline, and strong study habits.</p>
+                <h4 className="font-extrabold text-slate-900 text-base sm:text-lg leading-snug">Discipline & Character</h4>
+                <p className="text-slate-600 text-sm sm:text-[15px] mt-1.5 leading-relaxed font-medium">Building responsibility, self-discipline, and strong study habits.</p>
               </div>
             </div>
           </motion.div>

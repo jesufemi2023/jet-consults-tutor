@@ -310,7 +310,7 @@ function App() {
           <div className="md:col-span-3 lg:col-start-8">
             <h4 className="font-black text-white mb-10 uppercase text-[11px] tracking-[0.4em] opacity-50">Programs</h4>
             <ul className="space-y-6 text-[15px] font-bold">
-              {['Early Literacy', 'English Prep', 'STEM Mastery', 'Advanced Physics', 'Chemistry', 'Coding & AI'].map((p) => (
+              {['Early Literacy', 'English Prep', 'STEM Mastery', 'Advanced Physics', 'Chemistry', 'Coding & AI', 'Yoruba Language', 'Igbo Language'].map((p) => (
                 <li key={p}>
                   <button onClick={() => handleNavigate('home')} className="hover:text-indigo-400 transition-colors flex items-center gap-3">
                     <span className="w-1 h-1 rounded-full bg-indigo-500"></span>

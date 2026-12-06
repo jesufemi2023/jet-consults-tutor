@@ -93,6 +93,32 @@ const subjects = [
     tags: ["Python", "JavaScript", "AI"],
     price: 120,
     oldPrice: 150
+  },
+  {
+    name: "Yoruba Language",
+    description: "Learn to speak, read, and understand Yoruba fluently. Fun, interactive conversation, tone practice, and cultural connection for children.",
+    icon: (
+      <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+      </svg>
+    ),
+    gradient: "from-emerald-500 to-teal-600",
+    tags: ["Speaking", "Fluency", "Culture"],
+    price: 70,
+    oldPrice: 100
+  },
+  {
+    name: "Igbo Language",
+    description: "Build confidence speaking and understanding Igbo. Interactive conversation, vocabulary, pronunciation, and cultural fluency for children.",
+    icon: (
+      <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+      </svg>
+    ),
+    gradient: "from-cyan-500 to-blue-600",
+    tags: ["Speaking", "Vocabulary", "Culture"],
+    price: 70,
+    oldPrice: 100
   }
 ];
 
@@ -104,8 +130,8 @@ const specializedPrograms = [
   },
   {
     title: "Monthly Tuition",
-    subtitle: "Starting at $100/Subj",
-    desc: "Ages 4-8: $100. Grades 3-9: $100. Grades 10-12 (Advanced STEM): $120. Payments are made upfront before teacher assignment."
+    subtitle: "Starting at $70/Subj",
+    desc: "Yoruba & Igbo Languages: $70. Ages 4-8: $100. Grades 3-9: $100. Grades 10-12 (Advanced STEM): $120. Payments are made upfront before teacher assignment."
   },
   {
     title: "Foundation Building",
@@ -135,7 +161,7 @@ const ProgramsSection: React.FC = () => {
           <div className="hidden md:flex space-x-4">
             <div className="px-8 py-4 bg-white rounded-2xl border border-slate-100 text-sm font-extrabold text-slate-600 shadow-sm flex items-center space-x-3">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span>Monthly Billing: Starts at $100/Subject</span>
+              <span>Monthly Billing: Starts at $70/Subject</span>
             </div>
           </div>
         </div>
@@ -152,7 +178,9 @@ const ProgramsSection: React.FC = () => {
               
               <div className="flex items-center space-x-3 mb-4 relative z-10">
                 <span className="text-3xl font-black text-indigo-600">${sub.price}</span>
-                <span className="text-lg font-bold text-slate-400 line-through decoration-2">${sub.oldPrice}</span>
+                {sub.oldPrice > sub.price && (
+                  <span className="text-lg font-bold text-slate-400 line-through decoration-2">${sub.oldPrice}</span>
+                )}
                 <span className="text-[10px] font-bold text-indigo-500 uppercase tracking-widest bg-indigo-50 px-2 py-1 rounded-md">/ month</span>
               </div>
               

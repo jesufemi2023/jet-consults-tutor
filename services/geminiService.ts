@@ -17,6 +17,7 @@ export const generateStudyPlan = async (request: ConsultationRequest) => {
     - Monthly payment is required upfront. 
     
     PRICING TIERS:
+    - Yoruba Language & Igbo Language: $70 per subject/month.
     - Age 4-8 (Early Literacy): $100 per subject/month.
     - Grades 3-9: $100 per subject/month.
     - Grades 10-12 (Advanced STEM): $120 per subject/month.
@@ -28,7 +29,7 @@ export const generateStudyPlan = async (request: ConsultationRequest) => {
     
     Additional context: ${request.description}.
     
-    Please provide a structured tutoring plan in JSON format. The summary should mention the specific monthly fee based on the student's grade level and the Google Meet structure.
+    Please provide a structured tutoring plan in JSON format. The summary should mention the specific monthly fee based on the selected subject/grade level and the Google Meet structure.
   `;
 
   try {
@@ -40,14 +41,14 @@ export const generateStudyPlan = async (request: ConsultationRequest) => {
         responseSchema: {
           type: Type.OBJECT,
           properties: {
-            summary: { type: Type.STRING, description: "A summary of the needs, mentioning the specific monthly fee ($100 or $120) and the structure." },
+            summary: { type: Type.STRING, description: "A summary of the needs, mentioning the specific monthly fee ($70, $100, or $120) and the structure." },
             recommendations: { 
               type: Type.ARRAY, 
               items: { type: Type.STRING },
               description: "3-5 specific steps tailored to their curriculum and character development."
             },
             estimatedDuration: { type: Type.STRING, description: "Classes: 2x per week, 1 hour each." },
-            monthlyFee: { type: Type.STRING, description: "Specify the fee based on tiers ($100 or $120)." }
+            monthlyFee: { type: Type.STRING, description: "Specify the fee based on tiers ($70, $100, or $120)." }
           },
           required: ["summary", "recommendations", "estimatedDuration", "monthlyFee"]
         }

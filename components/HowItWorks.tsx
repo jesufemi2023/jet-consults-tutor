@@ -37,13 +37,13 @@ const HowItWorks: React.FC = () => {
     <section id="how-it-works" className="py-16 sm:py-24 bg-slate-50 px-4 sm:px-6 scroll-mt-20">
       <div className="max-w-7xl mx-auto">
         <div className="max-w-3xl mb-14 sm:mb-16">
-          <p className="text-indigo-600 font-bold tracking-[0.2em] uppercase text-xs sm:text-sm mb-4">
+          <p className="text-indigo-700 font-bold tracking-[0.14em] uppercase text-sm sm:text-base mb-4">
             How JetTutor Works
           </p>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-[1.15] tracking-tight text-balance">
             From your first message to confident weekly progress
           </h2>
-          <p className="mt-5 text-lg sm:text-xl text-slate-600 font-medium leading-relaxed">
+          <p className="mt-5 text-lg sm:text-xl text-slate-700 font-medium leading-relaxed">
             A straightforward four-step process built around busy international family schedules.
           </p>
         </div>
@@ -61,14 +61,14 @@ const HowItWorks: React.FC = () => {
                     <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <span className="text-sm font-black text-slate-400 tabular-nums">
+                    <span className="text-base font-black text-slate-500 tabular-nums">
                       {step.number}
                     </span>
                   </div>
                   <h3 className="text-xl font-extrabold text-slate-900 mb-3 leading-snug">
                     {step.title}
                   </h3>
-                  <p className="text-slate-600 text-sm sm:text-[15px] leading-relaxed font-medium">
+                  <p className="text-slate-700 text-base leading-relaxed font-medium">
                     {step.description}
                   </p>
                 </div>

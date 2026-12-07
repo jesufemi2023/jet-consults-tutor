@@ -69,15 +69,15 @@ const Features: React.FC = () => {
     <section id="values" className="py-16 sm:py-24 bg-white px-4 sm:px-6 scroll-mt-20 relative overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent"></div>
       <div className="max-w-7xl mx-auto relative z-10">
-        <div className="max-w-3xl mb-24">
-          <h2 className="text-indigo-600 font-bold tracking-[0.2em] uppercase text-xs sm:text-sm mb-6 flex items-center">
+        <div className="max-w-3xl mb-20">
+          <h2 className="text-indigo-700 font-bold tracking-[0.14em] uppercase text-sm sm:text-base mb-5 flex items-center">
             <span className="w-10 h-px bg-indigo-600 mr-4"></span>
             The Jet Consults Academy Identity
           </h2>
           <h3 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-[1.15] tracking-tight">
             Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-blue-600">Values</span> & Approach
           </h3>
-          <p className="mt-8 text-xl text-slate-500 font-medium leading-relaxed">
+          <p className="mt-8 text-lg sm:text-xl text-slate-700 font-medium leading-relaxed">
             We offer more than just tutoring. We provide a support system that builds technical mastery and strong personal character, preparing students to be community leaders.
           </p>
         </div>
@@ -89,8 +89,8 @@ const Features: React.FC = () => {
               <div className={`${feature.color} w-16 h-16 rounded-2xl flex items-center justify-center text-white mb-8 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500 shadow-lg shadow-indigo-100/50 relative z-10`}>
                 {feature.icon}
               </div>
-              <h4 className="text-xl font-extrabold text-slate-900 mb-4 relative z-10">{feature.title}</h4>
-              <p className="text-slate-500 leading-relaxed font-medium relative z-10">
+              <h4 className="text-2xl font-extrabold text-slate-900 mb-4 relative z-10">{feature.title}</h4>
+              <p className="text-slate-700 text-base leading-relaxed font-medium relative z-10">
                 {feature.description}
               </p>
             </div>

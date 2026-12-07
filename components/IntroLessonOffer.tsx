@@ -14,17 +14,17 @@ const IntroLessonOffer: React.FC<IntroLessonOfferProps> = ({ onBookIntro, onBook
 
       <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16 relative z-10">
         <div className="text-center lg:text-left max-w-2xl">
-          <p className="text-xs font-bold tracking-[0.25em] text-indigo-300 uppercase mb-5">
+          <p className="text-sm font-bold tracking-[0.16em] text-indigo-200 uppercase mb-5">
             Free Introductory Lesson · Grades 1–12 &amp; Early Literacy (Ages 4–8)
           </p>
           <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight mb-6 leading-[1.12] text-balance">
             Start with one free 60-minute introductory lesson.
           </h2>
-          <p className="text-slate-300 font-medium text-lg sm:text-xl leading-relaxed mb-8">
+          <p className="text-slate-100 font-medium text-lg sm:text-xl leading-relaxed mb-8">
             Let your child experience a live Google Meet session before committing to a monthly plan. Send your request via WhatsApp—our team confirms a time in your timezone and reviews the best 1-on-1 or small-group (3–5 students) fit before anything is booked.
           </p>
 
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left text-sm sm:text-base text-slate-200 font-medium">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-left text-base text-slate-100 font-medium">
             {[
               '1 free 60-minute live lesson',
               'No payment card required to request',

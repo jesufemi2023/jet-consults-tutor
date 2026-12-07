@@ -75,14 +75,14 @@ const SuccessStoriesSlider: React.FC<{ onViewAll: () => void }> = ({ onViewAll }
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-8">
           <div className="max-w-2xl">
-            <h2 className="text-indigo-600 font-bold tracking-[0.2em] uppercase text-xs mb-4 flex items-center">
+            <h2 className="text-indigo-700 font-bold tracking-[0.14em] uppercase text-sm sm:text-base mb-4 flex items-center">
               <span className="w-8 h-px bg-indigo-600 mr-4"></span>
               Success Stories
             </h2>
             <h3 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
               Transforming <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-blue-600">Lives</span> through STEM
             </h3>
-            <p className="mt-6 text-lg text-slate-600 font-medium leading-relaxed">
+            <p className="mt-6 text-lg text-slate-700 font-medium leading-relaxed">
               Join the growing community of parents who have watched their children gain confidence and master their school subjects.
             </p>
           </div>
@@ -90,20 +90,22 @@ const SuccessStoriesSlider: React.FC<{ onViewAll: () => void }> = ({ onViewAll }
             <div className="flex space-x-2 mr-4">
               <button 
                 onClick={prev}
-                className="w-10 h-10 rounded-xl bg-white text-slate-500 hover:bg-indigo-50 hover:text-indigo-600 transition-colors flex items-center justify-center border border-slate-200 shadow-sm"
+                aria-label="Previous story"
+                className="w-11 h-11 rounded-xl bg-white text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors flex items-center justify-center border border-slate-200 shadow-sm"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" /></svg>
               </button>
               <button 
                 onClick={next}
-                className="w-10 h-10 rounded-xl bg-white text-slate-500 hover:bg-indigo-50 hover:text-indigo-600 transition-colors flex items-center justify-center border border-slate-200 shadow-sm"
+                aria-label="Next story"
+                className="w-11 h-11 rounded-xl bg-white text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors flex items-center justify-center border border-slate-200 shadow-sm"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" /></svg>
               </button>
             </div>
             <button 
               onClick={onViewAll}
-              className="group flex items-center space-x-2 text-indigo-600 font-bold uppercase text-sm tracking-[0.2em] hover:text-indigo-800 transition-colors"
+              className="group flex items-center space-x-2 text-indigo-700 font-bold uppercase text-sm sm:text-base tracking-[0.14em] hover:text-indigo-900 transition-colors"
             >
               <span className="hidden sm:inline">Browse All</span>
               <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -137,18 +139,18 @@ const SuccessStoriesSlider: React.FC<{ onViewAll: () => void }> = ({ onViewAll }
                     <div className="p-6 sm:p-8 flex flex-col h-full relative z-10">
                       <div className="flex justify-between items-start mb-6 gap-3">
                         <div>
-                          <h4 className="text-lg font-bold text-slate-900 mb-1">{story.name}</h4>
-                          <p className="text-[10px] font-semibold text-indigo-600 uppercase tracking-wider">{story.grade} <span className="text-slate-300 mx-1">•</span> {story.subject}</p>
+                          <h4 className="text-lg sm:text-xl font-bold text-slate-900 mb-1">{story.name}</h4>
+                          <p className="text-sm font-semibold text-indigo-700 tracking-wide">{story.grade} <span className="text-slate-400 mx-1">•</span> {story.subject}</p>
                         </div>
-                        <div className="inline-flex items-center px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-100 text-emerald-700 text-[9px] font-bold uppercase tracking-wider shadow-sm whitespace-nowrap">
+                        <div className="inline-flex items-center px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-bold tracking-wide shadow-sm whitespace-nowrap">
                           {story.improvement}
                         </div>
                       </div>
                       
                       {story.type === 'text' ? (
-                        <div className="relative mb-6 flex-1 flex items-center bg-slate-50/50 p-6 rounded-2xl border border-slate-100">
-                          <span className="text-5xl text-indigo-200/50 absolute -top-4 -left-1 font-serif leading-none select-none">“</span>
-                          <p className="text-sm font-medium text-slate-700 leading-relaxed italic relative z-10">
+                        <div className="relative mb-6 flex-1 flex items-center bg-slate-50/70 p-6 rounded-2xl border border-slate-200/70">
+                          <span className="text-5xl text-indigo-200/60 absolute -top-4 -left-1 font-serif leading-none select-none">“</span>
+                          <p className="text-base font-medium text-slate-800 leading-relaxed relative z-10">
                             {story.quote}
                           </p>
                         </div>
@@ -178,10 +180,10 @@ const SuccessStoriesSlider: React.FC<{ onViewAll: () => void }> = ({ onViewAll }
 
                       <div className="pt-4 border-t border-slate-100 flex items-center mt-auto">
                         <div className="flex items-center space-x-2 text-indigo-600">
-                          <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                          <svg className="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20">
                             <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.64.304 1.24.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745a3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                           </svg>
-                          <span className="font-bold text-[10px] uppercase tracking-wider text-slate-800">{story.characterFocus}</span>
+                          <span className="font-bold text-xs sm:text-sm tracking-wide text-slate-800">{story.characterFocus}</span>
                         </div>
                       </div>
                     </div>

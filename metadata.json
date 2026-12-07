@@ -1,6 +1,6 @@
 {
   "name": "Jet Consults Academy",
-  "description": "Premium online tutoring for Grades 3-12 and Ages 4-8, focusing on STEM excellence, character building, and academic mastery.",
+  "description": "Online 1-on-1 and small-group tutoring (3-5 students) for Grades 1-12 and Early Literacy (Ages 4-8), focusing on STEM excellence, coding, languages, and holistic mentorship.",
   "requestFramePermissions": [
     "camera",
     "microphone"

@@ -126,3 +126,46 @@ export const sendBookingEmail = async (data: {
     return false;
   }
 };
+
+export const sendEnquiryEmail = async (data: {
+  parentName: string;
+  parentEmail?: string;
+  country: string;
+  childGrade: string;
+  programme: string;
+  learningFormat: string;
+  learningGoals?: string;
+}) => {
+  const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim();
+  const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID_ENQUIRY?.trim();
+  const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim();
+  const adminEmail = CONTACT.email.trim();
+
+  if (!serviceId || !templateId || !publicKey) {
+    return false;
+  }
+
+  try {
+    await emailjs.send(
+      serviceId,
+      templateId,
+      {
+        to_email: adminEmail,
+        parent_name: data.parentName,
+        parent_email: data.parentEmail || 'Not provided',
+        country: data.country,
+        child_grade: data.childGrade,
+        programme: data.programme,
+        learning_format: data.learningFormat,
+        learning_goals: data.learningGoals || 'Not specified',
+        reply_to: data.parentEmail || adminEmail,
+      },
+      { publicKey }
+    );
+    return true;
+  } catch (error: any) {
+    console.error("Failed to send enquiry alert email:", error?.status, error?.text || error);
+    return false;
+  }
+};
+

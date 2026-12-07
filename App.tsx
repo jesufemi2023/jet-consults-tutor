@@ -1,6 +1,7 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { initAnalytics, trackEvent } from './services/analytics';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Features from './components/Features';
@@ -41,7 +42,12 @@ function App() {
   const [introModalPrefill, setIntroModalPrefill] = useState<IntroLessonPrefill | null>(null);
   const [preselectedSubjects, setPreselectedSubjects] = useState<string[] | undefined>(undefined);
 
+  useEffect(() => {
+    initAnalytics();
+  }, []);
+
   const openIntroModal = (prefill?: IntroLessonPrefill) => {
+    trackEvent('intro_modal_open', { programme: prefill?.programme || 'unspecified' });
     setIntroModalPrefill(prefill ?? null);
     setIntroModalOpen(true);
   };
@@ -129,16 +135,16 @@ function App() {
                 </div>
                 <div className="flex-1 space-y-10">
                   <div>
-                    <h2 className="text-xs font-black text-indigo-600 uppercase tracking-[0.35em] mb-6 flex items-center gap-4">
+                    <h2 className="text-sm font-black text-indigo-700 uppercase tracking-[0.2em] mb-6 flex items-center gap-4">
                       <span className="w-12 h-px bg-indigo-200" />
                       Our Philosophy
                     </h2>
-                    <h3 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 leading-[1.08] tracking-tight">
+                    <h3 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 leading-[1.1] tracking-tight">
                       Beyond the <br />
                       <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-blue-500 italic">classroom.</span>
                     </h3>
                   </div>
-                  <p className="text-lg sm:text-xl text-slate-600 leading-relaxed font-normal">
+                  <p className="text-lg sm:text-xl text-slate-700 leading-relaxed font-normal">
                     We believe true excellence comes from a balanced heart and mind. Our structured tutoring and mentorship help Grades 1–12 students manage study stress, build confidence, and develop consistent academic discipline.
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -147,14 +153,14 @@ function App() {
                         <Star className="w-7 h-7" />
                       </div>
                       <h4 className="font-black text-slate-900 text-xl mb-3 tracking-tight">Mentorship</h4>
-                      <p className="text-slate-600 font-medium leading-relaxed text-sm sm:text-base">Personalised guidance tailored to your child&apos;s grade and learning style.</p>
+                      <p className="text-slate-700 font-medium leading-relaxed text-base">Personalised guidance tailored to your child&apos;s grade and learning style.</p>
                     </div>
                     <div className="group p-8 bg-slate-50 rounded-[2.5rem] border border-slate-100 hover:border-blue-100 transition-all duration-300">
                       <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-blue-600 mb-6 shadow-sm group-hover:bg-blue-600 group-hover:text-white transition-all">
                         <Play className="w-7 h-7 fill-current ml-0.5" />
                       </div>
                       <h4 className="font-black text-slate-900 text-xl mb-3 tracking-tight">Foundations</h4>
-                      <p className="text-slate-600 font-medium leading-relaxed text-sm sm:text-base">Fixing gaps and building core STEM, coding, and literacy mastery.</p>
+                      <p className="text-slate-700 font-medium leading-relaxed text-base">Fixing gaps and building core STEM, coding, and literacy mastery.</p>
                     </div>
                   </div>
                 </div>
@@ -170,18 +176,18 @@ function App() {
               <div className="max-w-7xl mx-auto rounded-[3rem] sm:rounded-[4rem] bg-slate-900 relative overflow-hidden shadow-2xl shadow-indigo-100/30">
                 <div className="absolute inset-0 bg-gradient-to-br from-indigo-600/20 to-blue-600/20" />
                 <div className="relative z-10 p-10 sm:p-20 lg:p-24 text-center max-w-4xl mx-auto">
-                  <p className="text-xs font-bold uppercase tracking-[0.25em] text-indigo-300 mb-5">
+                  <p className="text-sm font-bold uppercase tracking-[0.18em] text-indigo-200 mb-5">
                     Grades 1–12 &amp; Early Literacy (Ages 4–8) · 8 Monthly 60-Minute Lessons
                   </p>
                   <motion.h2
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    className="text-4xl sm:text-6xl font-black text-white mb-8 tracking-tight leading-[1.08] text-balance"
+                    className="text-4xl sm:text-6xl font-black text-white mb-8 tracking-tight leading-[1.1] text-balance"
                   >
                     Give your child a confident academic edge.
                   </motion.h2>
-                  <p className="text-lg sm:text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl mx-auto font-normal">
+                  <p className="text-lg sm:text-xl text-slate-100 mb-10 leading-relaxed max-w-2xl mx-auto font-normal">
                     Request your free 60-minute introductory lesson via WhatsApp (times confirmed personally with you) or start registration for a monthly 1-on-1 or small-group (3–5 students) plan.
                   </p>
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
@@ -270,7 +276,7 @@ function App() {
       </main>
       
       {/* Footer */}
-      <footer className="bg-slate-900 text-slate-300 pt-24 pb-14 px-6 relative overflow-hidden">
+      <footer className="bg-slate-900 text-slate-200 pt-24 pb-14 px-6 relative overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-slate-700 to-transparent" />
 
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-20 relative z-10">
@@ -286,33 +292,33 @@ function App() {
               </div>
               <span className="text-3xl font-black text-white tracking-tightest">{BRANDING.name}</span>
             </div>
-            <p className="text-slate-400 max-w-sm leading-relaxed font-normal text-base sm:text-lg mb-8">
+            <p className="text-slate-200 max-w-sm leading-relaxed font-normal text-base sm:text-lg mb-8">
               Online STEM, coding, academic, and language tutoring for Grades 1–12, plus Early Literacy (Ages 4–8), serving families across the UK, USA, and Canada.
             </p>
             <div className="space-y-4 mb-10">
-              <a href={`mailto:${CONTACT.email}`} className="flex items-center gap-4 text-slate-300 hover:text-white transition-colors group">
+              <a href={`mailto:${CONTACT.email}`} className="flex items-center gap-4 text-slate-100 hover:text-white transition-colors group">
                 <div className="w-11 h-11 rounded-2xl bg-slate-800 flex items-center justify-center group-hover:bg-indigo-600 transition-colors">
-                  <Mail className="w-5 h-5 text-indigo-400 group-hover:text-white" />
+                  <Mail className="w-5 h-5 text-indigo-300 group-hover:text-white" />
                 </div>
-                <span className="font-bold text-sm sm:text-base">{CONTACT.email}</span>
+                <span className="font-bold text-base">{CONTACT.email}</span>
               </a>
               <a
                 href={`https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent("Hello JetTutor! I'd like to know more about your tutoring programmes.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-4 text-slate-300 hover:text-white transition-colors group"
+                className="flex items-center gap-4 text-slate-100 hover:text-white transition-colors group"
               >
                 <div className="w-11 h-11 rounded-2xl bg-slate-800 flex items-center justify-center group-hover:bg-[#25D366] transition-colors">
-                  <Phone className="w-5 h-5 text-emerald-400 group-hover:text-white" />
+                  <Phone className="w-5 h-5 text-emerald-300 group-hover:text-white" />
                 </div>
-                <span className="font-bold text-sm sm:text-base">{CONTACT.whatsappDisplay} (WhatsApp)</span>
+                <span className="font-bold text-base">{CONTACT.whatsappDisplay} (WhatsApp)</span>
               </a>
             </div>
             <div className="flex gap-3">
               <a
                 href={`mailto:${CONTACT.email}`}
                 aria-label="Email JetTutor"
-                className="w-12 h-12 rounded-2xl bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-white hover:text-slate-900 transition-all"
+                className="w-12 h-12 rounded-2xl bg-slate-800 flex items-center justify-center text-slate-200 hover:bg-white hover:text-slate-900 transition-all"
               >
                 <Mail className="w-5 h-5" />
               </a>
@@ -321,7 +327,7 @@ function App() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp JetTutor"
-                className="w-12 h-12 rounded-2xl bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-[#25D366] hover:text-white transition-all"
+                className="w-12 h-12 rounded-2xl bg-slate-800 flex items-center justify-center text-slate-200 hover:bg-[#25D366] hover:text-white transition-all"
               >
                 <Phone className="w-5 h-5" />
               </a>
@@ -329,8 +335,8 @@ function App() {
           </div>
 
           <div className="md:col-span-3 lg:col-start-8">
-            <h4 className="font-black text-white mb-8 uppercase text-[11px] tracking-[0.4em] opacity-50">Programmes</h4>
-            <ul className="space-y-4 text-[15px] font-bold">
+            <h4 className="font-black text-indigo-200 mb-6 uppercase text-xs tracking-[0.22em]">Programmes</h4>
+            <ul className="space-y-4 text-base font-bold">
               {[
                 'Coding / Comp. Sci',
                 'Math (Grades 1–9)',
@@ -344,9 +350,9 @@ function App() {
                   <button
                     type="button"
                     onClick={() => handleNavigate('home', 'programs')}
-                    className="hover:text-indigo-400 transition-colors flex items-center gap-3 text-left"
+                    className="hover:text-indigo-300 transition-colors flex items-center gap-3 text-left"
                   >
-                    <span className="w-1 h-1 rounded-full bg-indigo-500 shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0" />
                     <span>{p}</span>
                   </button>
                 </li>
@@ -355,8 +361,8 @@ function App() {
           </div>
 
           <div className="md:col-span-2">
-            <h4 className="font-black text-white mb-8 uppercase text-[11px] tracking-[0.4em] opacity-50">Company</h4>
-            <ul className="space-y-4 text-[15px] font-bold">
+            <h4 className="font-black text-indigo-200 mb-6 uppercase text-xs tracking-[0.22em]">Company</h4>
+            <ul className="space-y-4 text-base font-bold">
               {[
                 { label: 'Our Values', id: 'values' },
                 { label: 'Founder Profile', id: 'teachers' },
@@ -367,7 +373,7 @@ function App() {
                   <button
                     type="button"
                     onClick={() => (l.page ? handleNavigate(l.page as Page) : handleNavigate('home', l.id))}
-                    className="hover:text-indigo-400 transition-colors text-left"
+                    className="hover:text-indigo-300 transition-colors text-left"
                   >
                     {l.label}
                   </button>
@@ -377,13 +383,13 @@ function App() {
           </div>
 
           <div className="md:col-span-2">
-            <h4 className="font-black text-white mb-8 uppercase text-[11px] tracking-[0.4em] opacity-50">Support</h4>
-            <ul className="space-y-4 text-[15px] font-bold">
+            <h4 className="font-black text-indigo-200 mb-6 uppercase text-xs tracking-[0.22em]">Support</h4>
+            <ul className="space-y-4 text-base font-bold">
               <li>
                 <button
                   type="button"
                   onClick={() => openIntroModal()}
-                  className="hover:text-indigo-400 transition-colors text-left"
+                  className="hover:text-indigo-300 transition-colors text-left"
                 >
                   Free Intro Lesson
                 </button>
@@ -397,7 +403,7 @@ function App() {
                   <button
                     type="button"
                     onClick={() => handleNavigate(l.page as Page)}
-                    className="hover:text-indigo-400 transition-colors text-left"
+                    className="hover:text-indigo-300 transition-colors text-left"
                   >
                     {l.label}
                   </button>
@@ -407,7 +413,7 @@ function App() {
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto mt-20 pt-10 border-t border-slate-800/60 flex flex-col sm:flex-row justify-between items-center gap-6 text-[11px] font-black uppercase tracking-[0.3em] text-slate-500">
+        <div className="max-w-7xl mx-auto mt-20 pt-10 border-t border-slate-800/60 flex flex-col sm:flex-row justify-between items-center gap-6 text-sm font-bold tracking-wide text-slate-300">
           <span>© {new Date().getFullYear()} {BRANDING.name}.</span>
           <div className="flex gap-8">
             <button type="button" onClick={() => openIntroModal()} className="hover:text-white transition-colors">

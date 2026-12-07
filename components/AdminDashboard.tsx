@@ -4,7 +4,7 @@ import { supabase } from '../services/supabase';
 import { EnquiryStatus } from '../types';
 import { GRADE_OPTIONS, TARGET_COUNTRIES, normalizeWhatsappNumber } from '../constants';
 import { 
-  Users, Calendar, MessageSquare, Trash2, Edit2, Plus, 
+  Users, Calendar, MessageSquare, Trash2, Edit2, Plus, Download,
   X, Check, AlertCircle, RefreshCw, Lock, Phone, Mail, LogOut, ShieldAlert
 } from 'lucide-react';
 
@@ -216,36 +216,36 @@ export default function AdminDashboard() {
               <Lock className="w-10 h-10" />
             </div>
             <h1 className="text-3xl font-black text-slate-900 tracking-tight">Admin Sign In</h1>
-            <p className="text-slate-500 font-medium mt-2">Sign in with your Supabase administrator account.</p>
+            <p className="text-slate-600 font-medium mt-2">Sign in with your Supabase administrator account.</p>
           </div>
 
           <form onSubmit={handleLogin} className="space-y-5">
             <div className="space-y-2">
-              <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-2">Admin Email</label>
+              <label className="text-xs sm:text-sm font-bold text-slate-700 ml-1 block">Admin Email</label>
               <input 
                 type="email"
                 required
                 value={emailInput}
                 onChange={(e) => setEmailInput(e.target.value)}
-                className="w-full px-6 py-4 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-4 focus:ring-indigo-100 outline-none transition-all font-bold text-slate-900"
+                className="w-full px-6 py-4 rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-4 focus:ring-indigo-100 outline-none transition-all font-bold text-base text-slate-900"
                 placeholder="admin@jettutor.com"
                 autoFocus
               />
             </div>
 
             <div className="space-y-2">
-              <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-2">Password</label>
+              <label className="text-xs sm:text-sm font-bold text-slate-700 ml-1 block">Password</label>
               <input 
                 type="password"
                 required
                 value={passwordInput}
                 onChange={(e) => setPasswordInput(e.target.value)}
-                className={`w-full px-6 py-4 rounded-2xl border ${loginError ? 'border-red-200 bg-red-50' : 'border-slate-200 bg-slate-50'} focus:bg-white focus:ring-4 focus:ring-indigo-100 outline-none transition-all font-bold text-slate-900`}
+                className={`w-full px-6 py-4 rounded-2xl border ${loginError ? 'border-red-300 bg-red-50' : 'border-slate-300 bg-slate-50'} focus:bg-white focus:ring-4 focus:ring-indigo-100 outline-none transition-all font-bold text-base text-slate-900`}
                 placeholder="••••••••"
               />
               {loginError && (
-                <p className="text-red-500 text-xs font-bold mt-2 ml-2 flex items-center">
-                  <AlertCircle className="w-3.5 h-3.5 mr-1.5 shrink-0" />
+                <p className="text-red-600 text-sm font-bold mt-2 ml-1 flex items-center">
+                  <AlertCircle className="w-4 h-4 mr-1.5 shrink-0" />
                   {loginError}
                 </p>
               )}
@@ -254,13 +254,13 @@ export default function AdminDashboard() {
             <button 
               type="submit"
               disabled={authLoading}
-              className="w-full py-5 bg-slate-900 text-white rounded-2xl font-black text-sm uppercase tracking-widest shadow-xl hover:bg-indigo-600 hover:-translate-y-1 active:translate-y-0 transition-all duration-300 disabled:opacity-60"
+              className="w-full py-5 bg-slate-900 text-white rounded-2xl font-black text-base uppercase tracking-wider shadow-xl hover:bg-indigo-600 hover:-translate-y-1 active:translate-y-0 transition-all duration-300 disabled:opacity-60"
             >
               {authLoading ? 'Signing In...' : 'Sign In'}
             </button>
           </form>
 
-          <p className="mt-10 text-center text-[10px] uppercase font-black tracking-widest text-slate-300">
+          <p className="mt-10 text-center text-xs uppercase font-bold tracking-wider text-slate-500">
             Protected by JET Consults Academy
           </p>
         </div>
@@ -402,6 +402,63 @@ export default function AdminDashboard() {
     }
   };
 
+  const escapeCsvCell = (raw: unknown): string => {
+    const str = Array.isArray(raw) ? raw.join('; ') : raw == null ? '' : String(raw);
+    const safe = /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
+    return `"${safe.replace(/"/g, '""')}"`;
+  };
+
+  const handleExportCsv = () => {
+    if (displayedData.length === 0) return;
+
+    const columns =
+      activeTab === 'registrations'
+        ? [
+            'parent_name',
+            'parent_email',
+            'parent_whatsapp',
+            'country',
+            'student_name',
+            'grade',
+            'school_name',
+            'subjects',
+            'total_monthly_fee',
+            'payment_status',
+            'character_focus',
+            'created_at',
+          ]
+        : activeTab === 'bookings'
+        ? ['parent_name', 'email', 'phone', 'booking_date', 'booking_time', 'created_at']
+        : [
+            'parent_name',
+            'parent_email',
+            'country',
+            'child_grade',
+            'programme',
+            'learning_format',
+            'learning_goals',
+            'enquiry_status',
+            'notes',
+            'source',
+            'created_at',
+          ];
+
+    const header = columns.join(',');
+    const rows = displayedData.map((row) =>
+      columns.map((col) => escapeCsvCell(row[col])).join(',')
+    );
+    const csvContent = [header, ...rows].join('\r\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `jettutor-${activeTab}-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="min-h-screen bg-slate-50 p-4 sm:p-8 font-sans">
       <div className="max-w-7xl mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
@@ -462,13 +519,23 @@ export default function AdminDashboard() {
                 </p>
               )}
             </div>
-            <div className="flex space-x-3">
+            <div className="flex flex-wrap gap-3">
               <button 
                 onClick={() => fetchData(activeTab)}
                 className="p-2 rounded-xl text-slate-400 hover:bg-white hover:text-indigo-600 hover:shadow-sm border border-transparent hover:border-slate-200 transition-all"
                 title="Refresh Data"
               >
                 <RefreshCw className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={handleExportCsv}
+                disabled={displayedData.length === 0 || loading}
+                className="px-4 py-2 bg-white text-slate-700 border border-slate-200 rounded-xl font-bold text-sm hover:bg-slate-50 flex items-center transition-all shadow-sm disabled:opacity-40"
+                title="Export visible records to CSV"
+              >
+                <Download className="w-4 h-4 mr-2" />
+                Export CSV
               </button>
               <button 
                 onClick={() => openForm()}
@@ -543,7 +610,7 @@ export default function AdminDashboard() {
             ) : !error && !enquiriesMissingTable ? (
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-slate-50 border-b border-slate-100 text-slate-500 uppercase text-[10px] tracking-widest font-black">
+                  <tr className="bg-slate-50 border-b border-slate-200 text-slate-700 uppercase text-xs tracking-wider font-bold">
                     {activeTab === 'registrations' && (
                       <>
                         <th className="p-4 pl-6">Parent & Contact</th>
@@ -577,39 +644,46 @@ export default function AdminDashboard() {
                     const followUpMessage = encodeURIComponent(
                       `Hello ${item.parent_name || 'Parent'}, thank you for registering ${item.student_name || 'your child'} with Jet Consults Academy! Your estimated monthly tuition is $${item.total_monthly_fee || 0}/month. Here are your payment instructions and next steps:`
                     );
+                    const bookingWhatsappDigits = normalizeWhatsappNumber(item.phone || '');
+                    const hasValidBookingWhatsapp = Boolean(
+                      bookingWhatsappDigits && !bookingWhatsappDigits.startsWith('0')
+                    );
+                    const bookingFollowUpMessage = encodeURIComponent(
+                      `Hello ${item.parent_name || 'Parent'}, confirming your Jet Consults Academy consultation request for ${item.booking_date || ''} at ${item.booking_time || ''}. Please let us know if this time still works in your timezone.`
+                    );
                     const statusStyle =
                       item.payment_status === 'Paid'
-                        ? 'bg-emerald-100 text-emerald-700'
+                        ? 'bg-emerald-100 text-emerald-800'
                         : item.payment_status === 'Contacted'
-                        ? 'bg-blue-100 text-blue-700'
-                        : 'bg-amber-100 text-amber-700';
+                        ? 'bg-blue-100 text-blue-800'
+                        : 'bg-amber-100 text-amber-800';
 
                     return (
                     <tr key={item.id} className="hover:bg-slate-50/50 transition-colors group">
                       {activeTab === 'registrations' && (
                         <>
                           <td className="p-4 pl-6">
-                            <div className="font-bold text-slate-900">{item.parent_name || '—'}</div>
-                            <div className="text-xs text-slate-500">{item.parent_email || 'No email'}</div>
-                            <div className="text-xs text-slate-500 font-mono">{item.parent_whatsapp || 'No WhatsApp'} {item.country ? `• ${item.country}` : ''}</div>
+                            <div className="font-bold text-slate-900 text-base">{item.parent_name || '—'}</div>
+                            <div className="text-sm text-slate-700">{item.parent_email || 'No email'}</div>
+                            <div className="text-sm text-slate-700 font-mono">{item.parent_whatsapp || 'No WhatsApp'} {item.country ? `• ${item.country}` : ''}</div>
                           </td>
                           <td className="p-4">
-                            <div className="font-bold text-slate-800">{item.student_name}</div>
-                            <div className="text-xs text-slate-500">{item.grade} • {item.school_name}</div>
+                            <div className="font-bold text-slate-900 text-base">{item.student_name}</div>
+                            <div className="text-sm text-slate-700">{item.grade} • {item.school_name}</div>
                             {item.character_focus && (
-                              <div className="text-xs text-slate-400 max-w-[200px] truncate mt-0.5">{item.character_focus}</div>
+                              <div className="text-sm text-slate-600 max-w-[220px] truncate mt-0.5">{item.character_focus}</div>
                             )}
                           </td>
-                          <td className="p-4 text-xs">
-                            <div className="flex flex-wrap gap-1 max-w-[200px]">
+                          <td className="p-4 text-sm">
+                            <div className="flex flex-wrap gap-1.5 max-w-[220px]">
                               {item.subjects?.map((sub: string, i: number) => (
-                                <span key={i} className="px-2 py-1 bg-indigo-50 text-indigo-700 rounded-md whitespace-nowrap">{sub}</span>
+                                <span key={i} className="px-2.5 py-1 bg-indigo-50 text-indigo-800 font-semibold rounded-md whitespace-nowrap text-xs sm:text-sm">{sub}</span>
                               ))}
                             </div>
                           </td>
                           <td className="p-4">
-                            <div className="font-mono text-sm font-bold text-slate-700">${item.total_monthly_fee}</div>
-                            <span className={`inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${statusStyle}`}>
+                            <div className="font-mono text-base font-bold text-slate-900">${item.total_monthly_fee}</div>
+                            <span className={`inline-block mt-1 px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${statusStyle}`}>
                               {item.payment_status || 'Pending'}
                             </span>
                           </td>
@@ -617,42 +691,42 @@ export default function AdminDashboard() {
                       )}
                       {activeTab === 'bookings' && (
                         <>
-                          <td className="p-4 pl-6 font-bold text-slate-900">{item.parent_name}</td>
+                          <td className="p-4 pl-6 font-bold text-slate-900 text-base">{item.parent_name}</td>
                           <td className="p-4">
-                            <div className="font-medium text-slate-700 text-sm">{item.email}</div>
-                            <div className="text-xs text-slate-500 font-mono">{item.phone}</div>
+                            <div className="font-medium text-slate-800 text-sm sm:text-base">{item.email}</div>
+                            <div className="text-sm text-slate-700 font-mono">{item.phone}</div>
                           </td>
                           <td className="p-4">
-                            <div className="font-medium text-slate-700 text-sm">{item.booking_date}</div>
-                            <div className="text-xs text-slate-500">{item.booking_time}</div>
+                            <div className="font-medium text-slate-800 text-sm sm:text-base">{item.booking_date}</div>
+                            <div className="text-sm text-slate-700">{item.booking_time}</div>
                           </td>
                         </>
                       )}
                       {activeTab === 'enquiries' && (
                         <>
                           <td className="p-4 pl-6">
-                            <div className="font-bold text-slate-900">{item.parent_name || '—'}</div>
-                            <div className="text-xs text-slate-500">{item.parent_email || 'No email provided'}</div>
-                            <div className="text-xs text-slate-500">{item.country || '—'}</div>
+                            <div className="font-bold text-slate-900 text-base">{item.parent_name || '—'}</div>
+                            <div className="text-sm text-slate-700">{item.parent_email || 'No email provided'}</div>
+                            <div className="text-sm text-slate-700">{item.country || '—'}</div>
                           </td>
                           <td className="p-4">
-                            <div className="font-bold text-slate-800 text-sm">{item.programme}</div>
-                            <div className="text-xs text-slate-500">{item.child_grade} • {item.learning_format}</div>
+                            <div className="font-bold text-slate-900 text-sm sm:text-base">{item.programme}</div>
+                            <div className="text-sm text-slate-700">{item.child_grade} • {item.learning_format}</div>
                           </td>
                           <td className="p-4">
-                            <div className="text-xs text-slate-600 max-w-[240px] line-clamp-2">
+                            <div className="text-sm text-slate-700 max-w-[260px] line-clamp-2">
                               {item.learning_goals || 'No learning notes added'}
                             </div>
                           </td>
                           <td className="p-4">
-                            <span className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${getEnquiryStatusStyle(item.enquiry_status)}`}>
+                            <span className={`inline-block px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${getEnquiryStatusStyle(item.enquiry_status)}`}>
                               {item.enquiry_status || 'New'}
                             </span>
                             {item.notes && (
-                              <div className="text-xs text-slate-500 max-w-[200px] truncate mt-1">{item.notes}</div>
+                              <div className="text-sm text-slate-700 max-w-[220px] truncate mt-1">{item.notes}</div>
                             )}
                             {item.created_at && (
-                              <div className="text-[11px] text-slate-400 mt-0.5">
+                              <div className="text-xs text-slate-600 mt-1">
                                 {new Date(item.created_at).toLocaleDateString()}
                               </div>
                             )}
@@ -674,6 +748,26 @@ export default function AdminDashboard() {
                         {activeTab === 'registrations' && item.parent_email && (
                           <a
                             href={`mailto:${encodeURIComponent(item.parent_email)}?subject=${encodeURIComponent(`Jet Consults Academy Enrollment - ${item.student_name}`)}`}
+                            title="Email Parent"
+                            className="inline-flex p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors border border-transparent hover:border-blue-100"
+                          >
+                            <Mail className="w-4 h-4" />
+                          </a>
+                        )}
+                        {activeTab === 'bookings' && hasValidBookingWhatsapp && (
+                          <a
+                            href={`https://wa.me/${bookingWhatsappDigits}?text=${bookingFollowUpMessage}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title="Confirm Booking on WhatsApp"
+                            className="inline-flex p-2 text-emerald-600 hover:bg-emerald-50 rounded-lg transition-colors border border-transparent hover:border-emerald-100"
+                          >
+                            <Phone className="w-4 h-4" />
+                          </a>
+                        )}
+                        {activeTab === 'bookings' && item.email && (
+                          <a
+                            href={`mailto:${encodeURIComponent(item.email)}?subject=${encodeURIComponent(`Jet Consults Academy Consultation - ${item.booking_date || ''}`)}`}
                             title="Email Parent"
                             className="inline-flex p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors border border-transparent hover:border-blue-100"
                           >
@@ -733,53 +827,53 @@ export default function AdminDashboard() {
                 <>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="col-span-2 sm:col-span-1 border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
-                      <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Parent Name</label>
+                      <label className="block text-sm font-bold text-slate-700 mb-2">Parent Name</label>
                       <input name="parent_name" defaultValue={editingItem?.parent_name} required className="w-full bg-transparent outline-none font-medium text-slate-900" />
                     </div>
                     <div className="col-span-2 sm:col-span-1 border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
-                      <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Parent Email</label>
+                      <label className="block text-sm font-bold text-slate-700 mb-2">Parent Email</label>
                       <input name="parent_email" type="email" defaultValue={editingItem?.parent_email} required className="w-full bg-transparent outline-none font-medium text-slate-900" />
                     </div>
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="col-span-2 sm:col-span-1 border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
-                      <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Parent WhatsApp</label>
+                      <label className="block text-sm font-bold text-slate-700 mb-2">Parent WhatsApp</label>
                       <input name="parent_whatsapp" defaultValue={editingItem?.parent_whatsapp} required className="w-full bg-transparent outline-none font-medium text-slate-900" />
                     </div>
                     <div className="col-span-2 sm:col-span-1 border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
-                      <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Country</label>
+                      <label className="block text-sm font-bold text-slate-700 mb-2">Country</label>
                       <input name="country" defaultValue={editingItem?.country || 'United States'} required className="w-full bg-transparent outline-none font-medium text-slate-900" />
                     </div>
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="col-span-2 sm:col-span-1 border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
-                      <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Student Name</label>
+                      <label className="block text-sm font-bold text-slate-700 mb-2">Student Name</label>
                       <input name="student_name" defaultValue={editingItem?.student_name} required className="w-full bg-transparent outline-none font-medium text-slate-900" />
                     </div>
                     <div className="col-span-2 sm:col-span-1 border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
-                      <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Grade</label>
+                      <label className="block text-sm font-bold text-slate-700 mb-2">Grade</label>
                       <input name="grade" defaultValue={editingItem?.grade} required className="w-full bg-transparent outline-none font-medium text-slate-900" />
                     </div>
                   </div>
                   <div className="border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
-                    <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">School Name</label>
+                    <label className="block text-sm font-bold text-slate-700 mb-2">School Name</label>
                     <input name="school_name" defaultValue={editingItem?.school_name} required className="w-full bg-transparent outline-none font-medium text-slate-900" />
                   </div>
                   <div className="border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
-                    <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Subjects (comma separated)</label>
+                    <label className="block text-sm font-bold text-slate-700 mb-2">Subjects (comma separated)</label>
                     <input name="subjects" defaultValue={editingItem?.subjects?.join(', ')} required className="w-full bg-transparent outline-none font-medium text-slate-900" placeholder="Math, Physics" />
                   </div>
                   <div className="border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
-                    <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Character Focus Needs</label>
+                    <label className="block text-sm font-bold text-slate-700 mb-2">Character Focus Needs</label>
                     <textarea name="character_focus" defaultValue={editingItem?.character_focus} className="w-full bg-transparent outline-none font-medium text-slate-900 resize-none" rows={3}></textarea>
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="col-span-2 sm:col-span-1 border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
-                      <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Monthly Fee</label>
+                      <label className="block text-sm font-bold text-slate-700 mb-2">Monthly Fee</label>
                       <input name="total_monthly_fee" type="number" step="0.01" defaultValue={editingItem?.total_monthly_fee} required className="w-full bg-transparent outline-none font-medium text-slate-900" />
                     </div>
                     <div className="col-span-2 sm:col-span-1 border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
-                      <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Payment Status</label>
+                      <label className="block text-sm font-bold text-slate-700 mb-2">Payment Status</label>
                       <select name="payment_status" defaultValue={editingItem?.payment_status || 'Pending'} className="w-full bg-transparent outline-none font-medium text-slate-900">
                         <option value="Pending">Pending</option>
                         <option value="Contacted">Contacted</option>
@@ -791,26 +885,26 @@ export default function AdminDashboard() {
               ) : activeTab === 'bookings' ? (
                 <>
                   <div className="border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
-                    <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Parent Name</label>
+                    <label className="block text-sm font-bold text-slate-700 mb-2">Parent Name</label>
                     <input name="parent_name" defaultValue={editingItem?.parent_name} required className="w-full bg-transparent outline-none font-medium text-slate-900" />
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="col-span-2 sm:col-span-1 border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
-                      <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Email</label>
+                      <label className="block text-sm font-bold text-slate-700 mb-2">Email</label>
                       <input name="email" type="email" defaultValue={editingItem?.email} required className="w-full bg-transparent outline-none font-medium text-slate-900" />
                     </div>
                     <div className="col-span-2 sm:col-span-1 border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
-                      <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Phone</label>
+                      <label className="block text-sm font-bold text-slate-700 mb-2">Phone</label>
                       <input name="phone" defaultValue={editingItem?.phone} required className="w-full bg-transparent outline-none font-medium text-slate-900" />
                     </div>
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="col-span-2 sm:col-span-1 border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
-                      <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Booking Date</label>
+                      <label className="block text-sm font-bold text-slate-700 mb-2">Booking Date</label>
                       <input name="booking_date" type="date" defaultValue={editingItem?.booking_date} required className="w-full bg-transparent outline-none font-medium text-slate-900" />
                     </div>
                     <div className="col-span-2 sm:col-span-1 border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
-                      <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Booking Time</label>
+                      <label className="block text-sm font-bold text-slate-700 mb-2">Booking Time</label>
                       <input name="booking_time" type="time" defaultValue={editingItem?.booking_time} required className="w-full bg-transparent outline-none font-medium text-slate-900" />
                     </div>
                   </div>
@@ -819,17 +913,17 @@ export default function AdminDashboard() {
                 <>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="col-span-2 sm:col-span-1 border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
-                      <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Parent Name</label>
+                      <label className="block text-sm font-bold text-slate-700 mb-2">Parent Name</label>
                       <input name="parent_name" defaultValue={editingItem?.parent_name} required className="w-full bg-transparent outline-none font-medium text-slate-900" />
                     </div>
                     <div className="col-span-2 sm:col-span-1 border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
-                      <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Parent Email</label>
+                      <label className="block text-sm font-bold text-slate-700 mb-2">Parent Email</label>
                       <input name="parent_email" type="email" defaultValue={editingItem?.parent_email || ''} className="w-full bg-transparent outline-none font-medium text-slate-900" placeholder="Optional" />
                     </div>
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="col-span-2 sm:col-span-1 border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
-                      <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Country</label>
+                      <label className="block text-sm font-bold text-slate-700 mb-2">Country</label>
                       <select name="country" defaultValue={editingItem?.country || 'United Kingdom'} className="w-full bg-transparent outline-none font-medium text-slate-900">
                         {TARGET_COUNTRIES.map((c) => (
                           <option key={c} value={c}>{c}</option>
@@ -837,7 +931,7 @@ export default function AdminDashboard() {
                       </select>
                     </div>
                     <div className="col-span-2 sm:col-span-1 border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
-                      <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Child&apos;s Grade</label>
+                      <label className="block text-sm font-bold text-slate-700 mb-2">Child&apos;s Grade</label>
                       <select name="child_grade" defaultValue={editingItem?.child_grade || 'Grade 5'} className="w-full bg-transparent outline-none font-medium text-slate-900">
                         {GRADE_OPTIONS.map((g) => (
                           <option key={g} value={g}>{g}</option>
@@ -847,7 +941,7 @@ export default function AdminDashboard() {
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="col-span-2 sm:col-span-1 border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
-                      <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Programme</label>
+                      <label className="block text-sm font-bold text-slate-700 mb-2">Programme</label>
                       <select name="programme" defaultValue={editingItem?.programme || 'Coding / Comp. Sci'} className="w-full bg-transparent outline-none font-medium text-slate-900">
                         {ENQUIRY_PROGRAMME_OPTIONS.map((p) => (
                           <option key={p} value={p}>{p}</option>
@@ -855,7 +949,7 @@ export default function AdminDashboard() {
                       </select>
                     </div>
                     <div className="col-span-2 sm:col-span-1 border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
-                      <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Learning Format</label>
+                      <label className="block text-sm font-bold text-slate-700 mb-2">Learning Format</label>
                       <select name="learning_format" defaultValue={editingItem?.learning_format || 'One-on-One Tutoring'} className="w-full bg-transparent outline-none font-medium text-slate-900">
                         <option value="One-on-One Tutoring">One-on-One Tutoring</option>
                         <option value="Small-Group Tutoring (3–5 students)">Small-Group Tutoring (3–5 students)</option>
@@ -863,7 +957,7 @@ export default function AdminDashboard() {
                     </div>
                   </div>
                   <div className="border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
-                    <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Enquiry Status</label>
+                    <label className="block text-sm font-bold text-slate-700 mb-2">Enquiry Status</label>
                     <select name="enquiry_status" defaultValue={editingItem?.enquiry_status || 'New'} className="w-full bg-transparent outline-none font-medium text-slate-900">
                       {ENQUIRY_STATUSES.map((status) => (
                         <option key={status} value={status}>{status}</option>
@@ -871,11 +965,11 @@ export default function AdminDashboard() {
                     </select>
                   </div>
                   <div className="border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
-                    <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Learning Goals</label>
+                    <label className="block text-sm font-bold text-slate-700 mb-2">Learning Goals</label>
                     <textarea name="learning_goals" defaultValue={editingItem?.learning_goals || ''} className="w-full bg-transparent outline-none font-medium text-slate-900 resize-none" rows={2}></textarea>
                   </div>
                   <div className="border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
-                    <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Admin Follow-up Notes</label>
+                    <label className="block text-sm font-bold text-slate-700 mb-2">Admin Follow-up Notes</label>
                     <textarea name="notes" defaultValue={editingItem?.notes || ''} placeholder="E.g. Proposed Tuesday 5pm GMT via WhatsApp..." className="w-full bg-transparent outline-none font-medium text-slate-900 resize-none" rows={3}></textarea>
                   </div>
                 </>

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { supabase } from '../services/supabase';
 import { sendRegistrationEmail } from '../services/emailService';
 import { CONTACT, normalizeWhatsappNumber } from '../constants';
+import { trackEvent } from '../services/analytics';
 import { Phone, Mail, CheckCircle2, ArrowRight } from 'lucide-react';
 
 const SUBJECT_PRICES: Record<string, number> = {
@@ -192,6 +193,11 @@ const RegistrationForm: React.FC<{ onBack: () => void; initialSubjects?: string[
         totalFee,
       });
 
+      trackEvent('registration_submit', {
+        subject_count: selectedSubjects.length,
+        total_fee: totalFee,
+        country,
+      });
       setSubmitted(true);
     } catch (err: any) {
       console.error('Error saving registration:', err);
@@ -230,23 +236,23 @@ const RegistrationForm: React.FC<{ onBack: () => void; initialSubjects?: string[
           <CheckCircle2 className="w-12 h-12 text-emerald-500" />
         </div>
         <h2 className="text-4xl sm:text-5xl font-extrabold text-slate-900 mb-5 tracking-tight">Registration Received!</h2>
-        <p className="text-lg text-slate-600 font-medium mb-8 leading-relaxed max-w-lg mx-auto">
+        <p className="text-lg text-slate-700 font-medium mb-8 leading-relaxed max-w-lg mx-auto">
           Thank you, <span className="font-bold text-slate-900">{parentName}</span>! We have registered{' '}
           <span className="font-bold text-slate-900">{studentName}</span> with an estimated monthly tuition of{' '}
-          <span className="text-indigo-600 font-extrabold bg-indigo-50 px-3 py-1 rounded-lg mx-1">${totalFee}/mo</span>.
+          <span className="text-indigo-700 font-extrabold bg-indigo-50 px-3 py-1 rounded-lg mx-1">${totalFee}/mo</span>.
         </p>
 
-        <div className="bg-slate-50 border border-slate-100 rounded-3xl p-6 sm:p-8 text-left space-y-4 mb-10">
-          <p className="text-xs font-black uppercase tracking-widest text-indigo-600">What Happens Next</p>
+        <div className="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-8 text-left space-y-4 mb-10">
+          <p className="text-sm font-black uppercase tracking-wider text-indigo-700">What Happens Next</p>
           <div className="flex items-start gap-3">
             <Mail className="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" />
-            <p className="text-sm text-slate-600 font-medium leading-relaxed">
+            <p className="text-base text-slate-700 font-medium leading-relaxed">
               Our Academic Director has been notified immediately and will send payment instructions and enrollment details to <strong className="text-slate-900">{parentEmail}</strong>.
             </p>
           </div>
           <div className="flex items-start gap-3">
             <Phone className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-            <p className="text-sm text-slate-600 font-medium leading-relaxed">
+            <p className="text-base text-slate-700 font-medium leading-relaxed">
               We will also contact you on WhatsApp (<strong className="text-slate-900">{parentWhatsapp}</strong>) to finalize your preferred schedule and complete tuition payment before assigning your child's tutor.
             </p>
           </div>
@@ -257,14 +263,14 @@ const RegistrationForm: React.FC<{ onBack: () => void; initialSubjects?: string[
             href={buildWhatsappSummaryUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full py-5 bg-[#25D366] text-white rounded-2xl font-extrabold uppercase tracking-widest text-sm shadow-xl shadow-emerald-200 hover:bg-[#20bd5a] hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-3"
+            className="w-full py-5 bg-[#25D366] text-white rounded-2xl font-extrabold uppercase tracking-wider text-base shadow-xl shadow-emerald-200 hover:bg-[#20bd5a] hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-3"
           >
             <Phone className="w-5 h-5 fill-current" />
             <span>Message Us on WhatsApp Now</span>
           </a>
           <button
             onClick={onBack}
-            className="w-full py-5 bg-slate-900 text-white rounded-2xl font-extrabold uppercase tracking-widest text-sm shadow-xl hover:bg-indigo-600 hover:-translate-y-1 transition-all duration-300"
+            className="w-full py-5 bg-slate-900 text-white rounded-2xl font-extrabold uppercase tracking-wider text-base shadow-xl hover:bg-indigo-600 hover:-translate-y-1 transition-all duration-300"
           >
             Return to Home
           </button>
@@ -278,14 +284,14 @@ const RegistrationForm: React.FC<{ onBack: () => void; initialSubjects?: string[
       <div className="mb-16">
         <button
           onClick={onBack}
-          className="group flex items-center text-indigo-600 font-bold text-xs uppercase tracking-[0.2em] mb-10 hover:text-indigo-800 transition-colors"
+          className="group flex items-center text-indigo-700 font-bold text-sm uppercase tracking-wider mb-10 hover:text-indigo-900 transition-colors"
         >
           <svg className="w-5 h-5 mr-3 group-hover:-translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M15 19l-7-7 7-7" /></svg>
           Back
         </button>
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
           <h1 className="text-5xl sm:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.1]">Student <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-blue-600">Registration</span></h1>
-          <span className="text-xs font-bold text-indigo-500 uppercase tracking-[0.2em] bg-indigo-50 px-4 py-2 rounded-full self-start sm:self-auto">Step {step} of 4</span>
+          <span className="text-sm font-bold text-indigo-700 uppercase tracking-wider bg-indigo-50 border border-indigo-200 px-4 py-2 rounded-full self-start sm:self-auto">Step {step} of 4</span>
         </div>
         {/* Progress Bar */}
         <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
@@ -303,27 +309,27 @@ const RegistrationForm: React.FC<{ onBack: () => void; initialSubjects?: string[
           <div className="space-y-10 animate-in slide-in-from-right-8 duration-500 relative z-10">
             <div>
               <h3 className="text-3xl font-extrabold text-slate-900 mb-3 tracking-tight">Parent & Student Details</h3>
-              <p className="text-lg text-slate-500 font-medium">Enter your contact details so we can send payment instructions and schedule options.</p>
+              <p className="text-lg text-slate-700 font-medium">Enter your contact details so we can send payment instructions and schedule options.</p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
               <div className="space-y-3">
-                <label className="text-xs font-bold text-slate-500 uppercase tracking-widest ml-2">Parent / Guardian Name</label>
+                <label className="text-sm font-bold text-slate-800 ml-1 block">Parent / Guardian Name</label>
                 <input
                   type="text"
                   value={parentName}
                   onChange={(e) => setParentName(e.target.value)}
-                  className="w-full px-6 py-4 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all font-medium text-slate-900 placeholder-slate-400"
+                  className="w-full px-6 py-4 rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all font-medium text-base text-slate-900 placeholder-slate-500"
                   placeholder="Sarah Johnson"
                 />
               </div>
               <div className="space-y-3">
-                <label className="text-xs font-bold text-slate-500 uppercase tracking-widest ml-2">Parent Email Address</label>
+                <label className="text-sm font-bold text-slate-800 ml-1 block">Parent Email Address</label>
                 <input
                   type="email"
                   value={parentEmail}
                   onChange={(e) => setParentEmail(e.target.value)}
-                  className="w-full px-6 py-4 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all font-medium text-slate-900 placeholder-slate-400"
+                  className="w-full px-6 py-4 rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all font-medium text-base text-slate-900 placeholder-slate-500"
                   placeholder="parent@example.com"
                 />
               </div>
@@ -331,28 +337,28 @@ const RegistrationForm: React.FC<{ onBack: () => void; initialSubjects?: string[
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
               <div className="space-y-3">
-                <label className="text-xs font-bold text-slate-500 uppercase tracking-widest ml-2">WhatsApp Number (with Country Code)</label>
+                <label className="text-sm font-bold text-slate-800 ml-1 block">WhatsApp Number (with Country Code)</label>
                 <input
                   type="tel"
                   value={parentWhatsapp}
                   onChange={(e) => setParentWhatsapp(e.target.value)}
-                  className="w-full px-6 py-4 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all font-medium text-slate-900 placeholder-slate-400"
+                  className="w-full px-6 py-4 rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all font-medium text-base text-slate-900 placeholder-slate-500"
                   placeholder="+1 555 234 5678 / +44 7700 900077"
                 />
               </div>
               <div className="space-y-3">
-                <label className="text-xs font-bold text-slate-500 uppercase tracking-widest ml-2">Country / Region</label>
+                <label className="text-sm font-bold text-slate-800 ml-1 block">Country / Region</label>
                 <div className="relative">
                   <select
                     value={country}
                     onChange={(e) => setCountry(e.target.value)}
-                    className="w-full px-6 py-4 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all font-medium text-slate-900 appearance-none cursor-pointer"
+                    className="w-full px-6 py-4 rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all font-medium text-base text-slate-900 appearance-none cursor-pointer"
                   >
                     {COUNTRIES.map((c) => (
                       <option key={c} value={c}>{c}</option>
                     ))}
                   </select>
-                  <div className="absolute inset-y-0 right-0 flex items-center px-6 pointer-events-none text-slate-400">
+                  <div className="absolute inset-y-0 right-0 flex items-center px-6 pointer-events-none text-slate-500">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" /></svg>
                   </div>
                 </div>
@@ -361,22 +367,22 @@ const RegistrationForm: React.FC<{ onBack: () => void; initialSubjects?: string[
 
             <div className="pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-8">
               <div className="space-y-3">
-                <label className="text-xs font-bold text-slate-500 uppercase tracking-widest ml-2">Student Full Name</label>
+                <label className="text-sm font-bold text-slate-800 ml-1 block">Student Full Name</label>
                 <input
                   type="text"
                   value={studentName}
                   onChange={(e) => setStudentName(e.target.value)}
-                  className="w-full px-6 py-4 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all font-medium text-slate-900 placeholder-slate-400"
+                  className="w-full px-6 py-4 rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all font-medium text-base text-slate-900 placeholder-slate-500"
                   placeholder="Jane Doe"
                 />
               </div>
               <div className="space-y-3">
-                <label className="text-xs font-bold text-slate-500 uppercase tracking-widest ml-2">Current Grade</label>
+                <label className="text-sm font-bold text-slate-800 ml-1 block">Current Grade</label>
                 <div className="relative">
                   <select
                     value={grade}
                     onChange={(e) => setGrade(e.target.value)}
-                    className="w-full px-6 py-4 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all font-medium text-slate-900 appearance-none cursor-pointer"
+                    className="w-full px-6 py-4 rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all font-medium text-base text-slate-900 appearance-none cursor-pointer"
                   >
                     <option>Ages 4-8 (Early Literacy)</option>
                     <option>Grade 1</option>
@@ -392,7 +398,7 @@ const RegistrationForm: React.FC<{ onBack: () => void; initialSubjects?: string[
                     <option>Grade 11</option>
                     <option>Grade 12</option>
                   </select>
-                  <div className="absolute inset-y-0 right-0 flex items-center px-6 pointer-events-none text-slate-400">
+                  <div className="absolute inset-y-0 right-0 flex items-center px-6 pointer-events-none text-slate-500">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" /></svg>
                   </div>
                 </div>
@@ -400,19 +406,19 @@ const RegistrationForm: React.FC<{ onBack: () => void; initialSubjects?: string[
             </div>
 
             <div className="space-y-3">
-              <label className="text-xs font-bold text-slate-500 uppercase tracking-widest ml-2">School Name</label>
+              <label className="text-sm font-bold text-slate-800 ml-1 block">School Name</label>
               <input
                 type="text"
                 value={schoolName}
                 onChange={(e) => setSchoolName(e.target.value)}
-                className="w-full px-6 py-4 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all font-medium text-slate-900 placeholder-slate-400"
+                className="w-full px-6 py-4 rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all font-medium text-base text-slate-900 placeholder-slate-500"
                 placeholder="Lakeside Secondary School"
               />
-              <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-2 ml-2">We align tutoring with your child's school curriculum and time zone.</p>
+              <p className="text-sm text-slate-600 font-medium mt-2 ml-1">We align tutoring with your child's school curriculum and time zone.</p>
             </div>
 
             {stepError && (
-              <div className="p-4 bg-red-50 text-red-600 rounded-xl border border-red-100 text-sm font-medium">
+              <div className="p-4 bg-red-50 text-red-700 rounded-xl border border-red-200 text-sm sm:text-base font-medium">
                 {stepError}
               </div>
             )}
@@ -420,7 +426,7 @@ const RegistrationForm: React.FC<{ onBack: () => void; initialSubjects?: string[
             <div className="pt-4">
               <button
                 onClick={handleStepOneNext}
-                className="w-full py-5 bg-indigo-600 text-white rounded-2xl font-extrabold uppercase tracking-widest text-sm shadow-xl shadow-indigo-200 hover:bg-indigo-700 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center group"
+                className="w-full py-5 bg-indigo-600 text-white rounded-2xl font-extrabold uppercase tracking-wider text-base shadow-xl shadow-indigo-200 hover:bg-indigo-700 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center group"
               >
                 Continue to Academic Profile
                 <ArrowRight className="w-5 h-5 ml-3 group-hover:translate-x-1 transition-transform" />
@@ -433,31 +439,31 @@ const RegistrationForm: React.FC<{ onBack: () => void; initialSubjects?: string[
           <div className="space-y-10 animate-in slide-in-from-right-8 duration-500 relative z-10">
             <div>
               <h3 className="text-3xl font-extrabold text-slate-900 mb-3 tracking-tight">Academic Profile</h3>
-              <p className="text-lg text-slate-500 font-medium">Which subjects need reinforcement? <span className="text-indigo-600 font-bold">(Starting at $70/subject)</span></p>
+              <p className="text-lg text-slate-700 font-medium">Which subjects need reinforcement? <span className="text-indigo-700 font-bold">(Starting at $70/subject)</span></p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {['Reading & Writing (Ages 4-8)', 'English (Grades 3-9)', 'Math (Grades 3-9)', 'Yoruba Language', 'Igbo Language', 'Mathematics', 'Physics', 'Chemistry', 'Biology', 'Coding'].map(sub => {
                 const meta = getDisplayMeta(sub);
                 return (
-                <label key={sub} className={`flex items-center p-6 rounded-2xl border-2 cursor-pointer transition-all duration-300 ${selectedSubjects.includes(sub) ? 'bg-indigo-50 border-indigo-600 shadow-md' : 'bg-slate-50 border-transparent hover:border-indigo-200 hover:bg-white'}`}>
+                <label key={sub} className={`flex items-center p-6 rounded-2xl border-2 cursor-pointer transition-all duration-300 ${selectedSubjects.includes(sub) ? 'bg-indigo-50 border-indigo-600 shadow-md' : 'bg-slate-50 border-slate-200/70 hover:border-indigo-200 hover:bg-white'}`}>
                   <input type="checkbox" className="hidden" checked={selectedSubjects.includes(sub)} onChange={() => toggleSubject(sub)} />
-                  <div className={`w-6 h-6 rounded-md flex items-center justify-center mr-4 shrink-0 transition-colors ${selectedSubjects.includes(sub) ? 'bg-indigo-600 text-white' : 'bg-white border-2 border-slate-300'}`}>
+                  <div className={`w-6 h-6 rounded-md flex items-center justify-center mr-4 shrink-0 transition-colors ${selectedSubjects.includes(sub) ? 'bg-indigo-600 text-white' : 'bg-white border-2 border-slate-400'}`}>
                     {selectedSubjects.includes(sub) && <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" /></svg>}
                   </div>
                   <div className="flex flex-col w-full">
                     <div className="flex justify-between items-center gap-2 w-full">
-                      <span className={`font-bold text-lg ${selectedSubjects.includes(sub) ? 'text-indigo-900' : 'text-slate-700'}`}>{meta.label}</span>
+                      <span className={`font-bold text-lg ${selectedSubjects.includes(sub) ? 'text-indigo-950' : 'text-slate-800'}`}>{meta.label}</span>
                       {getOldPrice(sub) > getPrice(sub) && (
-                        <span className="text-[10px] bg-red-100 text-red-600 px-2 py-0.5 rounded-full font-bold shrink-0">SAVE ${(getOldPrice(sub) - getPrice(sub))}</span>
+                        <span className="text-xs bg-red-100 text-red-700 px-2.5 py-0.5 rounded-full font-bold shrink-0">SAVE ${(getOldPrice(sub) - getPrice(sub))}</span>
                       )}
                     </div>
                     {meta.gradeBand && (
-                      <span className="text-xs font-medium text-slate-500 mt-0.5">{meta.gradeBand}</span>
+                      <span className="text-sm font-medium text-slate-600 mt-0.5">{meta.gradeBand}</span>
                     )}
                     <div className="flex items-center space-x-2 mt-1.5">
-                      <span className="text-sm font-black text-indigo-600">${getPrice(sub)}<span className="text-[10px] text-indigo-500 uppercase tracking-widest font-bold">/mo</span></span>
+                      <span className="text-base font-black text-indigo-700">${getPrice(sub)}<span className="text-xs sm:text-sm text-indigo-600 font-bold">/mo</span></span>
                       {getOldPrice(sub) > getPrice(sub) && (
-                        <span className="text-xs font-bold text-slate-400 line-through decoration-2">${getOldPrice(sub)}</span>
+                        <span className="text-sm font-bold text-slate-500 line-through decoration-2">${getOldPrice(sub)}</span>
                       )}
                     </div>
                   </div>
@@ -466,11 +472,11 @@ const RegistrationForm: React.FC<{ onBack: () => void; initialSubjects?: string[
               })}
             </div>
             <div className="flex gap-4 pt-6">
-              <button onClick={prevStep} className="flex-1 py-5 bg-slate-100 text-slate-600 rounded-2xl font-extrabold uppercase tracking-widest text-sm hover:bg-slate-200 transition-colors">Back</button>
+              <button onClick={prevStep} className="flex-1 py-5 bg-slate-100 text-slate-700 rounded-2xl font-extrabold uppercase tracking-wider text-base hover:bg-slate-200 transition-colors">Back</button>
               <button
                 onClick={nextStep}
                 disabled={selectedSubjects.length === 0}
-                className="flex-[2] py-5 bg-indigo-600 text-white rounded-2xl font-extrabold uppercase tracking-widest text-sm shadow-xl shadow-indigo-200 hover:bg-indigo-700 hover:-translate-y-1 transition-all duration-300 disabled:opacity-50 disabled:hover:translate-y-0 disabled:shadow-none flex items-center justify-center group"
+                className="flex-[2] py-5 bg-indigo-600 text-white rounded-2xl font-extrabold uppercase tracking-wider text-base shadow-xl shadow-indigo-200 hover:bg-indigo-700 hover:-translate-y-1 transition-all duration-300 disabled:opacity-50 disabled:hover:translate-y-0 disabled:shadow-none flex items-center justify-center group"
               >
                 Character & Values
                 <ArrowRight className="w-5 h-5 ml-3 group-hover:translate-x-1 transition-transform" />
@@ -483,33 +489,33 @@ const RegistrationForm: React.FC<{ onBack: () => void; initialSubjects?: string[
           <div className="space-y-10 animate-in slide-in-from-right-8 duration-500 relative z-10">
             <div>
               <h3 className="text-3xl font-extrabold text-slate-900 mb-3 tracking-tight">Holistic Development</h3>
-              <p className="text-lg text-slate-500 font-medium">Our mission includes building responsible, disciplined, and confident individuals.</p>
+              <p className="text-lg text-slate-700 font-medium">Our mission includes building responsible, disciplined, and confident individuals.</p>
             </div>
             <div className="space-y-6">
               <div className="space-y-3">
-                <label className="text-xs font-bold text-slate-500 uppercase tracking-widest ml-2">Character Focus Areas</label>
+                <label className="text-sm font-bold text-slate-800 ml-1 block">Character Focus Areas</label>
                 <textarea
                   value={characterFocus}
                   onChange={(e) => setCharacterFocus(e.target.value)}
-                  className="w-full px-6 py-5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all font-medium text-slate-900 placeholder-slate-400 h-40 resize-none"
+                  className="w-full px-6 py-5 rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all font-medium text-base text-slate-900 placeholder-slate-500 h-40 resize-none"
                   placeholder="E.g. Building discipline in homework, responsibility, focus, and confidence..."
                 ></textarea>
               </div>
-              <div className="p-8 bg-indigo-50 rounded-3xl border border-indigo-100 flex items-start space-x-5">
-                <div className="bg-white p-3 rounded-2xl shadow-sm border border-indigo-50 shrink-0">
+              <div className="p-8 bg-indigo-50 rounded-3xl border border-indigo-200/70 flex items-start space-x-5">
+                <div className="bg-white p-3 rounded-2xl shadow-sm border border-indigo-100 shrink-0">
                   <svg className="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                 </div>
                 <div>
-                  <h4 className="text-indigo-900 font-extrabold text-sm uppercase tracking-widest mb-2">Our Core Values</h4>
-                  <p className="text-base text-indigo-700 leading-relaxed font-medium">
+                  <h4 className="text-indigo-950 font-extrabold text-sm sm:text-base uppercase tracking-wider mb-2">Our Core Values</h4>
+                  <p className="text-base text-indigo-900 leading-relaxed font-medium">
                     We prioritize 1-on-1 mentorship (and small peer groups of 3 to 5 students) focused on academic mastery, self-discipline, and strong personal character.
                   </p>
                 </div>
               </div>
             </div>
             <div className="flex gap-4 pt-6">
-              <button onClick={prevStep} className="flex-1 py-5 bg-slate-100 text-slate-600 rounded-2xl font-extrabold uppercase tracking-widest text-sm hover:bg-slate-200 transition-colors">Back</button>
-              <button onClick={nextStep} className="flex-[2] py-5 bg-indigo-600 text-white rounded-2xl font-extrabold uppercase tracking-widest text-sm shadow-xl shadow-indigo-200 hover:bg-indigo-700 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center group">
+              <button onClick={prevStep} className="flex-1 py-5 bg-slate-100 text-slate-700 rounded-2xl font-extrabold uppercase tracking-wider text-base hover:bg-slate-200 transition-colors">Back</button>
+              <button onClick={nextStep} className="flex-[2] py-5 bg-indigo-600 text-white rounded-2xl font-extrabold uppercase tracking-wider text-base shadow-xl shadow-indigo-200 hover:bg-indigo-700 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center group">
                 Review Enrollment
                 <ArrowRight className="w-5 h-5 ml-3 group-hover:translate-x-1 transition-transform" />
               </button>
@@ -521,37 +527,37 @@ const RegistrationForm: React.FC<{ onBack: () => void; initialSubjects?: string[
           <div className="space-y-10 animate-in slide-in-from-right-8 duration-500 relative z-10">
             <div>
               <h3 className="text-3xl font-extrabold text-slate-900 mb-3 tracking-tight">Enrollment Summary</h3>
-              <p className="text-lg text-slate-500 font-medium">No payment is charged on this page. Submit your registration and we will contact you via WhatsApp and email with payment instructions.</p>
+              <p className="text-lg text-slate-700 font-medium">No payment is charged on this page. Submit your registration and we will contact you via WhatsApp and email with payment instructions.</p>
             </div>
 
-            <div className="bg-indigo-50/60 p-6 rounded-2xl border border-indigo-100 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+            <div className="bg-indigo-50/70 p-6 rounded-2xl border border-indigo-200/70 grid grid-cols-1 sm:grid-cols-2 gap-4 text-base">
               <div>
-                <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 block">Parent / Guardian</span>
+                <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-600 block mb-1">Parent / Guardian</span>
                 <span className="font-bold text-slate-900">{parentName}</span>
-                <span className="block text-slate-500 text-xs">{parentEmail} • {parentWhatsapp}</span>
+                <span className="block text-slate-700 text-sm mt-0.5">{parentEmail} • {parentWhatsapp}</span>
               </div>
               <div>
-                <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 block">Student & Region</span>
+                <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-600 block mb-1">Student & Region</span>
                 <span className="font-bold text-slate-900">{studentName} ({grade})</span>
-                <span className="block text-slate-500 text-xs">{schoolName} • {country}</span>
+                <span className="block text-slate-700 text-sm mt-0.5">{schoolName} • {country}</span>
               </div>
             </div>
 
-            <div className="bg-slate-50 p-8 sm:p-10 rounded-[2.5rem] border border-slate-100 space-y-6">
+            <div className="bg-slate-50 p-8 sm:p-10 rounded-[2.5rem] border border-slate-200 space-y-6">
               {selectedSubjects.map(sub => {
                 const meta = getDisplayMeta(sub);
                 return (
                 <div key={sub} className="flex justify-between items-center pb-6 border-b border-slate-200 last:border-0 last:pb-0">
                   <div>
                     <p className="font-extrabold text-slate-900 text-lg mb-1">{meta.label} Tutoring</p>
-                    <p className="text-[10px] text-slate-500 uppercase font-bold tracking-widest">
+                    <p className="text-xs sm:text-sm text-slate-600 font-semibold tracking-wide">
                       {meta.gradeBand ? <>{meta.gradeBand} <span className="mx-2">•</span> </> : null}8 Lessons / Month <span className="mx-2">•</span> 60 Min Each
                     </p>
                   </div>
                   <div className="flex flex-col items-end">
-                    <span className="font-extrabold text-indigo-600 text-xl">${getPrice(sub)}.00</span>
+                    <span className="font-extrabold text-indigo-700 text-xl">${getPrice(sub)}.00</span>
                     {getOldPrice(sub) > getPrice(sub) && (
-                      <span className="text-xs font-bold text-slate-400 line-through decoration-2">${getOldPrice(sub)}.00</span>
+                      <span className="text-sm font-bold text-slate-500 line-through decoration-2">${getOldPrice(sub)}.00</span>
                     )}
                   </div>
                 </div>
@@ -559,23 +565,23 @@ const RegistrationForm: React.FC<{ onBack: () => void; initialSubjects?: string[
               })}
               <div className="pt-6 flex justify-between items-center">
                 <span className="font-extrabold text-slate-900 text-xl">Estimated Monthly Fee</span>
-                <span className="font-black text-indigo-600 text-4xl">${calculateTotal(selectedSubjects)}.00</span>
+                <span className="font-black text-indigo-700 text-4xl">${calculateTotal(selectedSubjects)}.00</span>
               </div>
             </div>
 
-            <div className="p-6 bg-slate-900 rounded-2xl text-xs font-medium text-slate-300 leading-relaxed">
-              <span className="text-indigo-400 font-bold mr-2">* Note:</span> Classes are held on <strong className="text-white">Google Meet</strong>. Teachers are assigned once the first monthly payment is confirmed via our WhatsApp &amp; email onboarding team. Fees are subject to review based on student challenges.
+            <div className="p-6 bg-slate-900 rounded-2xl text-sm sm:text-base font-medium text-slate-100 leading-relaxed">
+              <span className="text-indigo-300 font-bold mr-2">* Note:</span> Classes are held on <strong className="text-white">Google Meet</strong>. Teachers are assigned once the first monthly payment is confirmed via our WhatsApp &amp; email onboarding team. Fees are subject to review based on student challenges.
             </div>
 
             {error && (
-              <div className="p-4 bg-red-50 text-red-600 rounded-xl border border-red-100 text-sm font-medium text-center">
+              <div className="p-4 bg-red-50 text-red-700 rounded-xl border border-red-200 text-sm sm:text-base font-medium text-center">
                 {error}
               </div>
             )}
 
             <div className="flex gap-4 pt-6">
-              <button disabled={isSubmitting} onClick={prevStep} className="flex-1 py-5 bg-slate-100 text-slate-600 rounded-2xl font-extrabold uppercase tracking-widest text-sm hover:bg-slate-200 transition-colors disabled:opacity-50">Back</button>
-              <button disabled={isSubmitting} onClick={handleSubmit} className="flex-[2] py-5 bg-emerald-500 text-white rounded-2xl font-extrabold uppercase tracking-widest text-sm shadow-xl shadow-emerald-200 hover:bg-emerald-600 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center space-x-3 disabled:opacity-50 disabled:hover:-translate-y-0 disabled:shadow-none">
+              <button disabled={isSubmitting} onClick={prevStep} className="flex-1 py-5 bg-slate-100 text-slate-700 rounded-2xl font-extrabold uppercase tracking-wider text-base hover:bg-slate-200 transition-colors disabled:opacity-50">Back</button>
+              <button disabled={isSubmitting} onClick={handleSubmit} className="flex-[2] py-5 bg-emerald-600 text-white rounded-2xl font-extrabold uppercase tracking-wider text-base shadow-xl shadow-emerald-200 hover:bg-emerald-700 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center space-x-3 disabled:opacity-50 disabled:hover:translate-y-0 disabled:shadow-none">
                 {isSubmitting ? (
                   <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                 ) : (

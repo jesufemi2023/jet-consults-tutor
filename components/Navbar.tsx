@@ -66,7 +66,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentPage }) => {
                   {BRANDING.name.split(' ').slice(1).join(' ')}
                 </span>
               </div>
-              <span className="text-[11px] font-extrabold uppercase tracking-[0.3em] text-indigo-600/90 mt-1.5 border-t border-indigo-100 pt-1 leading-none">
+              <span className="text-xs font-extrabold uppercase tracking-[0.22em] text-indigo-700 mt-1.5 border-t border-indigo-100 pt-1 leading-none">
                 {BRANDING.subtitle}
               </span>
             </div>
@@ -84,7 +84,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentPage }) => {
               <button 
                 key={item.id}
                 onClick={() => handleLinkClick(item.id)}
-                className={`relative px-6 py-2 rounded-xl text-[13px] font-bold uppercase tracking-wider transition-all duration-300 ${currentPage === item.id || (currentPage === 'home' && item.id === 'home') ? 'text-indigo-700' : 'text-slate-500 hover:text-slate-900'}`}
+                className={`relative px-5 py-2 rounded-xl text-sm font-bold tracking-wide transition-all duration-300 ${currentPage === item.id || (currentPage === 'home' && item.id === 'home') ? 'text-indigo-700' : 'text-slate-700 hover:text-slate-900'}`}
               >
                 {(currentPage === item.id || (currentPage === 'home' && item.id === 'home')) && (
                   <motion.div 
@@ -102,14 +102,14 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentPage }) => {
           <div className="flex items-center gap-4">
             <button 
               onClick={() => onNavigate('booking')}
-              className="hidden md:flex items-center gap-2.5 px-6 py-2.5 rounded-2xl text-[13px] font-bold uppercase tracking-wider text-slate-700 hover:text-indigo-600 hover:bg-white transition-all border border-transparent hover:border-slate-200 hover:shadow-sm"
+              className="hidden md:flex items-center gap-2.5 px-6 py-2.5 rounded-2xl text-sm font-bold tracking-wide text-slate-800 hover:text-indigo-700 hover:bg-white transition-all border border-transparent hover:border-slate-200 hover:shadow-sm"
             >
               <Calendar className="w-4 h-4" />
               Book Call
             </button>
             <button 
               onClick={() => onNavigate('register')}
-              className="hidden sm:flex items-center gap-2 bg-slate-900 text-white px-8 py-3.5 rounded-2xl text-[13px] font-extrabold uppercase tracking-widest hover:bg-indigo-600 hover:shadow-2xl hover:shadow-indigo-200 transition-all transform hover:-translate-y-0.5 group"
+              className="hidden sm:flex items-center gap-2 bg-slate-900 text-white px-7 py-3.5 rounded-2xl text-sm font-extrabold tracking-wide hover:bg-indigo-600 hover:shadow-2xl hover:shadow-indigo-200 transition-all transform hover:-translate-y-0.5 group"
             >
               Enroll Now
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

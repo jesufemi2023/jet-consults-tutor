@@ -1,16 +1,23 @@
 import React, { useState, useEffect } from 'react';
+import type { Session } from '@supabase/supabase-js';
 import { supabase } from '../services/supabase';
 import { 
   Users, Calendar, Trash2, Edit2, Plus, 
-  X, Check, AlertCircle, RefreshCw, Lock, Phone, Mail
+  X, Check, AlertCircle, RefreshCw, Lock, Phone, Mail, LogOut, ShieldAlert
 } from 'lucide-react';
 
 type Tab = 'registrations' | 'bookings';
 
 export default function AdminDashboard() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [session, setSession] = useState<Session | null>(null);
+  const [authChecking, setAuthChecking] = useState(true);
+  const [isAuthorizedAdmin, setIsAuthorizedAdmin] = useState(false);
+  const [adminCheckMessage, setAdminCheckMessage] = useState<string | null>(null);
+
+  const [emailInput, setEmailInput] = useState('');
   const [passwordInput, setPasswordInput] = useState('');
-  const [loginError, setLoginError] = useState(false);
+  const [authLoading, setAuthLoading] = useState(false);
+  const [loginError, setLoginError] = useState<string | null>(null);
 
   const [activeTab, setActiveTab] = useState<Tab>('registrations');
   const [data, setData] = useState<any[]>([]);
@@ -20,11 +27,77 @@ export default function AdminDashboard() {
   const [isEditing, setIsEditing] = useState(false);
   const [editingItem, setEditingItem] = useState<any | null>(null);
 
+  const verifyAdminRole = async (activeSession: Session | null) => {
+    if (!supabase || !activeSession) {
+      setIsAuthorizedAdmin(false);
+      setAdminCheckMessage(null);
+      setAuthChecking(false);
+      return;
+    }
+
+    setAuthChecking(true);
+    setAdminCheckMessage(null);
+    try {
+      const { data: isAdmin, error: rpcError } = await supabase.rpc('is_admin');
+      if (rpcError) {
+        if (rpcError.code === 'PGRST202' || rpcError.message?.toLowerCase().includes('is_admin')) {
+          setIsAuthorizedAdmin(false);
+          setAdminCheckMessage(
+            'Database admin verification is not yet enabled. Please run supabase/security_hardening.sql in Supabase and register this account in public.admin_users.'
+          );
+        } else {
+          setIsAuthorizedAdmin(false);
+          setAdminCheckMessage(rpcError.message || 'Unable to verify administrator permissions.');
+        }
+        return;
+      }
+
+      if (isAdmin === true) {
+        setIsAuthorizedAdmin(true);
+      } else {
+        setIsAuthorizedAdmin(false);
+        setAdminCheckMessage(
+          `Access denied: ${activeSession.user.email || 'this account'} is not listed in public.admin_users.`
+        );
+      }
+    } catch (err: any) {
+      setIsAuthorizedAdmin(false);
+      setAdminCheckMessage(err?.message || 'Unable to verify administrator permissions.');
+    } finally {
+      setAuthChecking(false);
+    }
+  };
+
   useEffect(() => {
-    if (isAuthenticated) {
+    if (!supabase) {
+      setAuthChecking(false);
+      return;
+    }
+
+    let mounted = true;
+    supabase.auth.getSession().then(({ data: { session: currentSession } }) => {
+      if (!mounted) return;
+      setSession(currentSession);
+      verifyAdminRole(currentSession);
+    });
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      if (!mounted) return;
+      setSession(nextSession);
+      verifyAdminRole(nextSession);
+    });
+
+    return () => {
+      mounted = false;
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (session && isAuthorizedAdmin) {
       fetchData(activeTab);
     }
-  }, [activeTab, isAuthenticated]);
+  }, [activeTab, session, isAuthorizedAdmin]);
 
   const fetchData = async (table: Tab) => {
     if (!supabase) {
@@ -51,18 +124,52 @@ export default function AdminDashboard() {
     }
   };
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    const correctPassword = import.meta.env.VITE_ADMIN_PASSWORD || 'admin123';
-    if (passwordInput === correctPassword) {
-      setIsAuthenticated(true);
-      setLoginError(false);
-    } else {
-      setLoginError(true);
+    if (!supabase) {
+      setLoginError('Supabase is not configured. Please add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to your environment.');
+      return;
+    }
+
+    setAuthLoading(true);
+    setLoginError(null);
+    try {
+      const { error: signInError } = await supabase.auth.signInWithPassword({
+        email: emailInput.trim(),
+        password: passwordInput,
+      });
+      if (signInError) {
+        setLoginError(signInError.message || 'Invalid login credentials.');
+      } else {
+        setPasswordInput('');
+      }
+    } catch (err: any) {
+      setLoginError(err?.message || 'Sign-in failed. Please try again.');
+    } finally {
+      setAuthLoading(false);
     }
   };
 
-  if (!isAuthenticated) {
+  const handleSignOut = async () => {
+    if (!supabase) return;
+    await supabase.auth.signOut();
+    setData([]);
+    setIsAuthorizedAdmin(false);
+    setAdminCheckMessage(null);
+  };
+
+  if (authChecking) {
+    return (
+      <div className="min-h-screen bg-slate-900 flex items-center justify-center p-6 font-sans">
+        <div className="text-center text-white space-y-4">
+          <RefreshCw className="w-8 h-8 animate-spin mx-auto text-indigo-400" />
+          <p className="font-semibold text-slate-300">Verifying admin session...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!session) {
     return (
       <div className="min-h-screen bg-slate-900 flex items-center justify-center p-6 font-sans">
         <div className="max-w-md w-full bg-white rounded-[2.5rem] p-10 shadow-3xl animate-in fade-in zoom-in-95 duration-500">
@@ -70,40 +177,84 @@ export default function AdminDashboard() {
             <div className="w-20 h-20 bg-indigo-50 text-indigo-600 rounded-3xl flex items-center justify-center mb-6">
               <Lock className="w-10 h-10" />
             </div>
-            <h1 className="text-3xl font-black text-slate-900 tracking-tight">Admin Gate</h1>
-            <p className="text-slate-500 font-medium mt-2">Enter your secure credentials to access the dashboard.</p>
+            <h1 className="text-3xl font-black text-slate-900 tracking-tight">Admin Sign In</h1>
+            <p className="text-slate-500 font-medium mt-2">Sign in with your Supabase administrator account.</p>
           </div>
 
-          <form onSubmit={handleLogin} className="space-y-6">
+          <form onSubmit={handleLogin} className="space-y-5">
             <div className="space-y-2">
-              <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-2">Access Password</label>
+              <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-2">Admin Email</label>
+              <input 
+                type="email"
+                required
+                value={emailInput}
+                onChange={(e) => setEmailInput(e.target.value)}
+                className="w-full px-6 py-4 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-4 focus:ring-indigo-100 outline-none transition-all font-bold text-slate-900"
+                placeholder="admin@jettutor.com"
+                autoFocus
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-2">Password</label>
               <input 
                 type="password"
+                required
                 value={passwordInput}
                 onChange={(e) => setPasswordInput(e.target.value)}
                 className={`w-full px-6 py-4 rounded-2xl border ${loginError ? 'border-red-200 bg-red-50' : 'border-slate-200 bg-slate-50'} focus:bg-white focus:ring-4 focus:ring-indigo-100 outline-none transition-all font-bold text-slate-900`}
                 placeholder="••••••••"
-                autoFocus
               />
               {loginError && (
-                <p className="text-red-500 text-xs font-bold mt-2 ml-2 flex items-center italic">
-                  <AlertCircle className="w-3 h-3 mr-1" />
-                  Incorrect password. Please try again.
+                <p className="text-red-500 text-xs font-bold mt-2 ml-2 flex items-center">
+                  <AlertCircle className="w-3.5 h-3.5 mr-1.5 shrink-0" />
+                  {loginError}
                 </p>
               )}
             </div>
 
             <button 
               type="submit"
-              className="w-full py-5 bg-slate-900 text-white rounded-2xl font-black text-sm uppercase tracking-widest shadow-xl hover:bg-indigo-600 hover:-translate-y-1 active:translate-y-0 transition-all duration-300"
+              disabled={authLoading}
+              className="w-full py-5 bg-slate-900 text-white rounded-2xl font-black text-sm uppercase tracking-widest shadow-xl hover:bg-indigo-600 hover:-translate-y-1 active:translate-y-0 transition-all duration-300 disabled:opacity-60"
             >
-              Sign In
+              {authLoading ? 'Signing In...' : 'Sign In'}
             </button>
           </form>
 
           <p className="mt-10 text-center text-[10px] uppercase font-black tracking-widest text-slate-300">
             Protected by JET Consults Academy
           </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!isAuthorizedAdmin) {
+    return (
+      <div className="min-h-screen bg-slate-900 flex items-center justify-center p-6 font-sans">
+        <div className="max-w-md w-full bg-white rounded-[2.5rem] p-10 shadow-3xl text-center space-y-6">
+          <div className="w-20 h-20 bg-amber-50 text-amber-600 rounded-3xl flex items-center justify-center mx-auto">
+            <ShieldAlert className="w-10 h-10" />
+          </div>
+          <h1 className="text-2xl font-black text-slate-900">Administrator Access Required</h1>
+          <p className="text-slate-600 text-sm font-medium leading-relaxed">
+            {adminCheckMessage || 'Your account does not have administrator permissions.'}
+          </p>
+          <div className="flex gap-3 pt-2">
+            <button
+              onClick={() => verifyAdminRole(session)}
+              className="flex-1 py-4 bg-indigo-600 text-white rounded-2xl font-bold text-sm hover:bg-indigo-700 transition-colors"
+            >
+              Retry Check
+            </button>
+            <button
+              onClick={handleSignOut}
+              className="flex-1 py-4 bg-slate-100 text-slate-700 rounded-2xl font-bold text-sm hover:bg-slate-200 transition-colors"
+            >
+              Sign Out
+            </button>
+          </div>
         </div>
       </div>
     );
@@ -191,20 +342,30 @@ export default function AdminDashboard() {
             <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">Admin Dashboard</h1>
             <p className="text-slate-500 font-medium mt-1">Manage platform data securely.</p>
           </div>
-          <div className="flex space-x-2 bg-white p-1 rounded-xl shadow-sm border border-slate-200">
-            <button 
-              onClick={() => setActiveTab('registrations')}
-              className={`px-4 py-2 rounded-lg text-sm font-bold flex items-center transition-all ${activeTab === 'registrations' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-600 hover:bg-slate-100'}`}
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex space-x-2 bg-white p-1 rounded-xl shadow-sm border border-slate-200">
+              <button 
+                onClick={() => setActiveTab('registrations')}
+                className={`px-4 py-2 rounded-lg text-sm font-bold flex items-center transition-all ${activeTab === 'registrations' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-600 hover:bg-slate-100'}`}
+              >
+                <Users className="w-4 h-4 mr-2" />
+                Registrations
+              </button>
+              <button 
+                onClick={() => setActiveTab('bookings')}
+                className={`px-4 py-2 rounded-lg text-sm font-bold flex items-center transition-all ${activeTab === 'bookings' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-600 hover:bg-slate-100'}`}
+              >
+                <Calendar className="w-4 h-4 mr-2" />
+                Bookings
+              </button>
+            </div>
+            <button
+              onClick={handleSignOut}
+              className="px-4 py-2.5 bg-white text-slate-600 hover:text-red-600 hover:bg-red-50 rounded-xl text-sm font-bold flex items-center border border-slate-200 shadow-sm transition-all"
+              title="Sign Out"
             >
-              <Users className="w-4 h-4 mr-2" />
-              Registrations
-            </button>
-            <button 
-              onClick={() => setActiveTab('bookings')}
-              className={`px-4 py-2 rounded-lg text-sm font-bold flex items-center transition-all ${activeTab === 'bookings' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-600 hover:bg-slate-100'}`}
-            >
-              <Calendar className="w-4 h-4 mr-2" />
-              Bookings
+              <LogOut className="w-4 h-4 mr-2" />
+              Sign Out
             </button>
           </div>
         </div>

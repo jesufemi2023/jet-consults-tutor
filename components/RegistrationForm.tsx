@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../services/supabase';
 import { sendRegistrationEmail } from '../services/emailService';
-import { CONTACT } from '../constants';
+import { CONTACT, normalizeWhatsappNumber } from '../constants';
 import { Phone, Mail, CheckCircle2, ArrowRight } from 'lucide-react';
 
 const SUBJECT_PRICES: Record<string, number> = {
@@ -62,7 +62,21 @@ const getDisplayMeta = (sub: string): { label: string; gradeBand?: string } =>
 const calculateTotal = (subjects: string[]) => subjects.reduce((sum, sub) => sum + getPrice(sub), 0);
 
 const isValidEmail = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
-const isValidPhone = (phone: string) => phone.replace(/\D/g, '').length >= 7;
+const isValidPhone = (phone: string, selectedCountry: string) => {
+  const trimmed = phone.trim();
+  const normalized = normalizeWhatsappNumber(trimmed, selectedCountry);
+  if (!normalized || normalized.startsWith('0')) return false;
+  if (trimmed.startsWith('+') || trimmed.startsWith('00')) {
+    return normalized.length >= 10;
+  }
+  return (
+    selectedCountry === 'Nigeria' ||
+    selectedCountry === 'United Kingdom' ||
+    selectedCountry === 'United States' ||
+    selectedCountry === 'Canada' ||
+    /^0[789][01]\d{8}$/.test(trimmed.replace(/\D/g, ''))
+  ) && normalized.length >= 11;
+};
 
 const RegistrationForm: React.FC<{ onBack: () => void; initialSubjects?: string[] }> = ({
   onBack,
@@ -106,8 +120,8 @@ const RegistrationForm: React.FC<{ onBack: () => void; initialSubjects?: string[
       setStepError('Please enter a valid parent email address.');
       return;
     }
-    if (!isValidPhone(parentWhatsapp)) {
-      setStepError('Please enter a valid WhatsApp number including country code (e.g. +1 or +44).');
+    if (!isValidPhone(parentWhatsapp, country)) {
+      setStepError('Please enter a valid WhatsApp number with country code (e.g. +44 7700 900077, +1 555 234 5678, or +234 706 073 7554).');
       return;
     }
     if (!studentName.trim() || !schoolName.trim()) {
@@ -137,7 +151,11 @@ const RegistrationForm: React.FC<{ onBack: () => void; initialSubjects?: string[
     setError(null);
 
     const totalFee = calculateTotal(selectedSubjects);
-    const cleanedWhatsapp = parentWhatsapp.trim();
+    const normalizedDigits = normalizeWhatsappNumber(parentWhatsapp, country);
+    const cleanedWhatsapp =
+      normalizedDigits && !normalizedDigits.startsWith('0')
+        ? `+${normalizedDigits}`
+        : parentWhatsapp.trim();
 
     try {
       const { error: dbError } = await supabase

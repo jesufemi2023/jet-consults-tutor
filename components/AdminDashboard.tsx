@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { supabase } from '../services/supabase';
 import { EnquiryStatus } from '../types';
-import { GRADE_OPTIONS, TARGET_COUNTRIES } from '../constants';
+import { GRADE_OPTIONS, TARGET_COUNTRIES, normalizeWhatsappNumber } from '../constants';
 import { 
   Users, Calendar, MessageSquare, Trash2, Edit2, Plus, 
   X, Check, AlertCircle, RefreshCw, Lock, Phone, Mail, LogOut, ShieldAlert
@@ -572,7 +572,8 @@ export default function AdminDashboard() {
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {displayedData.map((item) => {
-                    const whatsappDigits = (item.parent_whatsapp || '').replace(/\D/g, '');
+                    const whatsappDigits = normalizeWhatsappNumber(item.parent_whatsapp || '', item.country);
+                    const hasValidWhatsappLink = Boolean(whatsappDigits && !whatsappDigits.startsWith('0'));
                     const followUpMessage = encodeURIComponent(
                       `Hello ${item.parent_name || 'Parent'}, thank you for registering ${item.student_name || 'your child'} with Jet Consults Academy! Your estimated monthly tuition is $${item.total_monthly_fee || 0}/month. Here are your payment instructions and next steps:`
                     );
@@ -659,7 +660,7 @@ export default function AdminDashboard() {
                         </>
                       )}
                       <td className="p-4 pr-6 text-right space-x-1 whitespace-nowrap">
-                        {activeTab === 'registrations' && whatsappDigits && (
+                        {activeTab === 'registrations' && hasValidWhatsappLink && (
                           <a
                             href={`https://wa.me/${whatsappDigits}?text=${followUpMessage}`}
                             target="_blank"

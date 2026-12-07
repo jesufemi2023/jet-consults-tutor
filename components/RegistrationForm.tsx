@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { supabase } from '../services/supabase';
 import { sendRegistrationEmail } from '../services/emailService';
 import { CONTACT } from '../constants';
@@ -13,6 +13,7 @@ const SUBJECT_PRICES: Record<string, number> = {
   'Mathematics': 120,
   'Physics': 120,
   'Chemistry': 120,
+  'Biology': 100,
   'Coding': 120,
 };
 
@@ -25,12 +26,26 @@ const SUBJECT_OLD_PRICES: Record<string, number> = {
   'Mathematics': 150,
   'Physics': 150,
   'Chemistry': 150,
+  'Biology': 120,
   'Coding': 150,
 };
 
+const SUBJECT_DISPLAY_META: Record<string, { label: string; gradeBand?: string }> = {
+  'Reading & Writing (Ages 4-8)': { label: 'Early Literacy (Ages 4–8)', gradeBand: 'Ages 4–8 (Pre-K – Grade 2)' },
+  'English (Grades 3-9)': { label: 'English (Grades 1–9)', gradeBand: 'Grades 1–9' },
+  'Math (Grades 3-9)': { label: 'Math (Grades 1–9)', gradeBand: 'Grades 1–9' },
+  'Yoruba Language': { label: 'Yoruba Language', gradeBand: 'Grades 1–12 & Early Literacy (Ages 4–8)' },
+  'Igbo Language': { label: 'Igbo Language', gradeBand: 'Grades 1–12 & Early Literacy (Ages 4–8)' },
+  'Mathematics': { label: 'Advanced Mathematics', gradeBand: 'Grades 10–12' },
+  'Physics': { label: 'Physics', gradeBand: 'Grades 10–12' },
+  'Chemistry': { label: 'Chemistry', gradeBand: 'Grades 10–12' },
+  'Biology': { label: 'Biology' },
+  'Coding': { label: 'Coding / Comp. Sci', gradeBand: 'Grades 1–12' },
+};
+
 const COUNTRIES = [
-  'United States',
   'United Kingdom',
+  'United States',
   'Canada',
   'Germany',
   'France',
@@ -42,12 +57,17 @@ const COUNTRIES = [
 
 const getPrice = (sub: string) => SUBJECT_PRICES[sub] || 120;
 const getOldPrice = (sub: string) => SUBJECT_OLD_PRICES[sub] || 150;
+const getDisplayMeta = (sub: string): { label: string; gradeBand?: string } =>
+  SUBJECT_DISPLAY_META[sub] || { label: sub };
 const calculateTotal = (subjects: string[]) => subjects.reduce((sum, sub) => sum + getPrice(sub), 0);
 
 const isValidEmail = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 const isValidPhone = (phone: string) => phone.replace(/\D/g, '').length >= 7;
 
-const RegistrationForm: React.FC<{ onBack: () => void }> = ({ onBack }) => {
+const RegistrationForm: React.FC<{ onBack: () => void; initialSubjects?: string[] }> = ({
+  onBack,
+  initialSubjects,
+}) => {
   const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -58,12 +78,18 @@ const RegistrationForm: React.FC<{ onBack: () => void }> = ({ onBack }) => {
   const [parentName, setParentName] = useState('');
   const [parentEmail, setParentEmail] = useState('');
   const [parentWhatsapp, setParentWhatsapp] = useState('');
-  const [country, setCountry] = useState('United States');
+  const [country, setCountry] = useState('United Kingdom');
   const [studentName, setStudentName] = useState('');
   const [grade, setGrade] = useState('Grade 7');
   const [schoolName, setSchoolName] = useState('');
   const [characterFocus, setCharacterFocus] = useState('');
-  const [selectedSubjects, setSelectedSubjects] = useState<string[]>([]);
+  const [selectedSubjects, setSelectedSubjects] = useState<string[]>(initialSubjects || []);
+
+  useEffect(() => {
+    if (initialSubjects && initialSubjects.length > 0) {
+      setSelectedSubjects(initialSubjects);
+    }
+  }, [initialSubjects]);
 
   const toggleSubject = (sub: string) => {
     setSelectedSubjects(prev =>
@@ -335,6 +361,8 @@ const RegistrationForm: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                     className="w-full px-6 py-4 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all font-medium text-slate-900 appearance-none cursor-pointer"
                   >
                     <option>Ages 4-8 (Early Literacy)</option>
+                    <option>Grade 1</option>
+                    <option>Grade 2</option>
                     <option>Grade 3</option>
                     <option>Grade 4</option>
                     <option>Grade 5</option>
@@ -390,20 +418,25 @@ const RegistrationForm: React.FC<{ onBack: () => void }> = ({ onBack }) => {
               <p className="text-lg text-slate-500 font-medium">Which subjects need reinforcement? <span className="text-indigo-600 font-bold">(Starting at $70/subject)</span></p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {['Reading & Writing (Ages 4-8)', 'English (Grades 3-9)', 'Math (Grades 3-9)', 'Yoruba Language', 'Igbo Language', 'Mathematics', 'Physics', 'Chemistry', 'Coding'].map(sub => (
+              {['Reading & Writing (Ages 4-8)', 'English (Grades 3-9)', 'Math (Grades 3-9)', 'Yoruba Language', 'Igbo Language', 'Mathematics', 'Physics', 'Chemistry', 'Biology', 'Coding'].map(sub => {
+                const meta = getDisplayMeta(sub);
+                return (
                 <label key={sub} className={`flex items-center p-6 rounded-2xl border-2 cursor-pointer transition-all duration-300 ${selectedSubjects.includes(sub) ? 'bg-indigo-50 border-indigo-600 shadow-md' : 'bg-slate-50 border-transparent hover:border-indigo-200 hover:bg-white'}`}>
                   <input type="checkbox" className="hidden" checked={selectedSubjects.includes(sub)} onChange={() => toggleSubject(sub)} />
-                  <div className={`w-6 h-6 rounded-md flex items-center justify-center mr-4 transition-colors ${selectedSubjects.includes(sub) ? 'bg-indigo-600 text-white' : 'bg-white border-2 border-slate-300'}`}>
+                  <div className={`w-6 h-6 rounded-md flex items-center justify-center mr-4 shrink-0 transition-colors ${selectedSubjects.includes(sub) ? 'bg-indigo-600 text-white' : 'bg-white border-2 border-slate-300'}`}>
                     {selectedSubjects.includes(sub) && <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" /></svg>}
                   </div>
                   <div className="flex flex-col w-full">
-                    <div className="flex justify-between items-center w-full">
-                      <span className={`font-bold text-lg ${selectedSubjects.includes(sub) ? 'text-indigo-900' : 'text-slate-700'}`}>{sub}</span>
+                    <div className="flex justify-between items-center gap-2 w-full">
+                      <span className={`font-bold text-lg ${selectedSubjects.includes(sub) ? 'text-indigo-900' : 'text-slate-700'}`}>{meta.label}</span>
                       {getOldPrice(sub) > getPrice(sub) && (
-                        <span className="text-[10px] bg-red-100 text-red-600 px-2 py-0.5 rounded-full font-bold">SAVE ${(getOldPrice(sub) - getPrice(sub))}</span>
+                        <span className="text-[10px] bg-red-100 text-red-600 px-2 py-0.5 rounded-full font-bold shrink-0">SAVE ${(getOldPrice(sub) - getPrice(sub))}</span>
                       )}
                     </div>
-                    <div className="flex items-center space-x-2 mt-1">
+                    {meta.gradeBand && (
+                      <span className="text-xs font-medium text-slate-500 mt-0.5">{meta.gradeBand}</span>
+                    )}
+                    <div className="flex items-center space-x-2 mt-1.5">
                       <span className="text-sm font-black text-indigo-600">${getPrice(sub)}<span className="text-[10px] text-indigo-500 uppercase tracking-widest font-bold">/mo</span></span>
                       {getOldPrice(sub) > getPrice(sub) && (
                         <span className="text-xs font-bold text-slate-400 line-through decoration-2">${getOldPrice(sub)}</span>
@@ -411,7 +444,8 @@ const RegistrationForm: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                     </div>
                   </div>
                 </label>
-              ))}
+                );
+              })}
             </div>
             <div className="flex gap-4 pt-6">
               <button onClick={prevStep} className="flex-1 py-5 bg-slate-100 text-slate-600 rounded-2xl font-extrabold uppercase tracking-widest text-sm hover:bg-slate-200 transition-colors">Back</button>
@@ -450,7 +484,7 @@ const RegistrationForm: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                 <div>
                   <h4 className="text-indigo-900 font-extrabold text-sm uppercase tracking-widest mb-2">Our Core Values</h4>
                   <p className="text-base text-indigo-700 leading-relaxed font-medium">
-                    We prioritize 1-on-1 mentorship (and small peer groups up to 4 students) focused on academic mastery, self-discipline, and strong personal character.
+                    We prioritize 1-on-1 mentorship (and small peer groups of 3 to 5 students) focused on academic mastery, self-discipline, and strong personal character.
                   </p>
                 </div>
               </div>
@@ -486,11 +520,15 @@ const RegistrationForm: React.FC<{ onBack: () => void }> = ({ onBack }) => {
             </div>
 
             <div className="bg-slate-50 p-8 sm:p-10 rounded-[2.5rem] border border-slate-100 space-y-6">
-              {selectedSubjects.map(sub => (
+              {selectedSubjects.map(sub => {
+                const meta = getDisplayMeta(sub);
+                return (
                 <div key={sub} className="flex justify-between items-center pb-6 border-b border-slate-200 last:border-0 last:pb-0">
                   <div>
-                    <p className="font-extrabold text-slate-900 text-lg mb-1">{sub} Tutoring</p>
-                    <p className="text-[10px] text-slate-500 uppercase font-bold tracking-widest">2x / Week <span className="mx-2">•</span> 1hr Sessions</p>
+                    <p className="font-extrabold text-slate-900 text-lg mb-1">{meta.label} Tutoring</p>
+                    <p className="text-[10px] text-slate-500 uppercase font-bold tracking-widest">
+                      {meta.gradeBand ? <>{meta.gradeBand} <span className="mx-2">•</span> </> : null}8 Lessons / Month <span className="mx-2">•</span> 60 Min Each
+                    </p>
                   </div>
                   <div className="flex flex-col items-end">
                     <span className="font-extrabold text-indigo-600 text-xl">${getPrice(sub)}.00</span>
@@ -499,7 +537,8 @@ const RegistrationForm: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                     )}
                   </div>
                 </div>
-              ))}
+                );
+              })}
               <div className="pt-6 flex justify-between items-center">
                 <span className="font-extrabold text-slate-900 text-xl">Estimated Monthly Fee</span>
                 <span className="font-black text-indigo-600 text-4xl">${calculateTotal(selectedSubjects)}.00</span>
@@ -507,7 +546,7 @@ const RegistrationForm: React.FC<{ onBack: () => void }> = ({ onBack }) => {
             </div>
 
             <div className="p-6 bg-slate-900 rounded-2xl text-xs font-medium text-slate-300 leading-relaxed">
-              <span className="text-indigo-400 font-bold mr-2">* Note:</span> Classes are held on <strong className="text-white">Google Meet</strong>. Teachers are assigned once the first monthly payment is confirmed via our WhatsApp & email onboarding team. Fees are subject to review based on student challenges.
+              <span className="text-indigo-400 font-bold mr-2">* Note:</span> Classes are held on <strong className="text-white">Google Meet</strong>. Teachers are assigned once the first monthly payment is confirmed via our WhatsApp &amp; email onboarding team. Fees are subject to review based on student challenges.
             </div>
 
             {error && (
@@ -524,7 +563,7 @@ const RegistrationForm: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                 ) : (
                   <CheckCircle2 className="w-5 h-5" />
                 )}
-                <span>{isSubmitting ? 'Submitting...' : 'Complete Registration'}</span>
+                <span>{isSubmitting ? 'Submitting...' : 'Submit Registration'}</span>
               </button>
             </div>
           </div>

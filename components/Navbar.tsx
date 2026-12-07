@@ -76,6 +76,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentPage }) => {
           <div className="hidden lg:flex items-center gap-1 bg-slate-100/40 p-1.5 rounded-2xl border border-slate-200/30 backdrop-blur-md">
             {[
               { id: 'home', label: 'Home' },
+              { id: 'programs', label: 'Programmes' },
               { id: 'values', label: 'Values' },
               { id: 'stories', label: 'Stories' },
               { id: 'teachers', label: 'Founder' }
@@ -139,6 +140,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentPage }) => {
             <div className="flex flex-col p-5 gap-2">
               {[
                 { id: 'home', label: 'Home' },
+                { id: 'programs', label: 'Programmes' },
                 { id: 'values', label: 'Our Values' },
                 { id: 'stories', label: 'Success Stories' },
                 { id: 'teachers', label: 'Founder Profile' }

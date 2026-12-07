@@ -1,13 +1,41 @@
 
 import React, { useState } from 'react';
-import { Subject, ConsultationRequest, TutoringPlan, GradeLevel } from '../types.ts';
+import { Subject, ConsultationRequest, TutoringPlan, GradeLevel, IntroLessonPrefill } from '../types.ts';
 import { generateStudyPlan } from '../services/geminiService.ts';
 
 interface ConsultationFormProps {
   onNavigate?: (page: any) => void;
+  onBookIntro?: (prefill: IntroLessonPrefill) => void;
 }
 
-const ConsultationForm: React.FC<ConsultationFormProps> = ({ onNavigate }) => {
+const mapSubjectToIntroProgramme = (subject: Subject, grade: string): string => {
+  switch (subject) {
+    case Subject.CODING:
+      return 'Coding / Comp. Sci';
+    case Subject.MATHS:
+      return grade === GradeLevel.GRADE_10 || grade === GradeLevel.GRADE_11 || grade === GradeLevel.GRADE_12
+        ? 'Advanced Mathematics'
+        : 'Math (Grades 1–9)';
+    case Subject.ENGLISH:
+      return 'English (Grades 1–9)';
+    case Subject.LITERACY:
+      return 'Early Literacy (Ages 4–8)';
+    case Subject.PHYSICS:
+      return 'Physics';
+    case Subject.CHEMISTRY:
+      return 'Chemistry';
+    case Subject.BIOLOGY:
+      return 'Biology';
+    case Subject.YORUBA:
+      return 'Yoruba Language';
+    case Subject.IGBO:
+      return 'Igbo Language';
+    default:
+      return 'Math (Grades 1–9)';
+  }
+};
+
+const ConsultationForm: React.FC<ConsultationFormProps> = ({ onNavigate, onBookIntro }) => {
   const [loading, setLoading] = useState(false);
   const [plan, setPlan] = useState<TutoringPlan | null>(null);
   const [formData, setFormData] = useState<ConsultationRequest>({
@@ -98,9 +126,30 @@ const ConsultationForm: React.FC<ConsultationFormProps> = ({ onNavigate }) => {
             </div>
           </div>
           
-          <div className="pt-8 border-t border-slate-100">
+          <div className="pt-8 border-t border-slate-100 flex flex-col sm:flex-row gap-4">
+            {onBookIntro && (
+              <button
+                type="button"
+                className="flex-1 py-6 px-6 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-2xl font-extrabold text-sm uppercase tracking-widest shadow-xl shadow-emerald-500/20 hover:-translate-y-1 transition-all duration-300"
+                onClick={() =>
+                  onBookIntro({
+                    parentName: formData.parentName,
+                    parentEmail: formData.email,
+                    childGrade:
+                      formData.grade === GradeLevel.AGE_4_8
+                        ? 'Ages 4-8 (Early Literacy)'
+                        : formData.grade,
+                    programme: mapSubjectToIntroProgramme(formData.subject, formData.grade),
+                    learningGoals: formData.description || undefined,
+                  })
+                }
+              >
+                Request Free Intro Lesson
+              </button>
+            )}
             <button 
-              className="w-full py-6 bg-slate-900 text-white rounded-2xl font-extrabold text-sm uppercase tracking-widest shadow-xl hover:bg-indigo-600 hover:-translate-y-1 transition-all duration-300"
+              type="button"
+              className="flex-1 py-6 px-6 bg-slate-900 text-white rounded-2xl font-extrabold text-sm uppercase tracking-widest shadow-xl hover:bg-indigo-600 hover:-translate-y-1 transition-all duration-300"
               onClick={() => {
                 if (onNavigate) {
                   onNavigate('register');

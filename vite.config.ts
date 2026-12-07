@@ -36,6 +36,7 @@ export default defineConfig(({ mode }) => {
       server: {
         port: 3000,
         host: '0.0.0.0',
+        hmr: false,
       },
       plugins: [react(), localStudyPlanApiPlugin(env.GEMINI_API_KEY || process.env.GEMINI_API_KEY)],
       resolve: {

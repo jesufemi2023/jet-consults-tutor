@@ -110,17 +110,16 @@ export async function generateStudyPlanFromPayload(
     The student is in ${grade} and is struggling with ${subject}. 
     
     LOGISTICS CONTEXT:
-    - Classes are twice a week, 1 hour each.
-    - Conducted via Google Meet.
-    - Students are grouped by same country, school, and grade (Max 5 per class).
-    - 1-on-1 tutoring is also an option.
-    - Monthly payment is required upfront. 
+    - 8 lessons per month (twice a week, 60 minutes per lesson).
+    - Conducted live via Google Meet.
+    - Small-group tutoring is 3 to 5 students per class (matched by grade and curriculum).
+    - One-on-one personalised tutoring is also available.
+    - Monthly payment is required upfront after the free introductory lesson. 
     
     PRICING TIERS:
     - Yoruba Language & Igbo Language: $70 per subject/month.
-    - Age 4-8 (Early Literacy): $100 per subject/month.
-    - Grades 3-9: $100 per subject/month.
-    - Grades 10-12 (Advanced STEM): $120 per subject/month.
+    - Age 4-8 (Early Literacy), Grades 1-9, & Biology: $100 per subject/month.
+    - Grades 10-12 (Advanced STEM: Mathematics, Physics, Chemistry, Coding): $120 per subject/month.
     
     CORE VALUES (Must be integrated into the study plan):
     - Academic Excellence & Technical Mastery.

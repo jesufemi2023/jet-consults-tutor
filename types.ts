@@ -13,6 +13,8 @@ export enum Subject {
 
 export enum GradeLevel {
   AGE_4_8 = 'Age 4-8 (Early Literacy)',
+  GRADE_1 = 'Grade 1',
+  GRADE_2 = 'Grade 2',
   GRADE_3 = 'Grade 3',
   GRADE_4 = 'Grade 4',
   GRADE_5 = 'Grade 5',
@@ -23,6 +25,41 @@ export enum GradeLevel {
   GRADE_10 = 'Grade 10',
   GRADE_11 = 'Grade 11',
   GRADE_12 = 'Grade 12'
+}
+
+export type LearningFormat =
+  | 'One-on-One Tutoring'
+  | 'Small-Group Tutoring (3–5 students)';
+
+export type EnquiryStatus =
+  | 'New'
+  | 'Contacted'
+  | 'Trial Scheduled'
+  | 'Converted'
+  | 'Closed';
+
+export interface IntroLessonPrefill {
+  programme?: string;
+  learningFormat?: LearningFormat;
+  parentName?: string;
+  parentEmail?: string;
+  childGrade?: string;
+  learningGoals?: string;
+}
+
+export interface EnquiryRecord {
+  id: string;
+  parent_name: string;
+  parent_email: string | null;
+  country: string;
+  child_grade: string;
+  programme: string;
+  learning_format: string;
+  learning_goals: string | null;
+  source: string;
+  enquiry_status: EnquiryStatus;
+  notes: string | null;
+  created_at: string;
 }
 
 export interface Student {

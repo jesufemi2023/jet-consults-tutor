@@ -14,7 +14,7 @@ const IntroLessonOffer: React.FC<IntroLessonOfferProps> = ({ onBookIntro, onBook
 
       <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16 relative z-10">
         <div className="text-center lg:text-left max-w-2xl">
-          <p className="text-sm font-bold tracking-[0.16em] text-indigo-200 uppercase mb-5">
+          <p className="text-base font-bold tracking-[0.14em] text-indigo-200 uppercase mb-5">
             Free Introductory Lesson · Grades 1–12 &amp; Early Literacy (Ages 4–8)
           </p>
           <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight mb-6 leading-[1.12] text-balance">
@@ -24,11 +24,11 @@ const IntroLessonOffer: React.FC<IntroLessonOfferProps> = ({ onBookIntro, onBook
             Let your child experience a live Google Meet session before committing to a monthly plan. Send your request via WhatsApp—our team confirms a time in your timezone and reviews the best 1-on-1 or small-group (3–5 students) fit before anything is booked.
           </p>
 
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-left text-base text-slate-100 font-medium">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-left text-base sm:text-lg text-slate-100 font-medium">
             {[
               '1 free 60-minute live lesson',
               'No payment card required to request',
-              'UK, USA & Canada timezone friendly',
+              'UK, Europe, USA & Canada timezone friendly',
               'Times confirmed directly on WhatsApp',
             ].map((point) => (
               <li key={point} className="flex items-center gap-2.5">
@@ -43,18 +43,18 @@ const IntroLessonOffer: React.FC<IntroLessonOfferProps> = ({ onBookIntro, onBook
           <button
             type="button"
             onClick={onBookIntro}
-            className="w-full px-8 py-5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-2xl font-extrabold text-base transition-all shadow-2xl shadow-indigo-950/50 flex items-center justify-center gap-3 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="w-full px-6 sm:px-8 py-5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-2xl font-extrabold text-lg transition-all shadow-2xl shadow-indigo-950/50 flex items-center justify-center gap-3 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             <span>Book a Free Introductory Lesson</span>
-            <ArrowRight className="w-5 h-5" />
+            <ArrowRight className="w-5 h-5 shrink-0" />
           </button>
 
           <button
             type="button"
             onClick={onBookCall}
-            className="w-full px-8 py-4 bg-white/10 hover:bg-white/15 text-white border border-white/20 rounded-2xl font-bold text-base transition-all flex items-center justify-center gap-3 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="w-full px-6 sm:px-8 py-4 bg-white/10 hover:bg-white/15 text-white border border-white/20 rounded-2xl font-bold text-lg transition-all flex items-center justify-center gap-3 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
-            <Calendar className="w-5 h-5" />
+            <Calendar className="w-5 h-5 shrink-0" />
             <span>Schedule a Call Instead</span>
           </button>
 
@@ -64,9 +64,9 @@ const IntroLessonOffer: React.FC<IntroLessonOfferProps> = ({ onBookIntro, onBook
             )}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full px-8 py-4 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-2xl font-extrabold text-base transition-all flex items-center justify-center gap-3 shadow-xl shadow-emerald-950/30 whitespace-nowrap"
+            className="w-full px-6 sm:px-8 py-4 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-2xl font-extrabold text-lg transition-all flex items-center justify-center gap-3 shadow-xl shadow-emerald-950/30 text-center"
           >
-            <Phone className="w-5 h-5 fill-current" />
+            <Phone className="w-5 h-5 fill-current shrink-0" />
             <span>Chat Directly on WhatsApp</span>
           </a>
         </div>

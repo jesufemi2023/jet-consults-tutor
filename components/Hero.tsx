@@ -92,9 +92,9 @@ const Hero: React.FC<HeroProps> = ({
         >
           <motion.p
             variants={itemVariants}
-            className="text-sm sm:text-base font-bold tracking-[0.12em] text-indigo-700 uppercase mb-6"
+            className="text-base sm:text-lg font-bold tracking-[0.1em] text-indigo-700 uppercase mb-6"
           >
-            Online Tutoring · Grades 1–12 &amp; Early Literacy (Ages 4–8) · UK, USA &amp; Canada
+            Online Tutoring · Grades 1–12 &amp; Early Literacy (Ages 4–8) · UK, Europe, USA &amp; Canada
           </motion.p>
 
           <motion.h1
@@ -141,7 +141,7 @@ const Hero: React.FC<HeroProps> = ({
           {/* Quiet Tertiary Actions */}
           <motion.div
             variants={itemVariants}
-            className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 text-base font-bold text-slate-700 mb-10"
+            className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 text-base sm:text-lg font-bold text-slate-700 mb-10"
           >
             <a
               href={`https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(
@@ -180,8 +180,8 @@ const Hero: React.FC<HeroProps> = ({
                 <BookOpen className="w-5 h-5 text-indigo-600" />
               </div>
               <div>
-                <h2 className="font-extrabold text-slate-900 text-lg leading-snug">Grades 1–12 (+ Ages 4–8 Literacy)</h2>
-                <p className="text-slate-700 text-[15px] sm:text-base mt-1.5 leading-relaxed font-medium">
+                <h2 className="font-extrabold text-slate-900 text-lg sm:text-xl leading-snug">Grades 1–12 (+ Ages 4–8 Literacy)</h2>
+                <p className="text-slate-700 text-base sm:text-[17px] mt-1.5 leading-relaxed font-medium">
                   Coding, STEM, Math, English, Physics, Chemistry, Biology &amp; Languages for Grades 1–12, plus Early Literacy for Ages 4–8.
                 </p>
               </div>
@@ -192,8 +192,8 @@ const Hero: React.FC<HeroProps> = ({
                 <Users className="w-5 h-5 text-blue-600" />
               </div>
               <div>
-                <h2 className="font-extrabold text-slate-900 text-lg leading-snug">1-on-1 &amp; Small Groups (3–5)</h2>
-                <p className="text-slate-700 text-[15px] sm:text-base mt-1.5 leading-relaxed font-medium">
+                <h2 className="font-extrabold text-slate-900 text-lg sm:text-xl leading-snug">1-on-1 &amp; Small Groups (3–5)</h2>
+                <p className="text-slate-700 text-base sm:text-[17px] mt-1.5 leading-relaxed font-medium">
                   Choose personalised one-on-one coaching or small classes of 3 to 5 students.
                 </p>
               </div>
@@ -204,8 +204,8 @@ const Hero: React.FC<HeroProps> = ({
                 <Clock className="w-5 h-5 text-violet-600" />
               </div>
               <div>
-                <h2 className="font-extrabold text-slate-900 text-lg leading-snug">8 Lessons/Month · 60 Mins</h2>
-                <p className="text-slate-700 text-[15px] sm:text-base mt-1.5 leading-relaxed font-medium">
+                <h2 className="font-extrabold text-slate-900 text-lg sm:text-xl leading-snug">8 Lessons/Month · 60 Mins</h2>
+                <p className="text-slate-700 text-base sm:text-[17px] mt-1.5 leading-relaxed font-medium">
                   Consistent twice-weekly 60-minute live classes on Google Meet across timezones.
                 </p>
               </div>
@@ -216,8 +216,8 @@ const Hero: React.FC<HeroProps> = ({
                 <Gift className="w-5 h-5 text-emerald-600" />
               </div>
               <div>
-                <h2 className="font-extrabold text-slate-900 text-lg leading-snug">Free Introductory Lesson</h2>
-                <p className="text-slate-700 text-[15px] sm:text-base mt-1.5 leading-relaxed font-medium">
+                <h2 className="font-extrabold text-slate-900 text-lg sm:text-xl leading-snug">Free Introductory Lesson</h2>
+                <p className="text-slate-700 text-base sm:text-[17px] mt-1.5 leading-relaxed font-medium">
                   Request a free 60-minute introductory session via WhatsApp—times are confirmed with you directly.
                 </p>
               </div>
@@ -248,7 +248,7 @@ const Hero: React.FC<HeroProps> = ({
             <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent" />
 
             <div className="absolute inset-0 p-8 flex flex-col justify-end">
-              <p className="text-white text-base font-bold mb-3">
+              <p className="text-white text-lg font-bold mb-3">
                 Live Google Meet Lessons · Structured Academic &amp; Character Mentorship
               </p>
               <div className="flex gap-2">

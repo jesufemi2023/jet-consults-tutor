@@ -32,8 +32,8 @@ const FounderProfile: React.FC = () => {
                 {/* Verification Badge */}
                 <div className="absolute top-6 left-6 right-6 flex justify-between items-start">
                   <div className="bg-white/95 backdrop-blur-md px-4 py-2 rounded-xl flex items-center space-x-2 shadow-xl border border-white/40">
-                    <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_10px_rgba(16,185,129,0.5)]"></span>
-                    <span className="text-xs sm:text-sm font-bold text-slate-900 uppercase tracking-wider">Verified Expert</span>
+                    <span className="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_10px_rgba(16,185,129,0.5)]"></span>
+                    <span className="text-sm sm:text-base font-bold text-slate-900 uppercase tracking-wider">Verified Expert</span>
                   </div>
                 </div>
                 
@@ -44,8 +44,8 @@ const FounderProfile: React.FC = () => {
 
           {/* Content Side */}
           <div className="w-full lg:w-7/12">
-            <div className="inline-flex items-center px-4 py-2 mb-6 text-sm font-bold tracking-[0.14em] text-indigo-700 uppercase bg-indigo-50 border border-indigo-200 rounded-full shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-indigo-600 mr-3"></span>
+            <div className="inline-flex items-center px-5 py-2 mb-6 text-base font-bold tracking-[0.14em] text-indigo-700 uppercase bg-indigo-50 border border-indigo-200 rounded-full shadow-sm">
+              <span className="w-2.5 h-2.5 rounded-full bg-indigo-600 mr-3"></span>
               Meet the Founder
             </div>
             
@@ -54,9 +54,9 @@ const FounderProfile: React.FC = () => {
             </h3>
             
             <div className="flex flex-wrap items-center gap-4 mb-8">
-              <p className="text-base sm:text-lg font-bold text-indigo-700 uppercase tracking-wider">{founder.role}</p>
+              <p className="text-lg font-bold text-indigo-700 uppercase tracking-wider">{founder.role}</p>
               <span className="text-slate-400 hidden sm:block">•</span>
-              <p className="text-sm sm:text-base font-semibold text-slate-700 uppercase tracking-wider bg-slate-100 px-3.5 py-1.5 rounded-lg">{founder.experience}</p>
+              <p className="text-base sm:text-lg font-semibold text-slate-700 uppercase tracking-wider bg-slate-100 px-4 py-1.5 rounded-lg">{founder.experience}</p>
             </div>
 
             <p className="text-lg sm:text-xl text-slate-700 leading-relaxed font-medium mb-10">
@@ -64,12 +64,12 @@ const FounderProfile: React.FC = () => {
             </p>
 
             <div className="mb-10">
-              <p className="text-sm uppercase tracking-[0.14em] font-bold text-slate-700 mb-4">Areas of Expertise</p>
+              <p className="text-base uppercase tracking-[0.14em] font-bold text-slate-700 mb-4">Areas of Expertise</p>
               <div className="flex flex-wrap gap-3">
                 {founder.specialties.map((specialty, index) => (
                   <span 
                     key={index}
-                    className="px-5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-800 tracking-wide hover:bg-white hover:border-indigo-200 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 cursor-default"
+                    className="px-5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-base font-bold text-slate-800 tracking-wide hover:bg-white hover:border-indigo-200 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 cursor-default"
                   >
                     {specialty}
                   </span>
@@ -80,7 +80,7 @@ const FounderProfile: React.FC = () => {
             <div className="pt-8 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center gap-6">
               <button 
                 onClick={() => setSelectedCv(founder)}
-                className="group relative px-8 py-4 bg-indigo-600 text-white rounded-2xl font-extrabold text-base uppercase tracking-wider hover:bg-indigo-700 transition-all duration-300 shadow-xl shadow-indigo-200 transform hover:-translate-y-1 flex items-center"
+                className="group relative px-8 py-4 bg-indigo-600 text-white rounded-2xl font-extrabold text-lg uppercase tracking-wider hover:bg-indigo-700 transition-all duration-300 shadow-xl shadow-indigo-200 transform hover:-translate-y-1 flex items-center"
               >
                 <span>View Full Profile & CV</span>
                 <svg className="w-5 h-5 ml-3 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
@@ -114,10 +114,10 @@ const FounderProfile: React.FC = () => {
                 </div>
                 <div className="flex-1 pt-2">
                   <h3 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-2 tracking-tight">{selectedCv.name}</h3>
-                  <p className="text-indigo-700 font-bold uppercase tracking-wider text-sm sm:text-base mb-4">{selectedCv.role} <span className="text-slate-400 mx-2">•</span> {selectedCv.subject}</p>
+                  <p className="text-indigo-700 font-bold uppercase tracking-wider text-base sm:text-lg mb-4">{selectedCv.role} <span className="text-slate-400 mx-2">•</span> {selectedCv.subject}</p>
                   <div className="flex flex-wrap gap-2">
                     {selectedCv.specialties.map((s, i) => (
-                      <span key={i} className="px-3.5 py-1.5 bg-indigo-50 text-indigo-800 rounded-lg text-xs sm:text-sm font-bold tracking-wide border border-indigo-200/70">
+                      <span key={i} className="px-3.5 py-1.5 bg-indigo-50 text-indigo-800 rounded-lg text-sm sm:text-base font-bold tracking-wide border border-indigo-200/70">
                         {s}
                       </span>
                     ))}
@@ -127,7 +127,7 @@ const FounderProfile: React.FC = () => {
 
               <div className="space-y-12">
                 <section>
-                  <h4 className="text-sm font-bold text-slate-700 uppercase tracking-[0.14em] mb-6 flex items-center">
+                  <h4 className="text-base font-bold text-slate-700 uppercase tracking-[0.14em] mb-6 flex items-center">
                     <span className="w-6 h-px bg-slate-400 mr-4"></span>
                     Professional Summary
                   </h4>
@@ -135,12 +135,12 @@ const FounderProfile: React.FC = () => {
                     <div className="absolute top-0 right-0 p-8 opacity-5">
                       <svg className="w-24 h-24 text-indigo-900" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" /></svg>
                     </div>
-                    <p className="text-slate-800 leading-relaxed font-medium text-base sm:text-lg relative z-10">{selectedCv.cv.about}</p>
+                    <p className="text-slate-800 leading-relaxed font-medium text-lg sm:text-xl relative z-10">{selectedCv.cv.about}</p>
                   </div>
                 </section>
 
                 <section>
-                  <h4 className="text-sm font-bold text-slate-700 uppercase tracking-[0.14em] mb-6 flex items-center">
+                  <h4 className="text-base font-bold text-slate-700 uppercase tracking-[0.14em] mb-6 flex items-center">
                     <span className="w-6 h-px bg-slate-400 mr-4"></span>
                     Experience
                   </h4>
@@ -159,17 +159,17 @@ const FounderProfile: React.FC = () => {
                         <div className="bg-white hover:-translate-y-1 rounded-[2rem] p-6 sm:p-8 border border-slate-100 hover:border-indigo-100 transition-all duration-300 shadow-xl shadow-slate-200/40">
                           <h5 className="text-xl sm:text-2xl font-extrabold text-slate-900 mb-3">{exp.role}</h5>
                           <div className="flex flex-wrap items-center gap-3 mb-6">
-                            <span className="bg-indigo-50 text-indigo-800 px-3.5 py-1.5 rounded-lg text-sm font-bold tracking-wide border border-indigo-200">{exp.company}</span>
-                            <span className="text-slate-600 font-bold text-sm uppercase tracking-wider">{exp.duration}</span>
+                            <span className="bg-indigo-50 text-indigo-800 px-3.5 py-1.5 rounded-lg text-base font-bold tracking-wide border border-indigo-200">{exp.company}</span>
+                            <span className="text-slate-600 font-bold text-base uppercase tracking-wider">{exp.duration}</span>
                           </div>
                           
                           <div className="space-y-4">
                             {exp.description.split('. ').filter(Boolean).map((sentence, idx) => (
                               <div key={idx} className="flex items-start group">
-                                <span className="bg-green-100 text-green-700 rounded-full p-1 mr-4 mt-0.5 shrink-0 group-hover:scale-110 group-hover:bg-green-500 group-hover:text-white transition-all duration-300 shadow-sm">
+                                <span className="bg-green-100 text-green-700 rounded-full p-1 mr-4 mt-1 shrink-0 group-hover:scale-110 group-hover:bg-green-500 group-hover:text-white transition-all duration-300 shadow-sm">
                                   <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" /></svg>
                                 </span>
-                                <span className="text-base leading-relaxed text-slate-800 font-medium pt-px">
+                                <span className="text-lg leading-relaxed text-slate-800 font-medium pt-px">
                                   {sentence}{sentence.endsWith('.') ? '' : '.'}
                                 </span>
                               </div>
@@ -182,7 +182,7 @@ const FounderProfile: React.FC = () => {
                 </section>
 
                 <section>
-                  <h4 className="text-sm font-bold text-slate-700 uppercase tracking-[0.14em] mb-6 flex items-center">
+                  <h4 className="text-base font-bold text-slate-700 uppercase tracking-[0.14em] mb-6 flex items-center">
                     <span className="w-6 h-px bg-slate-400 mr-4"></span>
                     Education
                   </h4>
@@ -193,14 +193,14 @@ const FounderProfile: React.FC = () => {
                           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 14l9-5-9-5-9 5 9 5z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" /></svg>
                         </div>
                         <h5 className="font-extrabold text-slate-900 mb-2 text-lg sm:text-xl pr-12 leading-tight">{edu.degree}</h5>
-                        <p className="text-sm sm:text-base text-slate-700 font-bold tracking-wide">{edu.institution} <span className="mx-2 text-slate-400">•</span> {edu.year}</p>
+                        <p className="text-base text-slate-700 font-bold tracking-wide">{edu.institution} <span className="mx-2 text-slate-400">•</span> {edu.year}</p>
                         
                         {selectedCv.cv.certificateUrl && edu.degree.includes("Computer Engineering") && (
                           <>
                             {selectedCv.cv.certificateNote && (
-                              <div className="mt-4 p-3.5 bg-indigo-50/70 rounded-xl border border-indigo-200/70 flex items-start space-x-3 transition-colors duration-300 group-hover:bg-indigo-50">
+                              <div className="mt-4 p-4 bg-indigo-50/70 rounded-xl border border-indigo-200/70 flex items-start space-x-3 transition-colors duration-300 group-hover:bg-indigo-50">
                                 <svg className="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                                <p className="text-sm text-indigo-950 font-medium leading-relaxed">{selectedCv.cv.certificateNote}</p>
+                                <p className="text-base text-indigo-950 font-medium leading-relaxed">{selectedCv.cv.certificateNote}</p>
                               </div>
                             )}
                             <a 
@@ -221,13 +221,13 @@ const FounderProfile: React.FC = () => {
 
                 {selectedCv.cv.certifications && selectedCv.cv.certifications.length > 0 && (
                   <section>
-                    <h4 className="text-sm font-bold text-slate-700 uppercase tracking-[0.14em] mb-4 flex items-center">
+                    <h4 className="text-base font-bold text-slate-700 uppercase tracking-[0.14em] mb-4 flex items-center">
                       <span className="w-6 h-px bg-slate-400 mr-4"></span>
                       Certifications
                     </h4>
                     <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                       {selectedCv.cv.certifications.map((cert, i) => (
-                        <li key={i} className="flex items-center space-x-3 text-slate-800 font-medium text-base bg-white border border-slate-200/80 p-3.5 sm:p-4 rounded-xl shadow-sm">
+                        <li key={i} className="flex items-center space-x-3 text-slate-800 font-medium text-lg bg-white border border-slate-200/80 p-4 rounded-xl shadow-sm">
                           <svg className="w-5 h-5 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                           <span>{cert}</span>
                         </li>

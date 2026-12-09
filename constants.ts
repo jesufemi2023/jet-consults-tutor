@@ -31,6 +31,18 @@ export function normalizeWhatsappNumber(rawPhone: string, country?: string): str
     if (country === 'United Kingdom' && !/^0(?:70|[89][01])\d{8}$/.test(digits)) {
       return '44' + digits.slice(1);
     }
+    if (country === 'Germany') {
+      return '49' + digits.slice(1);
+    }
+    if (country === 'France') {
+      return '33' + digits.slice(1);
+    }
+    if (country === 'Netherlands') {
+      return '31' + digits.slice(1);
+    }
+    if (country === 'Ireland') {
+      return '353' + digits.slice(1);
+    }
     // 11-digit Nigerian mobile prefixes (070x, 080x, 081x, 090x, 091x)
     if (/^0[789][01]\d{8}$/.test(digits)) {
       return '234' + digits.slice(1);
@@ -59,6 +71,12 @@ export const CONTACT = {
 
 export const TARGET_COUNTRIES = [
   "United Kingdom",
+  "Germany",
+  "France",
+  "Netherlands",
+  "Ireland",
+  "Spain",
+  "Italy",
   "United States",
   "Canada",
   "Nigeria",

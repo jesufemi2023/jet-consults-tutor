@@ -24,9 +24,9 @@ const SuccessStories: React.FC<{ onBack: () => void; onEnroll: () => void }> = (
                 <div className="flex justify-between items-start mb-6 gap-4">
                   <div>
                     <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-1">{story.name}</h3>
-                    <p className="text-sm font-semibold text-indigo-700 tracking-wide">{story.grade} <span className="text-slate-400 mx-1">•</span> {story.subject}</p>
+                    <p className="text-base font-semibold text-indigo-700 tracking-wide">{story.grade} <span className="text-slate-400 mx-1">•</span> {story.subject}</p>
                   </div>
-                  <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wide shadow-sm whitespace-nowrap">
+                  <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 px-3.5 py-1.5 rounded-full text-sm sm:text-base font-bold tracking-wide shadow-sm whitespace-nowrap">
                     {story.improvement}
                   </div>
                 </div>
@@ -34,7 +34,7 @@ const SuccessStories: React.FC<{ onBack: () => void; onEnroll: () => void }> = (
                 {story.type === 'text' ? (
                   <div className="flex-1 relative bg-slate-50/70 rounded-2xl p-6 mb-6 border border-slate-200/70 group-hover:bg-indigo-50/30 transition-colors duration-300">
                     <span className="text-6xl text-indigo-200/60 absolute -top-4 -left-2 font-serif select-none">“</span>
-                    <p className="relative z-10 text-base text-slate-800 font-medium leading-relaxed pt-2">{story.quote}</p>
+                    <p className="relative z-10 text-[17px] sm:text-lg text-slate-800 font-medium leading-relaxed pt-2">{story.quote}</p>
                   </div>
                 ) : (
                   <div className={`flex-1 relative rounded-2xl overflow-hidden mb-6 shadow-sm bg-slate-900 border border-slate-200 ${isShort ? 'aspect-[9/16] max-w-[240px] mx-auto w-full' : 'aspect-video w-full'}`}>
@@ -62,8 +62,8 @@ const SuccessStories: React.FC<{ onBack: () => void; onEnroll: () => void }> = (
 
                 <div className="pt-6 border-t border-slate-100 mt-auto flex items-center justify-between">
                   <div className="flex items-center space-x-2 text-indigo-600">
-                    <svg className="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.64.304 1.24.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745a3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" /></svg>
-                    <span className="text-sm font-bold tracking-wide text-slate-800">{story.characterFocus}</span>
+                    <svg className="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.64.304 1.24.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745a3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" /></svg>
+                    <span className="text-sm sm:text-base font-bold tracking-wide text-slate-800">{story.characterFocus}</span>
                   </div>
                 </div>
               </div>

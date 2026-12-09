@@ -66,7 +66,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentPage }) => {
                   {BRANDING.name.split(' ').slice(1).join(' ')}
                 </span>
               </div>
-              <span className="text-xs font-extrabold uppercase tracking-[0.22em] text-indigo-700 mt-1.5 border-t border-indigo-100 pt-1 leading-none">
+              <span className="text-sm font-extrabold uppercase tracking-[0.18em] text-indigo-700 mt-1.5 border-t border-indigo-100 pt-1 leading-none">
                 {BRANDING.subtitle}
               </span>
             </div>
@@ -84,7 +84,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentPage }) => {
               <button 
                 key={item.id}
                 onClick={() => handleLinkClick(item.id)}
-                className={`relative px-5 py-2 rounded-xl text-sm font-bold tracking-wide transition-all duration-300 ${currentPage === item.id || (currentPage === 'home' && item.id === 'home') ? 'text-indigo-700' : 'text-slate-700 hover:text-slate-900'}`}
+                className={`relative px-4 py-2 rounded-xl text-base font-bold tracking-wide transition-all duration-300 ${currentPage === item.id || (currentPage === 'home' && item.id === 'home') ? 'text-indigo-700' : 'text-slate-700 hover:text-slate-900'}`}
               >
                 {(currentPage === item.id || (currentPage === 'home' && item.id === 'home')) && (
                   <motion.div 
@@ -102,14 +102,14 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentPage }) => {
           <div className="flex items-center gap-4">
             <button 
               onClick={() => onNavigate('booking')}
-              className="hidden md:flex items-center gap-2.5 px-6 py-2.5 rounded-2xl text-sm font-bold tracking-wide text-slate-800 hover:text-indigo-700 hover:bg-white transition-all border border-transparent hover:border-slate-200 hover:shadow-sm"
+              className="hidden md:flex items-center gap-2.5 px-5 py-2.5 rounded-2xl text-base font-bold tracking-wide text-slate-800 hover:text-indigo-700 hover:bg-white transition-all border border-transparent hover:border-slate-200 hover:shadow-sm whitespace-nowrap"
             >
               <Calendar className="w-4 h-4" />
               Book Call
             </button>
             <button 
               onClick={() => onNavigate('register')}
-              className="hidden sm:flex items-center gap-2 bg-slate-900 text-white px-7 py-3.5 rounded-2xl text-sm font-extrabold tracking-wide hover:bg-indigo-600 hover:shadow-2xl hover:shadow-indigo-200 transition-all transform hover:-translate-y-0.5 group"
+              className="hidden sm:flex items-center gap-2 bg-slate-900 text-white px-6 py-3.5 rounded-2xl text-base font-extrabold tracking-wide hover:bg-indigo-600 hover:shadow-2xl hover:shadow-indigo-200 transition-all transform hover:-translate-y-0.5 group whitespace-nowrap"
             >
               Enroll Now
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -151,7 +151,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentPage }) => {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: idx * 0.05 }}
                   onClick={() => handleLinkClick(item.id)} 
-                  className="group flex items-center justify-between py-3 px-4 rounded-xl font-extrabold text-slate-700 hover:bg-slate-50 hover:text-indigo-600 transition-all border border-transparent hover:border-slate-100"
+                  className="group flex items-center justify-between py-3.5 px-4 rounded-xl text-lg font-extrabold text-slate-800 hover:bg-slate-50 hover:text-indigo-700 transition-all border border-transparent hover:border-slate-100"
                 >
                   {item.label}
                   <ArrowRight className="w-5 h-5 opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -163,14 +163,14 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentPage }) => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-1">
                 <button 
                   onClick={() => handleLinkClick('booking')} 
-                  className="flex items-center justify-center gap-2.5 py-4 rounded-2xl bg-indigo-50 text-indigo-600 font-black text-sm uppercase tracking-widest transition-all hover:bg-indigo-100"
+                  className="flex items-center justify-center gap-2.5 py-4 rounded-2xl bg-indigo-50 text-indigo-700 font-black text-base uppercase tracking-wider transition-all hover:bg-indigo-100"
                 >
                   <Calendar className="w-5 h-5" />
                   Book Call
                 </button>
                 <button 
                   onClick={() => handleLinkClick('register')}
-                  className="flex items-center justify-center gap-2.5 py-4 rounded-2xl bg-slate-900 text-white font-black text-sm uppercase tracking-widest transition-all hover:bg-indigo-600 shadow-xl shadow-indigo-100"
+                  className="flex items-center justify-center gap-2.5 py-4 rounded-2xl bg-slate-900 text-white font-black text-base uppercase tracking-wider transition-all hover:bg-indigo-600 shadow-xl shadow-indigo-100"
                 >
                   <UserPlus className="w-5 h-5" />
                   Enroll Now

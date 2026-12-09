@@ -13,7 +13,7 @@ const steps = [
     number: '02',
     title: 'Confirm Time in Your Timezone',
     description:
-      'Our team replies directly on WhatsApp to agree on a convenient day and time for UK, US, or Canadian schedules before anything is booked.',
+      'Our team replies directly on WhatsApp to agree on a convenient day and time for UK, European, US, or Canadian schedules before anything is booked.',
     icon: CalendarClock,
   },
   {
@@ -37,7 +37,7 @@ const HowItWorks: React.FC = () => {
     <section id="how-it-works" className="py-16 sm:py-24 bg-slate-50 px-4 sm:px-6 scroll-mt-20">
       <div className="max-w-7xl mx-auto">
         <div className="max-w-3xl mb-14 sm:mb-16">
-          <p className="text-indigo-700 font-bold tracking-[0.14em] uppercase text-sm sm:text-base mb-4">
+          <p className="text-indigo-700 font-bold tracking-[0.14em] uppercase text-base sm:text-lg mb-4">
             How JetTutor Works
           </p>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-[1.15] tracking-tight text-balance">
@@ -61,14 +61,14 @@ const HowItWorks: React.FC = () => {
                     <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <span className="text-base font-black text-slate-500 tabular-nums">
+                    <span className="text-lg font-black text-slate-500 tabular-nums">
                       {step.number}
                     </span>
                   </div>
                   <h3 className="text-xl font-extrabold text-slate-900 mb-3 leading-snug">
                     {step.title}
                   </h3>
-                  <p className="text-slate-700 text-base leading-relaxed font-medium">
+                  <p className="text-slate-700 text-[17px] sm:text-lg leading-relaxed font-medium">
                     {step.description}
                   </p>
                 </div>

@@ -283,7 +283,7 @@ const ProgramsSection: React.FC<ProgramsSectionProps> = ({
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="flex flex-col lg:flex-row justify-between lg:items-end mb-10 sm:mb-12 gap-8">
           <div className="max-w-3xl">
-            <h2 className="text-indigo-700 font-bold tracking-[0.14em] uppercase text-sm sm:text-base mb-4 flex items-center">
+            <h2 className="text-indigo-700 font-bold tracking-[0.14em] uppercase text-base sm:text-lg mb-4 flex items-center">
               <span className="w-10 h-px bg-indigo-600 mr-4" />
               Our Curriculum
             </h2>
@@ -298,7 +298,7 @@ const ProgramsSection: React.FC<ProgramsSectionProps> = ({
             </p>
           </div>
           <div className="shrink-0">
-            <div className="px-6 py-4 bg-white rounded-2xl border border-slate-200 text-base font-extrabold text-slate-800 shadow-sm inline-flex items-center gap-3">
+            <div className="px-6 py-4 bg-white rounded-2xl border border-slate-200 text-base sm:text-lg font-extrabold text-slate-800 shadow-sm inline-flex items-center gap-3">
               <span>Monthly Tuition: Starts at $70 / Subject</span>
             </div>
           </div>
@@ -319,7 +319,7 @@ const ProgramsSection: React.FC<ProgramsSectionProps> = ({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setSelectedCategory(category)}
-                className={`px-5 py-3 rounded-xl text-sm sm:text-base font-extrabold tracking-wide transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 ${
+                className={`px-5 py-3 rounded-xl text-base sm:text-lg font-extrabold tracking-wide transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 ${
                   isActive
                     ? 'bg-slate-900 text-white shadow-md'
                     : 'bg-white text-slate-700 border border-slate-200 hover:border-indigo-200 hover:text-indigo-700'
@@ -351,18 +351,18 @@ const ProgramsSection: React.FC<ProgramsSectionProps> = ({
                         ${sub.price}
                       </span>
                       {sub.oldPrice > sub.price && (
-                        <span className="text-base font-bold text-slate-500 line-through">
+                        <span className="text-lg font-bold text-slate-500 line-through">
                           ${sub.oldPrice}
                         </span>
                       )}
                     </div>
-                    <span className="text-xs sm:text-sm font-bold text-slate-600 uppercase tracking-wider">
+                    <span className="text-sm sm:text-base font-bold text-slate-600 uppercase tracking-wider">
                       per month
                     </span>
                   </div>
                 </div>
 
-                <p className="text-sm font-bold uppercase tracking-wider text-indigo-700 mb-2">
+                <p className="text-base font-bold uppercase tracking-wider text-indigo-700 mb-2">
                   {sub.category}{sub.gradeRange ? ` · ${sub.gradeRange}` : ''}
                 </p>
 
@@ -370,17 +370,17 @@ const ProgramsSection: React.FC<ProgramsSectionProps> = ({
                   {sub.name}
                 </h4>
 
-                <p className="text-slate-700 text-base leading-relaxed font-medium mb-5">
+                <p className="text-slate-700 text-[17px] sm:text-lg leading-relaxed font-medium mb-5">
                   {sub.description}
                 </p>
 
-                <ul className="space-y-2.5 mb-6">
+                <ul className="space-y-3 mb-6">
                   {sub.objectives.map((obj) => (
                     <li
                       key={obj}
-                      className="flex items-start gap-2.5 text-[15px] sm:text-base text-slate-800 font-medium"
+                      className="flex items-start gap-2.5 text-base sm:text-[17px] text-slate-800 font-medium leading-snug"
                     >
-                      <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-1 stroke-[2.5]" />
+                      <Check className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5 stroke-[2.5]" />
                       <span>{obj}</span>
                     </li>
                   ))}
@@ -388,32 +388,32 @@ const ProgramsSection: React.FC<ProgramsSectionProps> = ({
               </div>
 
               <div className="pt-5 border-t border-slate-100 space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-bold text-slate-700">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-base font-bold text-slate-700">
                   <span className="inline-flex items-center gap-1.5">
-                    <Clock className="w-4 h-4 text-indigo-600" />
+                    <Clock className="w-4 h-4 text-indigo-600 shrink-0" />
                     8 lessons/mo · 60 min
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Users className="w-4 h-4 text-indigo-600" />
+                    <Users className="w-4 h-4 text-indigo-600 shrink-0" />
                     1-on-1 &amp; Group (3–5)
                   </span>
                 </div>
 
-                <div className="flex flex-col sm:flex-row gap-2.5">
+                <div className="flex flex-col gap-2.5">
                   <button
                     type="button"
                     onClick={() => onBookIntro({ programme: sub.name })}
-                    className="flex-1 py-3.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-sm sm:text-base transition-colors flex items-center justify-center gap-2 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+                    className="w-full py-3.5 px-5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-base transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
                   >
                     <span>Book a Free Intro Lesson</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-4 h-4 shrink-0" />
                   </button>
                   {onEnrollProgramme && (
                     <button
                       type="button"
                       onClick={() => onEnrollProgramme(sub.regKey)}
                       aria-label={`Start monthly registration for ${sub.name}`}
-                      className="py-3.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-900 rounded-xl font-bold text-sm sm:text-base transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+                      className="w-full py-3.5 px-5 bg-slate-100 hover:bg-slate-200 text-slate-900 rounded-xl font-bold text-base transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
                     >
                       Register Now
                     </button>
@@ -430,7 +430,7 @@ const ProgramsSection: React.FC<ProgramsSectionProps> = ({
             <h3 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4 tracking-tight">
               Logistics &amp; Enrolment
             </h3>
-            <p className="text-slate-700 font-medium text-lg max-w-2xl mx-auto leading-relaxed">
+            <p className="text-slate-700 font-medium text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed">
               Clear monthly structure designed around consistent progress and international parent schedules.
             </p>
           </div>
@@ -441,13 +441,13 @@ const ProgramsSection: React.FC<ProgramsSectionProps> = ({
                 key={prog.title}
                 className="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 sm:p-8"
               >
-                <p className="text-sm font-bold text-indigo-700 uppercase tracking-wider mb-3">
+                <p className="text-base font-bold text-indigo-700 uppercase tracking-wider mb-3">
                   {prog.subtitle}
                 </p>
-                <h4 className="text-xl font-extrabold text-slate-900 mb-3">
+                <h4 className="text-2xl font-extrabold text-slate-900 mb-3">
                   {prog.title}
                 </h4>
-                <p className="text-slate-700 text-base leading-relaxed font-medium">
+                <p className="text-slate-700 text-[17px] sm:text-lg leading-relaxed font-medium">
                   {prog.desc}
                 </p>
               </div>

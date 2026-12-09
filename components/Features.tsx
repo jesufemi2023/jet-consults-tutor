@@ -70,7 +70,7 @@ const Features: React.FC = () => {
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent"></div>
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="max-w-3xl mb-20">
-          <h2 className="text-indigo-700 font-bold tracking-[0.14em] uppercase text-sm sm:text-base mb-5 flex items-center">
+          <h2 className="text-indigo-700 font-bold tracking-[0.12em] uppercase text-base sm:text-lg mb-5 flex items-center">
             <span className="w-10 h-px bg-indigo-600 mr-4"></span>
             The Jet Consults Academy Identity
           </h2>
@@ -90,7 +90,7 @@ const Features: React.FC = () => {
                 {feature.icon}
               </div>
               <h4 className="text-2xl font-extrabold text-slate-900 mb-4 relative z-10">{feature.title}</h4>
-              <p className="text-slate-700 text-base leading-relaxed font-medium relative z-10">
+              <p className="text-slate-700 text-base sm:text-lg leading-relaxed font-medium relative z-10">
                 {feature.description}
               </p>
             </div>

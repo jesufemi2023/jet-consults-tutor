@@ -199,12 +199,12 @@ const WhatsAppEnquiryModal: React.FC<WhatsAppEnquiryModalProps> = ({
               </p>
             </div>
 
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-left text-base text-slate-800 space-y-2">
+            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-left text-base sm:text-lg text-slate-800 space-y-2">
               <p><span className="font-bold text-slate-900">Programme:</span> {programme}</p>
               <p><span className="font-bold text-slate-900">Format:</span> {learningFormat}</p>
               <p><span className="font-bold text-slate-900">Grade:</span> {childGrade} · {country}</p>
               {saveStatus === 'saved' && (
-                <p className="text-sm font-semibold text-emerald-800 pt-1">
+                <p className="text-base font-semibold text-emerald-800 pt-1">
                   Request details logged for our admissions team to follow up alongside your WhatsApp message.
                 </p>
               )}
@@ -215,16 +215,16 @@ const WhatsAppEnquiryModal: React.FC<WhatsAppEnquiryModalProps> = ({
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 py-4 px-6 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-2xl font-bold text-base uppercase tracking-wider flex items-center justify-center gap-2 transition-colors shadow-lg shadow-emerald-500/20 whitespace-nowrap"
+                className="flex-1 py-4 px-6 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-2xl font-bold text-lg uppercase tracking-wider flex items-center justify-center gap-2 transition-colors shadow-lg shadow-emerald-500/20 whitespace-nowrap"
               >
-                <Phone className="w-4 h-4 fill-current" />
+                <Phone className="w-5 h-5 fill-current" />
                 Open WhatsApp
                 <ExternalLink className="w-4 h-4" />
               </a>
               <button
                 type="button"
                 onClick={onClose}
-                className="py-4 px-6 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-2xl font-bold text-base transition-colors whitespace-nowrap"
+                className="py-4 px-6 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-2xl font-bold text-lg transition-colors whitespace-nowrap"
               >
                 Close
               </button>
@@ -233,13 +233,13 @@ const WhatsAppEnquiryModal: React.FC<WhatsAppEnquiryModalProps> = ({
         ) : (
           <div>
             <div className="pr-10 mb-6">
-              <p className="text-sm font-bold uppercase tracking-wider text-indigo-700 mb-2">
+              <p className="text-base font-bold uppercase tracking-wider text-indigo-700 mb-2">
                 Free 60-Minute Introductory Lesson
               </p>
               <h3 id="intro-lesson-modal-title" className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
                 Request Your Child&apos;s Free Lesson on WhatsApp
               </h3>
-              <p className="text-slate-700 text-base mt-2 leading-relaxed">
+              <p className="text-slate-700 text-[17px] mt-2 leading-relaxed">
                 Share a few quick details below. We will open WhatsApp with your pre-filled message so you can agree on a time in your timezone.
               </p>
             </div>
@@ -247,7 +247,7 @@ const WhatsAppEnquiryModal: React.FC<WhatsAppEnquiryModalProps> = ({
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="intro-parent-name" className="block text-sm font-bold text-slate-800 mb-1.5">
+                  <label htmlFor="intro-parent-name" className="block text-base font-bold text-slate-800 mb-1.5">
                     Parent / Guardian Name *
                   </label>
                   <input
@@ -257,11 +257,11 @@ const WhatsAppEnquiryModal: React.FC<WhatsAppEnquiryModalProps> = ({
                     value={parentName}
                     onChange={(e) => setParentName(e.target.value)}
                     placeholder="e.g. Sarah Johnson"
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none text-slate-900 placeholder:text-slate-500 font-medium text-base"
+                    className="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none text-slate-900 placeholder:text-slate-500 font-medium text-base sm:text-lg"
                   />
                 </div>
                 <div>
-                  <label htmlFor="intro-parent-email" className="block text-sm font-bold text-slate-800 mb-1.5">
+                  <label htmlFor="intro-parent-email" className="block text-base font-bold text-slate-800 mb-1.5">
                     Email (Optional)
                   </label>
                   <input
@@ -270,21 +270,21 @@ const WhatsAppEnquiryModal: React.FC<WhatsAppEnquiryModalProps> = ({
                     value={parentEmail}
                     onChange={(e) => setParentEmail(e.target.value)}
                     placeholder="parent@example.com"
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none text-slate-900 placeholder:text-slate-500 font-medium text-base"
+                    className="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none text-slate-900 placeholder:text-slate-500 font-medium text-base sm:text-lg"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="intro-country" className="block text-sm font-bold text-slate-800 mb-1.5">
+                  <label htmlFor="intro-country" className="block text-base font-bold text-slate-800 mb-1.5">
                     Country *
                   </label>
                   <select
                     id="intro-country"
                     value={country}
                     onChange={(e) => setCountry(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none text-slate-900 font-medium text-base cursor-pointer"
+                    className="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none text-slate-900 font-medium text-base sm:text-lg cursor-pointer"
                   >
                     {TARGET_COUNTRIES.map((c) => (
                       <option key={c} value={c}>{c}</option>
@@ -292,14 +292,14 @@ const WhatsAppEnquiryModal: React.FC<WhatsAppEnquiryModalProps> = ({
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="intro-grade" className="block text-sm font-bold text-slate-800 mb-1.5">
+                  <label htmlFor="intro-grade" className="block text-base font-bold text-slate-800 mb-1.5">
                     Child&apos;s Grade *
                   </label>
                   <select
                     id="intro-grade"
                     value={childGrade}
                     onChange={(e) => setChildGrade(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none text-slate-900 font-medium text-base cursor-pointer"
+                    className="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none text-slate-900 font-medium text-base sm:text-lg cursor-pointer"
                   >
                     {GRADE_OPTIONS.map((g) => (
                       <option key={g} value={g}>{g}</option>
@@ -310,14 +310,14 @@ const WhatsAppEnquiryModal: React.FC<WhatsAppEnquiryModalProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="intro-programme" className="block text-sm font-bold text-slate-800 mb-1.5">
+                  <label htmlFor="intro-programme" className="block text-base font-bold text-slate-800 mb-1.5">
                     Programme of Interest *
                   </label>
                   <select
                     id="intro-programme"
                     value={programme}
                     onChange={(e) => setProgramme(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none text-slate-900 font-medium text-base cursor-pointer"
+                    className="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none text-slate-900 font-medium text-base sm:text-lg cursor-pointer"
                   >
                     {PROGRAMME_OPTIONS.map((p) => (
                       <option key={p} value={p}>{p}</option>
@@ -325,14 +325,14 @@ const WhatsAppEnquiryModal: React.FC<WhatsAppEnquiryModalProps> = ({
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="intro-format" className="block text-sm font-bold text-slate-800 mb-1.5">
+                  <label htmlFor="intro-format" className="block text-base font-bold text-slate-800 mb-1.5">
                     Learning Format *
                   </label>
                   <select
                     id="intro-format"
                     value={learningFormat}
                     onChange={(e) => setLearningFormat(e.target.value as LearningFormat)}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none text-slate-900 font-medium text-base cursor-pointer"
+                    className="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none text-slate-900 font-medium text-base sm:text-lg cursor-pointer"
                   >
                     <option value="One-on-One Tutoring">One-on-One Tutoring</option>
                     <option value="Small-Group Tutoring (3–5 students)">Small-Group Tutoring (3–5 students)</option>
@@ -341,7 +341,7 @@ const WhatsAppEnquiryModal: React.FC<WhatsAppEnquiryModalProps> = ({
               </div>
 
               <div>
-                <label htmlFor="intro-objectives" className="block text-sm font-bold text-slate-800 mb-1.5">
+                <label htmlFor="intro-objectives" className="block text-base font-bold text-slate-800 mb-1.5">
                   Learning Goals (Optional)
                 </label>
                 <textarea
@@ -350,33 +350,33 @@ const WhatsAppEnquiryModal: React.FC<WhatsAppEnquiryModalProps> = ({
                   value={objectives}
                   onChange={(e) => setObjectives(e.target.value)}
                   placeholder="E.g. Build confidence in Grade 5 algebra or start Python coding..."
-                  className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none text-slate-900 placeholder:text-slate-500 font-medium text-base resize-none"
+                  className="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none text-slate-900 placeholder:text-slate-500 font-medium text-base sm:text-lg resize-none"
                 />
               </div>
 
               {validationError && (
-                <div className="p-3.5 bg-red-50 border border-red-200 text-red-700 rounded-xl text-sm font-medium">
+                <div className="p-3.5 bg-red-50 border border-red-200 text-red-700 rounded-xl text-base font-medium">
                   {validationError}
                 </div>
               )}
 
-              <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-start gap-3 text-sm text-slate-700 leading-relaxed">
-                <Clock className="w-4 h-4 text-indigo-600 shrink-0 mt-1" />
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-start gap-3 text-base text-slate-700 leading-relaxed">
+                <Clock className="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" />
                 <span>
-                  Our team coordinates times personally across UK, US, and Canadian timezones. Clicking below opens WhatsApp—your session is confirmed once we reply with an agreed time.
+                  Our team coordinates times personally across UK, European, US, and Canadian timezones. Clicking below opens WhatsApp—your session is confirmed once we reply with an agreed time.
                 </span>
               </div>
 
               <button
                 type="submit"
-                className="w-full py-4 px-6 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-2xl font-extrabold text-base uppercase tracking-wider flex items-center justify-center gap-2.5 shadow-lg shadow-emerald-500/20 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                className="w-full py-4 px-6 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-2xl font-extrabold text-lg uppercase tracking-wider flex items-center justify-center gap-2.5 shadow-lg shadow-emerald-500/20 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
               >
                 <Phone className="w-5 h-5 fill-current" />
                 <span>Continue to WhatsApp</span>
               </button>
 
-              <p className="flex items-center justify-center gap-1.5 text-sm text-slate-600 pt-1">
-                <ShieldCheck className="w-4 h-4 text-slate-500 shrink-0" />
+              <p className="flex items-center justify-center gap-2 text-base text-slate-600 pt-1 text-center">
+                <ShieldCheck className="w-5 h-5 text-slate-500 shrink-0" />
                 <span>No child full name or payment card required to request your free lesson.</span>
               </p>
             </form>

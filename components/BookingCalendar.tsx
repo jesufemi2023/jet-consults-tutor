@@ -124,7 +124,7 @@ const BookingCalendar: React.FC<{ onBack: () => void }> = ({ onBack }) => {
         </p>
         <button 
           onClick={onBack}
-          className="w-full py-5 bg-slate-900 text-white rounded-2xl font-extrabold uppercase tracking-wider text-base shadow-xl hover:bg-indigo-600 hover:-translate-y-1 transition-all duration-300"
+          className="w-full py-5 bg-slate-900 text-white rounded-2xl font-extrabold uppercase tracking-wider text-lg shadow-xl hover:bg-indigo-600 hover:-translate-y-1 transition-all duration-300"
         >
           Back to Homepage
         </button>
@@ -138,7 +138,7 @@ const BookingCalendar: React.FC<{ onBack: () => void }> = ({ onBack }) => {
       <div className="text-center max-w-3xl mx-auto mb-16 lg:mb-24">
         <button 
           onClick={onBack}
-          className="inline-flex items-center justify-center px-4 py-2 mb-8 text-sm font-bold tracking-[0.14em] text-indigo-700 uppercase bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 rounded-full transition-colors duration-300"
+          className="inline-flex items-center justify-center px-5 py-2.5 mb-8 text-base font-bold tracking-[0.12em] text-indigo-700 uppercase bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 rounded-full transition-colors duration-300"
         >
           <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -160,15 +160,15 @@ const BookingCalendar: React.FC<{ onBack: () => void }> = ({ onBack }) => {
             <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-indigo-50 to-blue-50 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
             
             <h3 className="text-2xl font-bold text-slate-900 mb-8 relative z-10 flex items-center">
-              <span className="w-10 h-10 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center font-black text-sm mr-4 shadow-inner">1</span>
+              <span className="w-10 h-10 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-black text-base mr-4 shadow-inner">1</span>
               When should we call?
             </h3>
 
             <div className="space-y-8 relative z-10">
               {/* Date Input */}
               <div className="space-y-3">
-                <label className="text-sm font-bold text-slate-800 ml-1 flex items-center">
-                  <svg className="w-4 h-4 mr-2 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <label className="text-base font-bold text-slate-800 ml-1 flex items-center">
+                  <svg className="w-5 h-5 mr-2 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                   </svg>
                   Select Date
@@ -192,8 +192,8 @@ const BookingCalendar: React.FC<{ onBack: () => void }> = ({ onBack }) => {
 
               {/* Time Input */}
               <div className="space-y-3">
-                <label className="text-sm font-bold text-slate-800 ml-1 flex items-center">
-                  <svg className="w-4 h-4 mr-2 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <label className="text-base font-bold text-slate-800 ml-1 flex items-center">
+                  <svg className="w-5 h-5 mr-2 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                   Select Time
@@ -216,7 +216,7 @@ const BookingCalendar: React.FC<{ onBack: () => void }> = ({ onBack }) => {
 
               <div className="p-5 bg-indigo-50 border border-indigo-200/70 rounded-2xl flex items-start space-x-3">
                 <svg className="w-5 h-5 text-indigo-600 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                <p className="text-sm sm:text-base text-indigo-950 font-medium leading-relaxed">
+                <p className="text-base sm:text-[17px] text-indigo-950 font-medium leading-relaxed">
                   We are available Monday to Sunday. All times are automatically adjusted to your local timezone.
                 </p>
               </div>
@@ -230,10 +230,10 @@ const BookingCalendar: React.FC<{ onBack: () => void }> = ({ onBack }) => {
              <div className="relative z-10">
                <div className="flex items-center space-x-2 text-emerald-300 mb-3">
                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                 <span className="text-sm font-bold uppercase tracking-wider">100% Free Consultation</span>
+                 <span className="text-base font-bold uppercase tracking-wider">100% Free Consultation</span>
                </div>
                <h4 className="text-2xl font-bold mb-2">Speak directly with founders</h4>
-               <p className="text-slate-100 text-base font-medium leading-relaxed max-w-sm">No sales reps. Just passionate educators discussing your child's future.</p>
+               <p className="text-slate-100 text-[17px] font-medium leading-relaxed max-w-sm">No sales reps. Just passionate educators discussing your child's future.</p>
              </div>
           </div>
         </div>
@@ -249,8 +249,8 @@ const BookingCalendar: React.FC<{ onBack: () => void }> = ({ onBack }) => {
             {selectedDate && selectedTime && (
               <div className="mb-10 p-5 bg-gradient-to-r from-indigo-600 to-blue-600 rounded-2xl flex items-center justify-between text-white shadow-lg shadow-indigo-200">
                 <div>
-                  <p className="text-xs sm:text-sm font-bold text-indigo-100 uppercase tracking-wider mb-1">We'll call you on</p>
-                  <p className="text-lg font-bold">{formatDateString(selectedDate)} <span className="font-normal opacity-90 mx-1">at</span> {formatTimeString(selectedTime)}</p>
+                  <p className="text-base font-bold text-indigo-100 uppercase tracking-wider mb-1">We'll call you on</p>
+                  <p className="text-lg sm:text-xl font-bold">{formatDateString(selectedDate)} <span className="font-normal opacity-90 mx-1">at</span> {formatTimeString(selectedTime)}</p>
                 </div>
                 <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
                   <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
@@ -260,40 +260,40 @@ const BookingCalendar: React.FC<{ onBack: () => void }> = ({ onBack }) => {
 
             <form onSubmit={handleConfirm} className="space-y-6">
               <div className="space-y-2">
-                <label className="text-sm font-bold text-slate-800 ml-1 block">Parent Full Name *</label>
+                <label className="text-base font-bold text-slate-800 ml-1 block">Parent Full Name *</label>
                 <input 
                   required
                   type="text" 
-                  className="w-full px-6 py-4 rounded-2xl border-2 border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 outline-none transition-all font-semibold text-base text-slate-900 placeholder-slate-500"
+                  className="w-full px-6 py-4 rounded-2xl border-2 border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 outline-none transition-all font-semibold text-base sm:text-lg text-slate-900 placeholder-slate-500"
                   placeholder="e.g. John Doe"
                   value={bookingData.name}
                   onChange={e => setBookingData({...bookingData, name: e.target.value})}
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-bold text-slate-800 ml-1 block">Email Address *</label>
+                <label className="text-base font-bold text-slate-800 ml-1 block">Email Address *</label>
                 <input 
                   required
                   type="email" 
-                  className="w-full px-6 py-4 rounded-2xl border-2 border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 outline-none transition-all font-semibold text-base text-slate-900 placeholder-slate-500"
+                  className="w-full px-6 py-4 rounded-2xl border-2 border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 outline-none transition-all font-semibold text-base sm:text-lg text-slate-900 placeholder-slate-500"
                   placeholder="john@example.com"
                   value={bookingData.email}
                   onChange={e => setBookingData({...bookingData, email: e.target.value})}
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-bold text-slate-800 ml-1 block">Phone Number *</label>
+                <label className="text-base font-bold text-slate-800 ml-1 block">Phone Number *</label>
                 <input 
                   required
                   type="tel" 
-                  className="w-full px-6 py-4 rounded-2xl border-2 border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 outline-none transition-all font-semibold text-base text-slate-900 placeholder-slate-500"
-                  placeholder="+1 (555) 000-0000"
+                  className="w-full px-6 py-4 rounded-2xl border-2 border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 outline-none transition-all font-semibold text-base sm:text-lg text-slate-900 placeholder-slate-500"
+                  placeholder="+44 7700 900077 / +49 151 23456789"
                   value={bookingData.phone}
                   onChange={e => setBookingData({...bookingData, phone: e.target.value})}
                 />
               </div>
               {error && (
-                <div className="p-4 bg-red-50 text-red-700 rounded-xl border border-red-200 text-sm sm:text-base font-medium flex items-start space-x-3 mt-4">
+                <div className="p-4 bg-red-50 text-red-700 rounded-xl border border-red-200 text-base font-medium flex items-start space-x-3 mt-4">
                   <svg className="w-5 h-5 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                   <span>{error}</span>
                 </div>
@@ -301,7 +301,7 @@ const BookingCalendar: React.FC<{ onBack: () => void }> = ({ onBack }) => {
               <button 
                 type="submit"
                 disabled={isSubmitting || !selectedDate || !selectedTime}
-                className="w-full mt-8 py-5 bg-indigo-600 text-white rounded-2xl font-extrabold uppercase tracking-wider text-base hover:bg-slate-900 transition-colors duration-300 shadow-xl shadow-indigo-600/20 disabled:opacity-50 disabled:hover:bg-indigo-600 flex justify-center items-center h-[64px]"
+                className="w-full mt-8 py-5 bg-indigo-600 text-white rounded-2xl font-extrabold uppercase tracking-wider text-lg hover:bg-slate-900 transition-colors duration-300 shadow-xl shadow-indigo-600/20 disabled:opacity-50 disabled:hover:bg-indigo-600 flex justify-center items-center h-[64px]"
               >
                 {isSubmitting ? (
                   <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin" />

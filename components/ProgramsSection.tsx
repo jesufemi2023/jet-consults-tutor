@@ -281,18 +281,18 @@ const ProgramsSection: React.FC<ProgramsSectionProps> = ({
     >
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent" />
       <div className="max-w-7xl mx-auto relative z-10">
-        <div className="flex flex-col lg:flex-row justify-between lg:items-end mb-10 sm:mb-12 gap-8">
+        <div className="flex flex-col lg:flex-row justify-between lg:items-end mb-8 sm:mb-10 gap-8">
           <div className="max-w-3xl">
-            <h2 className="text-indigo-700 font-bold tracking-[0.14em] uppercase text-base sm:text-lg mb-4 flex items-center">
+            <p className="text-indigo-700 font-bold tracking-[0.14em] uppercase text-base sm:text-lg mb-4 flex items-center">
               <span className="w-10 h-px bg-indigo-600 mr-4" />
               Our Curriculum
-            </h2>
-            <h3 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-[1.12] tracking-tight">
+            </p>
+            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-[1.12] tracking-tight">
               Comprehensive{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-blue-600">
                 Academic Programmes
               </span>
-            </h3>
+            </h2>
             <p className="mt-5 text-lg sm:text-xl text-slate-700 font-medium leading-relaxed">
               Live online tutoring via Google Meet for Grades 1–12, plus Early Literacy for Ages 4–8 (Pre-K – Grade 2). Choose personalised 1-on-1 coaching or small-group classes of 3 to 5 students.
             </p>
@@ -301,6 +301,31 @@ const ProgramsSection: React.FC<ProgramsSectionProps> = ({
             <div className="px-6 py-4 bg-white rounded-2xl border border-slate-200 text-base sm:text-lg font-extrabold text-slate-800 shadow-sm inline-flex items-center gap-3">
               <span>Monthly Tuition: Starts at $70 / Subject</span>
             </div>
+          </div>
+        </div>
+
+        {/* Verified Monthly Tuition Tiers Overview */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8 sm:mb-10">
+          <div className="bg-white border border-slate-200/80 rounded-2xl px-5 py-4 flex items-center justify-between gap-3">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-wider text-slate-600">Heritage Languages</p>
+              <p className="text-base font-extrabold text-slate-900">Yoruba &amp; Igbo Languages</p>
+            </div>
+            <span className="text-xl font-black text-indigo-700 tabular-nums shrink-0">$70/mo</span>
+          </div>
+          <div className="bg-white border border-slate-200/80 rounded-2xl px-5 py-4 flex items-center justify-between gap-3">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-wider text-slate-600">Core, Literacy &amp; Biology</p>
+              <p className="text-base font-extrabold text-slate-900">Early Literacy, Grades 1–9 &amp; Biology</p>
+            </div>
+            <span className="text-xl font-black text-indigo-700 tabular-nums shrink-0">$100/mo</span>
+          </div>
+          <div className="bg-white border border-slate-200/80 rounded-2xl px-5 py-4 flex items-center justify-between gap-3">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-wider text-slate-600">Advanced STEM &amp; Coding</p>
+              <p className="text-base font-extrabold text-slate-900">Coding, Adv. Math, Physics &amp; Chem</p>
+            </div>
+            <span className="text-xl font-black text-indigo-700 tabular-nums shrink-0">$120/mo</span>
           </div>
         </div>
 
@@ -366,9 +391,9 @@ const ProgramsSection: React.FC<ProgramsSectionProps> = ({
                   {sub.category}{sub.gradeRange ? ` · ${sub.gradeRange}` : ''}
                 </p>
 
-                <h4 className="text-2xl font-extrabold text-slate-900 mb-3">
+                <h3 className="text-2xl font-extrabold text-slate-900 mb-3">
                   {sub.name}
-                </h4>
+                </h3>
 
                 <p className="text-slate-700 text-[17px] sm:text-lg leading-relaxed font-medium mb-5">
                   {sub.description}

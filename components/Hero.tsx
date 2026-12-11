@@ -1,44 +1,14 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { ArrowRight, Play, BookOpen, Users, Clock, Gift, Phone } from 'lucide-react';
+import React from 'react';
+import { motion } from 'motion/react';
+import { ArrowRight, Play, BookOpen, Users, Clock, Gift, Phone, Building2 } from 'lucide-react';
 import { CONTACT } from '../constants';
-
-const HERO_IMAGES = [
-  {
-    url: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=90",
-    alt: "Students collaborative learning"
-  },
-  {
-    url: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=90",
-    alt: "STEM education and discovery"
-  },
-  {
-    url: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=90",
-    alt: "Engaged online learning interaction"
-  },
-  {
-    url: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=90",
-    alt: "Technical mastery and coding excellence"
-  },
-  {
-    url: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1200&q=90",
-    alt: "Advanced academic study and research"
-  },
-  {
-    url: "https://images.unsplash.com/photo-1516534775068-ba3e7458af70?auto=format&fit=crop&w=1200&q=90",
-    alt: "Personalized 1-on-1 mentorship session"
-  },
-  {
-    url: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=90",
-    alt: "Collaborative academic achievement"
-  }
-];
 
 interface HeroProps {
   onBookIntro: () => void;
   onExploreProgrammes: () => void;
   onStart: () => void;
   onStories: () => void;
+  onExplorePartnerships?: () => void;
 }
 
 const Hero: React.FC<HeroProps> = ({
@@ -46,33 +16,25 @@ const Hero: React.FC<HeroProps> = ({
   onExploreProgrammes,
   onStart,
   onStories,
+  onExplorePartnerships,
 }) => {
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentImageIndex((prev) => (prev + 1) % HERO_IMAGES.length);
-    }, 6000);
-    return () => clearInterval(interval);
-  }, []);
-
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.12,
-        delayChildren: 0.1,
+        staggerChildren: 0.1,
+        delayChildren: 0.05,
       },
     },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 0, y: 16 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+      transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
     },
   };
 
@@ -92,9 +54,9 @@ const Hero: React.FC<HeroProps> = ({
         >
           <motion.p
             variants={itemVariants}
-            className="text-base sm:text-lg font-bold tracking-[0.1em] text-indigo-700 uppercase mb-6"
+            className="text-base sm:text-lg font-bold tracking-[0.08em] text-indigo-700 uppercase mb-5"
           >
-            Online Tutoring · Grades 1–12 &amp; Early Literacy (Ages 4–8) · UK, Europe, USA &amp; Canada
+            Jet Tutor by Jet Consults Academy · UK, Europe, USA &amp; Canada
           </motion.p>
 
           <motion.h1
@@ -112,7 +74,7 @@ const Hero: React.FC<HeroProps> = ({
             variants={itemVariants}
             className="text-lg sm:text-xl text-slate-700 mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-medium"
           >
-            Give your child the confidence and skills to thrive in a technology-driven world through engaging online STEM, coding and academic tutoring.
+            Jet Tutor provides online STEM, Mathematics, Science, Coding and Early Literacy programmes for students in Grades 1–12, with Early Literacy for Pre-K–Grade 2—delivered live via Google Meet in 1-on-1 and small-group classes.
           </motion.p>
 
           {/* Primary & Secondary Conversion CTAs */}
@@ -141,11 +103,11 @@ const Hero: React.FC<HeroProps> = ({
           {/* Quiet Tertiary Actions */}
           <motion.div
             variants={itemVariants}
-            className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 text-base sm:text-lg font-bold text-slate-700 mb-10"
+            className="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-3 text-base sm:text-lg font-bold text-slate-700 mb-10"
           >
             <a
               href={`https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(
-                "Hello JetTutor! I saw your website and I'm interested in online tutoring for my child."
+                "Hello Jet Tutor! I saw your website and I'm interested in online tutoring for my child."
               )}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -171,6 +133,19 @@ const Hero: React.FC<HeroProps> = ({
               <Play className="w-3.5 h-3.5 fill-current" />
               <span>Success Stories</span>
             </button>
+            {onExplorePartnerships && (
+              <>
+                <span className="text-slate-300" aria-hidden="true">·</span>
+                <button
+                  type="button"
+                  onClick={onExplorePartnerships}
+                  className="inline-flex items-center gap-1.5 hover:text-indigo-700 transition-colors whitespace-nowrap"
+                >
+                  <Building2 className="w-4 h-4" />
+                  <span>School &amp; Partner Enquiries</span>
+                </button>
+              </>
+            )}
           </motion.div>
 
           {/* Key Programme Structure Highlights */}
@@ -180,9 +155,9 @@ const Hero: React.FC<HeroProps> = ({
                 <BookOpen className="w-5 h-5 text-indigo-600" />
               </div>
               <div>
-                <h2 className="font-extrabold text-slate-900 text-lg sm:text-xl leading-snug">Grades 1–12 (+ Ages 4–8 Literacy)</h2>
+                <h2 className="font-extrabold text-slate-900 text-lg sm:text-xl leading-snug">Grades 1–12 &amp; Early Literacy</h2>
                 <p className="text-slate-700 text-base sm:text-[17px] mt-1.5 leading-relaxed font-medium">
-                  Coding, STEM, Math, English, Physics, Chemistry, Biology &amp; Languages for Grades 1–12, plus Early Literacy for Ages 4–8.
+                  STEM, Mathematics, Science (Physics, Chemistry, Biology), Coding, English &amp; Languages for Grades 1–12, plus Early Literacy (Pre-K–Grade 2).
                 </p>
               </div>
             </div>
@@ -228,39 +203,23 @@ const Hero: React.FC<HeroProps> = ({
         <motion.div
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}
+          transition={{ duration: 0.7, ease: 'easeOut', delay: 0.15 }}
           className="lg:col-span-5 relative"
         >
-          <div className="relative aspect-[4/5] rounded-[3rem] overflow-hidden border-8 border-white shadow-2xl shadow-slate-200/60 bg-slate-900">
-            <AnimatePresence mode="wait">
-              <motion.img
-                key={currentImageIndex}
-                src={HERO_IMAGES[currentImageIndex].url}
-                alt={HERO_IMAGES[currentImageIndex].alt}
-                referrerPolicy="no-referrer"
-                initial={{ opacity: 0, scale: 1.05 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 1 }}
-                className="absolute inset-0 w-full h-full object-cover"
-              />
-            </AnimatePresence>
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent" />
+          <div className="relative aspect-[3/4] rounded-[3rem] overflow-hidden border-8 border-white shadow-2xl shadow-slate-200/60 bg-slate-900">
+            <img
+              src="/images/hero-tutoring.webp"
+              alt="Student participating in a live online STEM and mathematics lesson with Jet Tutor"
+              fetchPriority="high"
+              decoding="async"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/75 via-slate-900/10 to-transparent" />
 
             <div className="absolute inset-0 p-8 flex flex-col justify-end">
-              <p className="text-white text-lg font-bold mb-3">
+              <p className="text-white text-lg font-bold leading-snug">
                 Live Google Meet Lessons · Structured Academic &amp; Character Mentorship
               </p>
-              <div className="flex gap-2">
-                {HERO_IMAGES.map((_, idx) => (
-                  <div
-                    key={idx}
-                    className={`h-1 rounded-full transition-all duration-500 ${
-                      idx === currentImageIndex ? 'w-10 bg-white' : 'w-3 bg-white/40'
-                    }`}
-                  />
-                ))}
-              </div>
             </div>
           </div>
         </motion.div>

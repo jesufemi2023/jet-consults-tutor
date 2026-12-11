@@ -38,7 +38,7 @@ const HowItWorks: React.FC = () => {
       <div className="max-w-7xl mx-auto">
         <div className="max-w-3xl mb-14 sm:mb-16">
           <p className="text-indigo-700 font-bold tracking-[0.14em] uppercase text-base sm:text-lg mb-4">
-            How JetTutor Works
+            How Jet Tutor Works
           </p>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-[1.15] tracking-tight text-balance">
             From your first message to confident weekly progress

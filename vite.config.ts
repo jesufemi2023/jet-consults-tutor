@@ -1,6 +1,7 @@
 import path from 'path';
 import { defineConfig, loadEnv, Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 
 function localStudyPlanApiPlugin(apiKey: string | undefined): Plugin {
   return {
@@ -38,7 +39,7 @@ export default defineConfig(({ mode }) => {
         host: '0.0.0.0',
         hmr: false,
       },
-      plugins: [react(), localStudyPlanApiPlugin(env.GEMINI_API_KEY || process.env.GEMINI_API_KEY)],
+      plugins: [react(), tailwindcss(), localStudyPlanApiPlugin(env.GEMINI_API_KEY || process.env.GEMINI_API_KEY)],
       resolve: {
         alias: {
           '@': path.resolve(__dirname, '.'),

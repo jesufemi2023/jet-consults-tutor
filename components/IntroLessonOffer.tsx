@@ -60,7 +60,7 @@ const IntroLessonOffer: React.FC<IntroLessonOfferProps> = ({ onBookIntro, onBook
 
           <a
             href={`https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(
-              "Hello JetTutor! I'd like to ask about your online tutoring programmes for my child."
+              "Hello Jet Tutor! I'd like to ask about your online tutoring programmes for my child."
             )}`}
             target="_blank"
             rel="noopener noreferrer"

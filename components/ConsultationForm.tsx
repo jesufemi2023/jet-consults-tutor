@@ -38,6 +38,7 @@ const mapSubjectToIntroProgramme = (subject: Subject, grade: string): string => 
 
 const ConsultationForm: React.FC<ConsultationFormProps> = ({ onNavigate, onBookIntro }) => {
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [plan, setPlan] = useState<TutoringPlan | null>(null);
   const [formData, setFormData] = useState<ConsultationRequest>({
     parentName: '',
@@ -53,13 +54,14 @@ const ConsultationForm: React.FC<ConsultationFormProps> = ({ onNavigate, onBookI
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setError(null);
     try {
       const generatedPlan = await generateStudyPlan(formData);
       trackEvent('study_plan_generate', { subject: formData.subject, grade: formData.grade });
       setPlan(generatedPlan);
     } catch (err: any) {
       console.error(err);
-      alert(err.message || "Something went wrong. Please try again.");
+      setError(err.message || "Unable to generate your study plan right now. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -155,8 +157,6 @@ const ConsultationForm: React.FC<ConsultationFormProps> = ({ onNavigate, onBookI
               onClick={() => {
                 if (onNavigate) {
                   onNavigate('register');
-                } else {
-                  alert("Registration confirmed! Redirecting to secure payment portal...");
                 }
               }}
             >
@@ -287,6 +287,12 @@ const ConsultationForm: React.FC<ConsultationFormProps> = ({ onNavigate, onBookI
             onChange={(e) => setFormData({...formData, description: e.target.value})}
           ></textarea>
         </div>
+
+        {error && (
+          <div className="p-4 bg-red-50 border border-red-200 text-red-700 rounded-xl text-base font-medium">
+            {error}
+          </div>
+        )}
 
         <div className="pt-4">
           <button 

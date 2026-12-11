@@ -80,7 +80,7 @@ const WhatsAppEnquiryModal: React.FC<WhatsAppEnquiryModalProps> = ({
 
   const buildMessageUrl = () => {
     const lines = [
-      'Hello JetTutor!',
+      'Hello Jet Tutor!',
       '',
       'I would like to request a free introductory lesson for my child.',
       '',

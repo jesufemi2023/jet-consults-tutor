@@ -13,7 +13,10 @@ const getTodayLocalIso = () => {
   return `${y}-${m}-${d}`;
 };
 
-const BookingCalendar: React.FC<{ onBack: () => void }> = ({ onBack }) => {
+const BookingCalendar: React.FC<{ onBack: () => void; embedded?: boolean }> = ({
+  onBack,
+  embedded = false,
+}) => {
   const [selectedDate, setSelectedDate] = useState('');
   const [selectedTime, setSelectedTime] = useState('');
   const [isConfirmed, setIsConfirmed] = useState(false);
@@ -133,21 +136,29 @@ const BookingCalendar: React.FC<{ onBack: () => void }> = ({ onBack }) => {
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-12 lg:py-24">
+    <div className={embedded ? 'max-w-7xl mx-auto pt-4 pb-8' : 'max-w-6xl mx-auto px-4 py-12 lg:py-24'}>
       {/* Header Section */}
-      <div className="text-center max-w-3xl mx-auto mb-16 lg:mb-24">
-        <button 
-          onClick={onBack}
-          className="inline-flex items-center justify-center px-5 py-2.5 mb-8 text-base font-bold tracking-[0.12em] text-indigo-700 uppercase bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 rounded-full transition-colors duration-300"
-        >
-          <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-          </svg>
-          Back to Homepage
-        </button>
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight mb-8 leading-[1.1]">
-          Book Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-blue-500">Direct Consultation</span>
-        </h1>
+      <div className={embedded ? 'text-center max-w-3xl mx-auto mb-12' : 'text-center max-w-3xl mx-auto mb-16 lg:mb-24'}>
+        {!embedded && (
+          <button 
+            onClick={onBack}
+            className="inline-flex items-center justify-center px-5 py-2.5 mb-8 text-base font-bold tracking-[0.12em] text-indigo-700 uppercase bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 rounded-full transition-colors duration-300"
+          >
+            <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            Back to Homepage
+          </button>
+        )}
+        {embedded ? (
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mb-5 leading-[1.15]">
+            Book Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-blue-500">Direct Consultation</span>
+          </h2>
+        ) : (
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight mb-8 leading-[1.1]">
+            Book Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-blue-500">Direct Consultation</span>
+          </h1>
+        )}
         <p className="text-lg sm:text-xl text-slate-700 font-medium leading-relaxed">
           Select a convenient date and time to speak with our academic counselors. Discover how we can help your child achieve excellence in STEM and build character.
         </p>
@@ -225,15 +236,21 @@ const BookingCalendar: React.FC<{ onBack: () => void }> = ({ onBack }) => {
           
           {/* Aesthetic Imagery / Trust Building Card */}
           <div className="hidden lg:flex bg-slate-900 rounded-[2.5rem] p-10 overflow-hidden relative text-white items-end h-[280px]">
-             <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80')] bg-cover bg-center opacity-40 mix-blend-overlay"></div>
-             <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent"></div>
+             <img
+               src="/images/about-mentorship.webp"
+               alt="Live online tutoring consultation"
+               loading="lazy"
+               decoding="async"
+               className="absolute inset-0 w-full h-full object-cover opacity-35 mix-blend-overlay"
+             />
+             <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/65 to-transparent"></div>
              <div className="relative z-10">
                <div className="flex items-center space-x-2 text-emerald-300 mb-3">
                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                  <span className="text-base font-bold uppercase tracking-wider">100% Free Consultation</span>
                </div>
-               <h4 className="text-2xl font-bold mb-2">Speak directly with founders</h4>
-               <p className="text-slate-100 text-[17px] font-medium leading-relaxed max-w-sm">No sales reps. Just passionate educators discussing your child's future.</p>
+               <h4 className="text-2xl font-bold mb-2">Speak directly with our educators</h4>
+               <p className="text-slate-100 text-[17px] font-medium leading-relaxed max-w-sm">No sales scripts—speak with Jet Tutor by Jet Consults Academy educators about your child&apos;s goals.</p>
              </div>
           </div>
         </div>

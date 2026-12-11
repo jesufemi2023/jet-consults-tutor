@@ -36,6 +36,7 @@ export const sendRegistrationEmail = async (data: RegistrationEmailPayload) => {
         {
           to_email: adminEmail,
           admin_email: adminEmail,
+          name: data.parentName,
           parent_name: data.parentName,
           parent_email: data.parentEmail,
           parent_whatsapp: data.parentWhatsapp,
@@ -111,11 +112,14 @@ export const sendBookingEmail = async (data: {
       templateId,
       {
         to_email: adminEmail,
+        notification_type: 'Consultation Call Booking',
+        name: data.name,
         parent_name: data.name,
         parent_email: data.email,
         parent_phone: data.phone,
         booking_date: data.date,
         booking_time: data.time,
+        summary: `Consultation Call requested by ${data.name} (${data.email}, ${data.phone}) for ${data.date} at ${data.time}.`,
         reply_to: data.email,
       },
       { publicKey }
@@ -137,7 +141,64 @@ export const sendEnquiryEmail = async (data: {
   learningGoals?: string;
 }) => {
   const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim();
-  const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID_ENQUIRY?.trim();
+  const dedicatedTemplateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID_ENQUIRY?.trim();
+  const fallbackTemplateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID_BOOKING?.trim();
+  const templateId = dedicatedTemplateId || fallbackTemplateId;
+  const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim();
+  const adminEmail = CONTACT.email.trim();
+
+  if (!serviceId || !templateId || !publicKey) {
+    return false;
+  }
+
+  const goalsText = data.learningGoals || 'Not specified';
+
+  try {
+    await emailjs.send(
+      serviceId,
+      templateId,
+      {
+        to_email: adminEmail,
+        notification_type: 'Free Intro Lesson Enquiry',
+        name: data.parentName,
+        // Dedicated enquiry template fields
+        parent_name: dedicatedTemplateId
+          ? data.parentName
+          : `[Free Intro Enquiry] ${data.parentName} (${data.country})`,
+        parent_email: data.parentEmail || 'Not provided',
+        country: data.country,
+        child_grade: data.childGrade,
+        programme: data.programme,
+        learning_format: data.learningFormat,
+        learning_goals: goalsText,
+        // Shared fallback fields compatible with the Booking template
+        parent_phone: `${data.childGrade} · ${data.learningFormat}`,
+        booking_date: `Programme: ${data.programme}`,
+        booking_time: `Goals: ${goalsText}`,
+        summary: `Free Intro Lesson enquiry from ${data.parentName} (${data.country}) for ${data.programme} (${data.childGrade}, ${data.learningFormat}). Goals: ${goalsText}`,
+        reply_to: data.parentEmail || adminEmail,
+      },
+      { publicKey }
+    );
+    return true;
+  } catch (error: any) {
+    console.error("Failed to send enquiry alert email:", error?.status, error?.text || error);
+    return false;
+  }
+};
+
+export const sendPartnershipEmail = async (data: {
+  contactName: string;
+  organisationName: string;
+  email: string;
+  phone: string;
+  organisationType: string;
+  enquiryDetails: string;
+}) => {
+  const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim();
+  const dedicatedTemplateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID_PARTNERSHIP?.trim();
+  const fallbackTemplateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID_BOOKING?.trim();
+  const templateId = dedicatedTemplateId || fallbackTemplateId;
   const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim();
   const adminEmail = CONTACT.email.trim();
 
@@ -151,21 +212,29 @@ export const sendEnquiryEmail = async (data: {
       templateId,
       {
         to_email: adminEmail,
-        parent_name: data.parentName,
-        parent_email: data.parentEmail || 'Not provided',
-        country: data.country,
-        child_grade: data.childGrade,
-        programme: data.programme,
-        learning_format: data.learningFormat,
-        learning_goals: data.learningGoals || 'Not specified',
-        reply_to: data.parentEmail || adminEmail,
+        notification_type: 'Partnership Enquiry',
+        name: `${data.contactName} (${data.organisationName})`,
+        // Dedicated partnership template fields
+        contact_name: data.contactName,
+        organisation_name: data.organisationName,
+        organisation_type: data.organisationType,
+        partner_email: data.email,
+        partner_phone: data.phone,
+        enquiry_details: data.enquiryDetails,
+        // Shared fallback fields compatible with the Booking template
+        parent_name: `[Partnership] ${data.contactName} — ${data.organisationName}`,
+        parent_email: data.email,
+        parent_phone: `${data.phone} (${data.organisationType})`,
+        booking_date: `Type: ${data.organisationType}`,
+        booking_time: `Details: ${data.enquiryDetails}`,
+        summary: `Partnership enquiry from ${data.contactName} at ${data.organisationName} (${data.organisationType}). Phone: ${data.phone}. Details: ${data.enquiryDetails}`,
+        reply_to: data.email,
       },
       { publicKey }
     );
     return true;
   } catch (error: any) {
-    console.error("Failed to send enquiry alert email:", error?.status, error?.text || error);
+    console.error("Failed to send partnership alert email:", error?.status, error?.text || error);
     return false;
   }
 };
-

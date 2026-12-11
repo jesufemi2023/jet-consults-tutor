@@ -2,7 +2,11 @@
 import React from 'react';
 import { testimonials, getYouTubeId, isYouTubeShort } from '../data/testimonials';
 
-const SuccessStories: React.FC<{ onBack: () => void; onEnroll: () => void }> = ({ onBack, onEnroll }) => {
+const SuccessStories: React.FC<{
+  onBack: () => void;
+  onEnroll: () => void;
+  onBookIntro?: () => void;
+}> = ({ onBack, onEnroll, onBookIntro }) => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
       <div className="mb-16">
@@ -74,18 +78,30 @@ const SuccessStories: React.FC<{ onBack: () => void; onEnroll: () => void }> = (
 
       <div className="mt-24 relative rounded-[4rem] overflow-hidden">
         <div className="absolute inset-0 bg-slate-900"></div>
-        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.2)_1px,transparent_1px)] [background-size:24px_24px] opacity-25"></div>
         <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-indigo-600/90 to-slate-900/90"></div>
         
         <div className="relative p-12 sm:p-24 text-center text-white z-10 flex flex-col items-center">
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-8 tracking-tight max-w-3xl leading-[1.1]">Ready to write your child's success story?</h2>
           <p className="text-xl text-indigo-100 mb-12 max-w-2xl mx-auto font-medium leading-relaxed">Join our community of high-achieving, disciplined, and purposeful students today.</p>
-          <button 
-            onClick={onEnroll}
-            className="px-12 py-6 bg-white text-indigo-600 rounded-2xl font-extrabold text-lg shadow-[0_0_40px_rgba(255,255,255,0.3)] hover:shadow-[0_0_60px_rgba(255,255,255,0.5)] hover:-translate-y-1 transition-all duration-300 uppercase tracking-widest"
-          >
-            Enroll Now
-          </button>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            {onBookIntro && (
+              <button
+                type="button"
+                onClick={onBookIntro}
+                className="w-full sm:w-auto px-10 py-5 bg-white text-indigo-700 rounded-2xl font-extrabold text-lg shadow-[0_0_40px_rgba(255,255,255,0.3)] hover:shadow-[0_0_60px_rgba(255,255,255,0.5)] hover:-translate-y-1 transition-all duration-300 tracking-wide"
+              >
+                Book a Free Lesson
+              </button>
+            )}
+            <button 
+              type="button"
+              onClick={onEnroll}
+              className="w-full sm:w-auto px-10 py-5 bg-indigo-500/30 text-white border border-white/30 rounded-2xl font-extrabold text-lg hover:bg-white hover:text-indigo-700 hover:-translate-y-1 transition-all duration-300 uppercase tracking-widest"
+            >
+              Enroll Now
+            </button>
+          </div>
         </div>
       </div>
     </div>

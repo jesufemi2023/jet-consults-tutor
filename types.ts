@@ -62,6 +62,27 @@ export interface EnquiryRecord {
   created_at: string;
 }
 
+export type PartnershipStatus =
+  | 'New'
+  | 'Reviewing'
+  | 'Contacted'
+  | 'Active'
+  | 'Closed';
+
+export interface PartnershipEnquiryRecord {
+  id: string;
+  contact_name: string;
+  organisation_name: string;
+  email: string;
+  phone: string;
+  organisation_type: string;
+  enquiry_details: string;
+  partnership_status: PartnershipStatus;
+  notes: string | null;
+  source: string;
+  created_at: string;
+}
+
 export interface Student {
   id: string;
   name: string;

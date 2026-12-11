@@ -26,14 +26,16 @@ const FounderProfile: React.FC = () => {
                 <img 
                   src={founder.image} 
                   alt={founder.name}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
                 />
                 
-                {/* Verification Badge */}
+                {/* Role Caption */}
                 <div className="absolute top-6 left-6 right-6 flex justify-between items-start">
                   <div className="bg-white/95 backdrop-blur-md px-4 py-2 rounded-xl flex items-center space-x-2 shadow-xl border border-white/40">
-                    <span className="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_10px_rgba(16,185,129,0.5)]"></span>
-                    <span className="text-sm sm:text-base font-bold text-slate-900 uppercase tracking-wider">Verified Expert</span>
+                    <span className="w-2.5 h-2.5 bg-indigo-600 rounded-full"></span>
+                    <span className="text-sm sm:text-base font-bold text-slate-900 uppercase tracking-wider">{founder.role}</span>
                   </div>
                 </div>
                 

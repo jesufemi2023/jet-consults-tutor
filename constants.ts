@@ -1,6 +1,7 @@
 export const BRANDING = {
-  name: "Jet Consults",
-  subtitle: "Academy",
+  name: "Jet Tutor",
+  subtitle: "by Jet Consults Academy",
+  fullName: "Jet Tutor by Jet Consults Academy",
   logoUrl: "https://res.cloudinary.com/djs7wpey6/image/upload/v1777916343/download_wbrbfc.png",
 };
 
@@ -97,4 +98,13 @@ export const GRADE_OPTIONS = [
   "Grade 10",
   "Grade 11",
   "Grade 12",
+] as const;
+
+export const PARTNERSHIP_ORG_TYPES = [
+  "Private School",
+  "Educational Consultant",
+  "Learning Centre",
+  "Homeschooling Community",
+  "Educational Organisation",
+  "Other",
 ] as const;

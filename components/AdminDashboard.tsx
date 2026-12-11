@@ -1,20 +1,28 @@
 import React, { useState, useEffect } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { supabase } from '../services/supabase';
-import { EnquiryStatus } from '../types';
-import { GRADE_OPTIONS, TARGET_COUNTRIES, normalizeWhatsappNumber } from '../constants';
+import { EnquiryStatus, PartnershipStatus } from '../types';
+import { BRANDING, GRADE_OPTIONS, PARTNERSHIP_ORG_TYPES, TARGET_COUNTRIES, normalizeWhatsappNumber } from '../constants';
 import { 
-  Users, Calendar, MessageSquare, Trash2, Edit2, Plus, Download,
+  Users, Calendar, MessageSquare, Building2, Trash2, Edit2, Plus, Download,
   X, Check, AlertCircle, RefreshCw, Lock, Phone, Mail, LogOut, ShieldAlert
 } from 'lucide-react';
 
-type Tab = 'registrations' | 'bookings' | 'enquiries';
+type Tab = 'registrations' | 'bookings' | 'enquiries' | 'partnership_enquiries';
 
 const ENQUIRY_STATUSES: EnquiryStatus[] = [
   'New',
   'Contacted',
   'Trial Scheduled',
   'Converted',
+  'Closed',
+];
+
+const PARTNERSHIP_STATUSES: PartnershipStatus[] = [
+  'New',
+  'Reviewing',
+  'Contacted',
+  'Active',
   'Closed',
 ];
 
@@ -44,7 +52,9 @@ export default function AdminDashboard() {
 
   const [activeTab, setActiveTab] = useState<Tab>('registrations');
   const [enquiryStatusFilter, setEnquiryStatusFilter] = useState<'All' | EnquiryStatus>('All');
+  const [partnershipStatusFilter, setPartnershipStatusFilter] = useState<'All' | PartnershipStatus>('All');
   const [enquiriesMissingTable, setEnquiriesMissingTable] = useState(false);
+  const [partnershipsMissingTable, setPartnershipsMissingTable] = useState(false);
   const [data, setData] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -134,6 +144,7 @@ export default function AdminDashboard() {
     setLoading(true);
     setError(null);
     setEnquiriesMissingTable(false);
+    setPartnershipsMissingTable(false);
     setData([]);
     try {
       const { data: result, error: fetchError } = await supabase
@@ -154,6 +165,14 @@ export default function AdminDashboard() {
           msg.includes('relation "enquiries" does not exist'))
       ) {
         setEnquiriesMissingTable(true);
+      } else if (
+        table === 'partnership_enquiries' &&
+        (err?.code === '42P01' ||
+          err?.code === 'PGRST205' ||
+          msg.includes('public.partnership_enquiries') ||
+          msg.includes('relation "partnership_enquiries" does not exist'))
+      ) {
+        setPartnershipsMissingTable(true);
       } else {
         setError(err.message || 'Failed to fetch data.');
       }
@@ -261,7 +280,7 @@ export default function AdminDashboard() {
           </form>
 
           <p className="mt-10 text-center text-sm uppercase font-bold tracking-wider text-slate-500">
-            Protected by JET Consults Academy
+            Protected by {BRANDING.fullName}
           </p>
         </div>
       </div>
@@ -343,12 +362,21 @@ export default function AdminDashboard() {
         typeof value === 'string'
       ) {
         payload[key] = value.trim() || null;
+      } else if (
+        activeTab === 'partnership_enquiries' &&
+        key === 'notes' &&
+        typeof value === 'string'
+      ) {
+        payload[key] = value.trim() || null;
       } else {
         payload[key] = typeof value === 'string' ? value.trim() : value;
       }
     });
 
     if (activeTab === 'enquiries' && !editingItem?.id) {
+      payload.source = 'admin_manual';
+    }
+    if (activeTab === 'partnership_enquiries' && !editingItem?.id) {
       payload.source = 'admin_manual';
     }
 
@@ -383,6 +411,8 @@ export default function AdminDashboard() {
   const displayedData =
     activeTab === 'enquiries' && enquiryStatusFilter !== 'All'
       ? data.filter((item) => item.enquiry_status === enquiryStatusFilter)
+      : activeTab === 'partnership_enquiries' && partnershipStatusFilter !== 'All'
+      ? data.filter((item) => item.partnership_status === partnershipStatusFilter)
       : data;
 
   const getEnquiryStatusStyle = (status: string) => {
@@ -394,6 +424,23 @@ export default function AdminDashboard() {
       case 'Trial Scheduled':
         return 'bg-indigo-100 text-indigo-800';
       case 'Converted':
+        return 'bg-emerald-100 text-emerald-800';
+      case 'Closed':
+        return 'bg-slate-200 text-slate-700';
+      default:
+        return 'bg-slate-100 text-slate-700';
+    }
+  };
+
+  const getPartnershipStatusStyle = (status: string) => {
+    switch (status) {
+      case 'New':
+        return 'bg-amber-100 text-amber-800';
+      case 'Reviewing':
+        return 'bg-violet-100 text-violet-800';
+      case 'Contacted':
+        return 'bg-blue-100 text-blue-800';
+      case 'Active':
         return 'bg-emerald-100 text-emerald-800';
       case 'Closed':
         return 'bg-slate-200 text-slate-700';
@@ -429,7 +476,8 @@ export default function AdminDashboard() {
           ]
         : activeTab === 'bookings'
         ? ['parent_name', 'email', 'phone', 'booking_date', 'booking_time', 'created_at']
-        : [
+        : activeTab === 'enquiries'
+        ? [
             'parent_name',
             'parent_email',
             'country',
@@ -438,6 +486,18 @@ export default function AdminDashboard() {
             'learning_format',
             'learning_goals',
             'enquiry_status',
+            'notes',
+            'source',
+            'created_at',
+          ]
+        : [
+            'contact_name',
+            'organisation_name',
+            'organisation_type',
+            'email',
+            'phone',
+            'enquiry_details',
+            'partnership_status',
             'notes',
             'source',
             'created_at',
@@ -492,6 +552,13 @@ export default function AdminDashboard() {
                 <MessageSquare className="w-4 h-4 mr-2" />
                 Enquiries
               </button>
+              <button 
+                onClick={() => setActiveTab('partnership_enquiries')}
+                className={`px-4 py-2 rounded-lg text-sm font-bold flex items-center transition-all ${activeTab === 'partnership_enquiries' ? 'bg-violet-600 text-white shadow-md' : 'text-slate-600 hover:bg-slate-100'}`}
+              >
+                <Building2 className="w-4 h-4 mr-2" />
+                Partnerships
+              </button>
             </div>
             <button
               onClick={handleSignOut}
@@ -511,11 +578,16 @@ export default function AdminDashboard() {
           <div className="p-6 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-slate-50/50">
             <div>
               <h2 className="text-xl font-bold text-slate-800 capitalize">
-                {activeTab} Data
+                {activeTab === 'partnership_enquiries' ? 'Partnership Enquiries' : `${activeTab} Data`}
               </h2>
               {activeTab === 'enquiries' && (
                 <p className="text-sm text-slate-600 mt-1">
                   Introductory lesson enquiries captured before WhatsApp follow-up.
+                </p>
+              )}
+              {activeTab === 'partnership_enquiries' && (
+                <p className="text-sm text-slate-600 mt-1">
+                  School, consultant, learning centre, homeschooling, and organisational partnership requests.
                 </p>
               )}
             </div>
@@ -573,6 +645,32 @@ export default function AdminDashboard() {
             </div>
           )}
 
+          {activeTab === 'partnership_enquiries' && !partnershipsMissingTable && !error && (
+            <div className="px-6 py-3 border-b border-slate-100 bg-white flex flex-wrap items-center gap-2">
+              {(['All', ...PARTNERSHIP_STATUSES] as const).map((status) => {
+                const count =
+                  status === 'All'
+                    ? data.length
+                    : data.filter((item) => item.partnership_status === status).length;
+                const isSelected = partnershipStatusFilter === status;
+                return (
+                  <button
+                    key={status}
+                    type="button"
+                    onClick={() => setPartnershipStatusFilter(status)}
+                    className={`px-3.5 py-1.5 rounded-lg text-sm font-bold transition-colors ${
+                      isSelected
+                        ? 'bg-slate-900 text-white'
+                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    }`}
+                  >
+                    {status} ({count})
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
           {/* Table */}
           <div className="overflow-x-auto">
             {enquiriesMissingTable && (
@@ -582,6 +680,18 @@ export default function AdminDashboard() {
                   <p className="font-bold">Enquiries table not created yet</p>
                   <p className="text-sm mt-1">
                     Run <code className="px-1.5 py-0.5 bg-amber-100 rounded font-mono text-xs">supabase/stage3_enquiries.sql</code> in Supabase Dashboard &rarr; SQL Editor to create <code className="px-1.5 py-0.5 bg-amber-100 rounded font-mono text-xs">public.enquiries</code> and enable intro-lesson enquiry storage.
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {partnershipsMissingTable && (
+              <div className="m-6 p-5 bg-amber-50 text-amber-900 rounded-2xl flex items-start border border-amber-200">
+                <AlertCircle className="w-5 h-5 mr-3 shrink-0 mt-0.5 text-amber-600" />
+                <div>
+                  <p className="font-bold">Partnership enquiries table not created yet</p>
+                  <p className="text-sm mt-1">
+                    Run <code className="px-1.5 py-0.5 bg-amber-100 rounded font-mono text-xs">supabase/stage5_partnerships.sql</code> in Supabase Dashboard &rarr; SQL Editor to create <code className="px-1.5 py-0.5 bg-amber-100 rounded font-mono text-xs">public.partnership_enquiries</code> with strict RLS policies.
                   </p>
                 </div>
               </div>
@@ -603,11 +713,11 @@ export default function AdminDashboard() {
                 <RefreshCw className="w-8 h-8 animate-spin mb-4" />
                 <p className="font-medium">Loading records...</p>
               </div>
-            ) : displayedData.length === 0 && !error && !enquiriesMissingTable ? (
+            ) : displayedData.length === 0 && !error && !enquiriesMissingTable && !partnershipsMissingTable ? (
               <div className="p-16 text-center text-slate-400">
                 <p className="font-medium text-lg">No records found.</p>
               </div>
-            ) : !error && !enquiriesMissingTable ? (
+            ) : !error && !enquiriesMissingTable && !partnershipsMissingTable ? (
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-slate-50 border-b border-slate-200 text-slate-700 uppercase text-sm tracking-wider font-bold">
@@ -634,6 +744,14 @@ export default function AdminDashboard() {
                         <th className="p-4">Status &amp; Notes</th>
                       </>
                     )}
+                    {activeTab === 'partnership_enquiries' && (
+                      <>
+                        <th className="p-4 pl-6">Contact &amp; Organisation</th>
+                        <th className="p-4">Type &amp; Contact Info</th>
+                        <th className="p-4">Enquiry Details</th>
+                        <th className="p-4">Status &amp; Notes</th>
+                      </>
+                    )}
                     <th className="p-4 text-right pr-6">Actions</th>
                   </tr>
                 </thead>
@@ -642,14 +760,21 @@ export default function AdminDashboard() {
                     const whatsappDigits = normalizeWhatsappNumber(item.parent_whatsapp || '', item.country);
                     const hasValidWhatsappLink = Boolean(whatsappDigits && !whatsappDigits.startsWith('0'));
                     const followUpMessage = encodeURIComponent(
-                      `Hello ${item.parent_name || 'Parent'}, thank you for registering ${item.student_name || 'your child'} with Jet Consults Academy! Your estimated monthly tuition is $${item.total_monthly_fee || 0}/month. Here are your payment instructions and next steps:`
+                      `Hello ${item.parent_name || 'Parent'}, thank you for registering ${item.student_name || 'your child'} with ${BRANDING.fullName}! Your estimated monthly tuition is $${item.total_monthly_fee || 0}/month. Here are your payment instructions and next steps:`
                     );
                     const bookingWhatsappDigits = normalizeWhatsappNumber(item.phone || '');
                     const hasValidBookingWhatsapp = Boolean(
                       bookingWhatsappDigits && !bookingWhatsappDigits.startsWith('0')
                     );
                     const bookingFollowUpMessage = encodeURIComponent(
-                      `Hello ${item.parent_name || 'Parent'}, confirming your Jet Consults Academy consultation request for ${item.booking_date || ''} at ${item.booking_time || ''}. Please let us know if this time still works in your timezone.`
+                      `Hello ${item.parent_name || 'Parent'}, confirming your ${BRANDING.fullName} consultation request for ${item.booking_date || ''} at ${item.booking_time || ''}. Please let us know if this time still works in your timezone.`
+                    );
+                    const partnerWhatsappDigits = normalizeWhatsappNumber(item.phone || '');
+                    const hasValidPartnerWhatsapp = Boolean(
+                      partnerWhatsappDigits && !partnerWhatsappDigits.startsWith('0')
+                    );
+                    const partnerFollowUpMessage = encodeURIComponent(
+                      `Hello ${item.contact_name || 'Partner'}, thank you for your partnership enquiry on behalf of ${item.organisation_name || 'your organisation'} with ${BRANDING.fullName}. We would love to schedule a brief call to discuss collaboration.`
                     );
                     const statusStyle =
                       item.payment_status === 'Paid'
@@ -733,6 +858,37 @@ export default function AdminDashboard() {
                           </td>
                         </>
                       )}
+                      {activeTab === 'partnership_enquiries' && (
+                        <>
+                          <td className="p-4 pl-6">
+                            <div className="font-bold text-slate-900 text-base">{item.contact_name || '—'}</div>
+                            <div className="text-base font-semibold text-indigo-700">{item.organisation_name || '—'}</div>
+                          </td>
+                          <td className="p-4">
+                            <div className="font-bold text-slate-900 text-base">{item.organisation_type}</div>
+                            <div className="text-base text-slate-700">{item.email}</div>
+                            <div className="text-base text-slate-700 font-mono">{item.phone}</div>
+                          </td>
+                          <td className="p-4">
+                            <div className="text-base text-slate-700 max-w-[280px] line-clamp-3">
+                              {item.enquiry_details || '—'}
+                            </div>
+                          </td>
+                          <td className="p-4">
+                            <span className={`inline-block px-2.5 py-1 rounded-full text-sm font-bold uppercase tracking-wider ${getPartnershipStatusStyle(item.partnership_status)}`}>
+                              {item.partnership_status || 'New'}
+                            </span>
+                            {item.notes && (
+                              <div className="text-sm text-slate-700 max-w-[220px] truncate mt-1">{item.notes}</div>
+                            )}
+                            {item.created_at && (
+                              <div className="text-sm text-slate-600 mt-1">
+                                {new Date(item.created_at).toLocaleDateString()}
+                              </div>
+                            )}
+                          </td>
+                        </>
+                      )}
                       <td className="p-4 pr-6 text-right space-x-1 whitespace-nowrap">
                         {activeTab === 'registrations' && hasValidWhatsappLink && (
                           <a
@@ -747,7 +903,7 @@ export default function AdminDashboard() {
                         )}
                         {activeTab === 'registrations' && item.parent_email && (
                           <a
-                            href={`mailto:${encodeURIComponent(item.parent_email)}?subject=${encodeURIComponent(`Jet Consults Academy Enrollment - ${item.student_name}`)}`}
+                            href={`mailto:${encodeURIComponent(item.parent_email)}?subject=${encodeURIComponent(`${BRANDING.fullName} Enrollment - ${item.student_name}`)}`}
                             title="Email Parent"
                             className="inline-flex p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors border border-transparent hover:border-blue-100"
                           >
@@ -767,7 +923,7 @@ export default function AdminDashboard() {
                         )}
                         {activeTab === 'bookings' && item.email && (
                           <a
-                            href={`mailto:${encodeURIComponent(item.email)}?subject=${encodeURIComponent(`Jet Consults Academy Consultation - ${item.booking_date || ''}`)}`}
+                            href={`mailto:${encodeURIComponent(item.email)}?subject=${encodeURIComponent(`${BRANDING.fullName} Consultation - ${item.booking_date || ''}`)}`}
                             title="Email Parent"
                             className="inline-flex p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors border border-transparent hover:border-blue-100"
                           >
@@ -776,8 +932,28 @@ export default function AdminDashboard() {
                         )}
                         {activeTab === 'enquiries' && item.parent_email && (
                           <a
-                            href={`mailto:${encodeURIComponent(item.parent_email)}?subject=${encodeURIComponent(`JetTutor Free Introductory Lesson - ${item.programme || 'Enquiry'}`)}`}
+                            href={`mailto:${encodeURIComponent(item.parent_email)}?subject=${encodeURIComponent(`${BRANDING.name} Free Introductory Lesson - ${item.programme || 'Enquiry'}`)}`}
                             title="Email Parent"
+                            className="inline-flex p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors border border-transparent hover:border-blue-100"
+                          >
+                            <Mail className="w-4 h-4" />
+                          </a>
+                        )}
+                        {activeTab === 'partnership_enquiries' && hasValidPartnerWhatsapp && (
+                          <a
+                            href={`https://wa.me/${partnerWhatsappDigits}?text=${partnerFollowUpMessage}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title="Message Partner on WhatsApp"
+                            className="inline-flex p-2 text-emerald-600 hover:bg-emerald-50 rounded-lg transition-colors border border-transparent hover:border-emerald-100"
+                          >
+                            <Phone className="w-4 h-4" />
+                          </a>
+                        )}
+                        {activeTab === 'partnership_enquiries' && item.email && (
+                          <a
+                            href={`mailto:${encodeURIComponent(item.email)}?subject=${encodeURIComponent(`${BRANDING.fullName} Partnership Enquiry - ${item.organisation_name || ''}`)}`}
+                            title="Email Partner"
                             className="inline-flex p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors border border-transparent hover:border-blue-100"
                           >
                             <Mail className="w-4 h-4" />
@@ -909,7 +1085,7 @@ export default function AdminDashboard() {
                     </div>
                   </div>
                 </>
-              ) : (
+              ) : activeTab === 'enquiries' ? (
                 <>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="col-span-2 sm:col-span-1 border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
@@ -971,6 +1147,55 @@ export default function AdminDashboard() {
                   <div className="border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
                     <label className="block text-base font-bold text-slate-700 mb-2">Admin Follow-up Notes</label>
                     <textarea name="notes" defaultValue={editingItem?.notes || ''} placeholder="E.g. Proposed Tuesday 5pm GMT via WhatsApp..." className="w-full bg-transparent outline-none font-medium text-slate-900 resize-none" rows={3}></textarea>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="col-span-2 sm:col-span-1 border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
+                      <label className="block text-base font-bold text-slate-700 mb-2">Contact Name</label>
+                      <input name="contact_name" defaultValue={editingItem?.contact_name} required className="w-full bg-transparent outline-none font-medium text-slate-900" />
+                    </div>
+                    <div className="col-span-2 sm:col-span-1 border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
+                      <label className="block text-base font-bold text-slate-700 mb-2">Organisation Name</label>
+                      <input name="organisation_name" defaultValue={editingItem?.organisation_name} required className="w-full bg-transparent outline-none font-medium text-slate-900" />
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="col-span-2 sm:col-span-1 border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
+                      <label className="block text-base font-bold text-slate-700 mb-2">Email</label>
+                      <input name="email" type="email" defaultValue={editingItem?.email} required className="w-full bg-transparent outline-none font-medium text-slate-900" />
+                    </div>
+                    <div className="col-span-2 sm:col-span-1 border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
+                      <label className="block text-base font-bold text-slate-700 mb-2">Phone Number</label>
+                      <input name="phone" defaultValue={editingItem?.phone} required className="w-full bg-transparent outline-none font-medium text-slate-900" />
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="col-span-2 sm:col-span-1 border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
+                      <label className="block text-base font-bold text-slate-700 mb-2">Organisation Type</label>
+                      <select name="organisation_type" defaultValue={editingItem?.organisation_type || PARTNERSHIP_ORG_TYPES[0]} className="w-full bg-transparent outline-none font-medium text-slate-900">
+                        {PARTNERSHIP_ORG_TYPES.map((type) => (
+                          <option key={type} value={type}>{type}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="col-span-2 sm:col-span-1 border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
+                      <label className="block text-base font-bold text-slate-700 mb-2">Partnership Status</label>
+                      <select name="partnership_status" defaultValue={editingItem?.partnership_status || 'New'} className="w-full bg-transparent outline-none font-medium text-slate-900">
+                        {PARTNERSHIP_STATUSES.map((status) => (
+                          <option key={status} value={status}>{status}</option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                  <div className="border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
+                    <label className="block text-base font-bold text-slate-700 mb-2">Enquiry Details</label>
+                    <textarea name="enquiry_details" defaultValue={editingItem?.enquiry_details || ''} required className="w-full bg-transparent outline-none font-medium text-slate-900 resize-none" rows={3}></textarea>
+                  </div>
+                  <div className="border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
+                    <label className="block text-base font-bold text-slate-700 mb-2">Admin Follow-up Notes</label>
+                    <textarea name="notes" defaultValue={editingItem?.notes || ''} placeholder="E.g. Sent school partnership proposal..." className="w-full bg-transparent outline-none font-medium text-slate-900 resize-none" rows={3}></textarea>
                   </div>
                 </>
               )}

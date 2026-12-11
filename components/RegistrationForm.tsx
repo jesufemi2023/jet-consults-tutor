@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../services/supabase';
 import { sendRegistrationEmail } from '../services/emailService';
-import { CONTACT, TARGET_COUNTRIES, normalizeWhatsappNumber } from '../constants';
+import { BRANDING, CONTACT, TARGET_COUNTRIES, GRADE_OPTIONS, normalizeWhatsappNumber } from '../constants';
 import { trackEvent } from '../services/analytics';
 import { Phone, Mail, CheckCircle2, ArrowRight } from 'lucide-react';
 
@@ -202,7 +202,7 @@ const RegistrationForm: React.FC<{ onBack: () => void; initialSubjects?: string[
   const buildWhatsappSummaryUrl = () => {
     const totalFee = calculateTotal(selectedSubjects);
     const message = [
-      `Hello Jet Consults Academy, I just submitted an enrollment registration:`,
+      `Hello ${BRANDING.fullName}, I just submitted an enrollment registration:`,
       ``,
       `Parent: ${parentName.trim()}`,
       `Country: ${country}`,
@@ -302,6 +302,19 @@ const RegistrationForm: React.FC<{ onBack: () => void; initialSubjects?: string[
             <div>
               <h3 className="text-3xl font-extrabold text-slate-900 mb-3 tracking-tight">Parent & Student Details</h3>
               <p className="text-lg sm:text-xl text-slate-700 font-medium">Enter your contact details so we can send payment instructions and schedule options.</p>
+              {selectedSubjects.length > 0 && (
+                <div className="mt-5 p-4 bg-indigo-50 border border-indigo-200 rounded-2xl flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p className="text-sm font-bold uppercase tracking-wider text-indigo-700">Selected Programme</p>
+                    <p className="text-base sm:text-lg font-extrabold text-slate-900">
+                      {selectedSubjects.map((s) => getDisplayMeta(s).label).join(', ')}
+                    </p>
+                  </div>
+                  <span className="text-lg font-black text-indigo-700 tabular-nums">
+                    ${calculateTotal(selectedSubjects)}/mo
+                  </span>
+                </div>
+              )}
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
@@ -376,19 +389,9 @@ const RegistrationForm: React.FC<{ onBack: () => void; initialSubjects?: string[
                     onChange={(e) => setGrade(e.target.value)}
                     className="w-full px-6 py-4 rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all font-medium text-base sm:text-lg text-slate-900 appearance-none cursor-pointer"
                   >
-                    <option>Ages 4-8 (Early Literacy)</option>
-                    <option>Grade 1</option>
-                    <option>Grade 2</option>
-                    <option>Grade 3</option>
-                    <option>Grade 4</option>
-                    <option>Grade 5</option>
-                    <option>Grade 6</option>
-                    <option>Grade 7</option>
-                    <option>Grade 8</option>
-                    <option>Grade 9</option>
-                    <option>Grade 10</option>
-                    <option>Grade 11</option>
-                    <option>Grade 12</option>
+                    {GRADE_OPTIONS.map((g) => (
+                      <option key={g} value={g}>{g}</option>
+                    ))}
                   </select>
                   <div className="absolute inset-y-0 right-0 flex items-center px-6 pointer-events-none text-slate-500">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" /></svg>

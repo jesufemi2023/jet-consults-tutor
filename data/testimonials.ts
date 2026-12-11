@@ -43,7 +43,7 @@ export const testimonials: Testimonial[] = [
     subject: "Mathematics",
     improvement: "Foundational Gap Closed",
     videoUrl: "https://www.youtube.com/shorts/CG7AeHG7MPs",
-    videoPoster: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80",
+    videoPoster: "/images/about-mentorship.webp",
     characterFocus: "Academic Confidence & Strong Character"
   },
   {
@@ -64,7 +64,7 @@ export const testimonials: Testimonial[] = [
     subject: "Chemistry, Physics, Mathematics, Coding",
     improvement: "B to A+",
     videoUrl: "https://www.youtube.com/shorts/ewqOsjcmeEc",
-    videoPoster: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80",
+    videoPoster: "/images/about-mentorship.webp",
     characterFocus: "Hard Work, Persistence, Academic Excellence & Discipline"
   }
 ];

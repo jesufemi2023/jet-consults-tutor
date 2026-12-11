@@ -21,11 +21,11 @@ const ProgrammesPage: React.FC<ProgrammesPageProps> = ({
     <>
       <PageMeta
         title="Programmes & Tuition"
-        description="Explore Jet Tutor by Jet Consults Academy online programmes in STEM, Mathematics, Science, Coding, Early Literacy (Pre-K–Grade 2), and Languages with 1-on-1 and small-group classes."
+        description="Explore Jet Tutor online programmes in STEM, Mathematics, Science, Coding, Early Literacy (Pre-K–Grade 2), and Languages with 1-on-1 and small-group classes."
         path="/programmes"
       />
 
-      <div className="pt-24 sm:pt-28">
+      <div className="pt-20 sm:pt-24">
         <ProgramsSection
           onBookIntro={onBookIntro}
           onEnrollProgramme={onEnrollProgramme}

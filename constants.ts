@@ -1,7 +1,7 @@
 export const BRANDING = {
   name: "Jet Tutor",
-  subtitle: "by Jet Consults Academy",
-  fullName: "Jet Tutor by Jet Consults Academy",
+  parentOrg: "Jet Consults Academy",
+  fullName: "Jet Tutor",
   logoUrl: "https://res.cloudinary.com/djs7wpey6/image/upload/v1777916343/download_wbrbfc.png",
 };
 

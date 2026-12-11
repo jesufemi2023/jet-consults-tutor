@@ -28,12 +28,12 @@ export const testimonials: Testimonial[] = [
   {
     id: "1",
     type: 'text',
-    name: "Aiden M.",
+    name: "Tobi",
     grade: "Grade 11",
-    subject: "Physics & Calculus",
+    subject: "Mathematics & Physics",
     improvement: "C+ to A",
-    quote: "Jet Consults Academy didn't just help me solve equations; they taught me the discipline to approach every problem with a plan. I'm now leading my school's robotics club.",
-    characterFocus: "Self-Discipline & Leadership"
+    quote: "Jet Tutor didn't just help me solve equations; they taught me the discipline to approach every mathematics problem with a clear plan, and now I tackle challenging topics independently.",
+    characterFocus: "Self-Discipline & Consistency"
   },
   {
     id: "2",
@@ -52,7 +52,7 @@ export const testimonials: Testimonial[] = [
     name: "Daniel K.",
     grade: "Grade 12",
     subject: "Computer Science",
-    improvement: "State Coding Winner",
+    improvement: "Strong Coding Confidence",
     quote: "Beyond coding, my mentor taught me the importance of using tech for community impact. We built an app for a local food bank together.",
     characterFocus: "Social Responsibility"
   },

@@ -15,11 +15,11 @@ const SuccessStoriesPage: React.FC<SuccessStoriesPageProps> = ({ onBookIntro }) 
     <>
       <PageMeta
         title="Success Stories"
-        description="Read verified student and parent experiences with Jet Tutor by Jet Consults Academy across STEM, Mathematics, Science, and Coding."
+        description="Read verified student and parent experiences with Jet Tutor across STEM, Mathematics, Science, and Coding."
         path="/success-stories"
       />
 
-      <div className="bg-white min-h-screen pt-20 sm:pt-24">
+      <div className="bg-slate-50 min-h-screen pt-20 sm:pt-24">
         <SuccessStories
           onBack={() => navigate('/')}
           onEnroll={() => navigate('/register')}

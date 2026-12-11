@@ -1,5 +1,6 @@
 import React from 'react';
 import { MessageCircle, CalendarClock, Video, TrendingUp } from 'lucide-react';
+import SectionHeader from './ui/SectionHeader';
 
 const steps = [
   {
@@ -20,7 +21,7 @@ const steps = [
     number: '03',
     title: 'Attend the 60-Minute Trial',
     description:
-      'Your child joins a live 60-minute introductory session on Google Meet so we can assess their foundation and ensure a great tutor match.',
+      'Your child joins a live 60-minute introductory session on Google Meet so we can assess their foundation and ensure a strong tutor match.',
     icon: Video,
   },
   {
@@ -34,19 +35,14 @@ const steps = [
 
 const HowItWorks: React.FC = () => {
   return (
-    <section id="how-it-works" className="py-16 sm:py-24 bg-slate-50 px-4 sm:px-6 scroll-mt-20">
-      <div className="max-w-7xl mx-auto">
-        <div className="max-w-3xl mb-14 sm:mb-16">
-          <p className="text-indigo-700 font-bold tracking-[0.14em] uppercase text-base sm:text-lg mb-4">
-            How Jet Tutor Works
-          </p>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-[1.15] tracking-tight text-balance">
-            From your first message to confident weekly progress
-          </h2>
-          <p className="mt-5 text-lg sm:text-xl text-slate-700 font-medium leading-relaxed">
-            A straightforward four-step process built around busy international family schedules.
-          </p>
-        </div>
+    <section id="how-it-works" className="py-16 sm:py-24 bg-slate-50 border-y border-slate-200/80 scroll-mt-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHeader
+          kicker="How Jet Tutor Works"
+          title="From your first message to confident weekly progress"
+          description="A straightforward four-step process built around busy international family schedules."
+          className="mb-12 sm:mb-14"
+        />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {steps.map((step) => {
@@ -54,21 +50,21 @@ const HowItWorks: React.FC = () => {
             return (
               <div
                 key={step.number}
-                className="bg-white rounded-[2rem] p-7 border border-slate-200 flex flex-col justify-between hover:border-indigo-200 hover:shadow-lg transition-all"
+                className="bg-white rounded-2xl p-7 border border-slate-200/90 flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
-                      <Icon className="w-6 h-6" />
+                  <div className="flex items-center justify-between mb-5">
+                    <div className="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center">
+                      <Icon className="w-5 h-5" />
                     </div>
-                    <span className="text-lg font-black text-slate-500 tabular-nums">
-                      {step.number}
+                    <span className="text-base font-extrabold text-slate-500 tabular-nums">
+                      {step.number}.
                     </span>
                   </div>
-                  <h3 className="text-xl font-extrabold text-slate-900 mb-3 leading-snug">
+                  <h3 className="text-xl font-bold text-slate-900 mb-3 leading-snug">
                     {step.title}
                   </h3>
-                  <p className="text-slate-700 text-[17px] sm:text-lg leading-relaxed font-medium">
+                  <p className="text-slate-700 text-base leading-relaxed font-medium">
                     {step.description}
                   </p>
                 </div>

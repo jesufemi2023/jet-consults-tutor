@@ -7,7 +7,7 @@ const PartnershipsPage: React.FC = () => {
     <>
       <PageMeta
         title="Partnerships"
-        description="Partner with Jet Tutor by Jet Consults Academy. Explore prospective school partnerships, student referral partnerships, and educational programme collaborations."
+        description="Partner with Jet Tutor (Jet Consults Academy). Explore prospective school partnerships, student referral partnerships, and educational programme collaborations."
         path="/partnerships"
       />
 

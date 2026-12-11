@@ -47,10 +47,10 @@ const RegisterRouteView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
     <PageTransition pageKey="register">
       <PageMeta
         title="Enroll Now"
-        description="Register your child for live online 1-on-1 or small-group tutoring with Jet Tutor by Jet Consults Academy across STEM, Mathematics, Science, Coding, Early Literacy, and Languages."
+        description="Register your child for live online 1-on-1 or small-group tutoring with Jet Tutor across STEM, Mathematics, Science, Coding, Early Literacy, and Languages."
         path="/register"
       />
-      <div className="py-24 sm:py-32 px-6 bg-[#FAFAFB] min-h-screen">
+      <div className="bg-slate-50 min-h-screen pb-16">
         <RegistrationForm onBack={onBack} initialSubjects={initialSubjects} />
       </div>
     </PageTransition>
@@ -97,7 +97,7 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFAFB] selection:bg-indigo-600 selection:text-white font-sans antialiased text-slate-900 overflow-x-hidden flex flex-col">
+    <div className="min-h-screen bg-slate-50 selection:bg-indigo-700 selection:text-white font-sans antialiased text-slate-900 overflow-x-hidden flex flex-col">
       <ScrollToTop />
       <Navbar onBookFreeLesson={() => openIntroModal()} />
 
@@ -161,10 +161,10 @@ function App() {
               <PageTransition pageKey="study-plan">
                 <PageMeta
                   title="Free Study Plan Consultation"
-                  description="Generate a personalised learning roadmap for your child with Jet Tutor by Jet Consults Academy."
+                  description="Generate a personalised learning roadmap for your child with Jet Tutor."
                   path="/study-plan"
                 />
-                <div className="py-24 sm:py-32 px-6 bg-[#FAFAFB] min-h-screen">
+                <div className="pt-28 pb-20 px-4 sm:px-6 bg-slate-50 min-h-screen">
                   <ConsultationForm
                     onNavigate={handleLegacyNavigate}
                     onBookIntro={(prefill) => openIntroModal(prefill)}
@@ -179,10 +179,10 @@ function App() {
               <PageTransition pageKey="admin">
                 <PageMeta
                   title="Staff Portal"
-                  description="Admissions and partnerships management dashboard for Jet Tutor by Jet Consults Academy."
+                  description="Admissions and partnerships management dashboard for Jet Tutor."
                   path="/admin"
                 />
-                <div className="bg-[#FAFAFB] min-h-screen pt-32">
+                <div className="bg-slate-50 min-h-screen pt-20">
                   <AdminDashboard />
                 </div>
               </PageTransition>
@@ -200,13 +200,11 @@ function App() {
       </main>
 
       {/* Shared Footer */}
-      <footer className="bg-slate-900 text-slate-200 pt-24 pb-14 px-6 relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-slate-700 to-transparent" />
-
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16 relative z-10">
+      <footer className="bg-slate-900 border-t border-slate-800 text-slate-200 pt-16 sm:pt-20 pb-12 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12">
           <div className="md:col-span-5">
-            <Link to="/" className="inline-flex items-center gap-4 mb-6 group">
-              <div className="w-14 h-14 bg-indigo-600 rounded-2xl flex items-center justify-center p-2 shrink-0">
+            <Link to="/" className="inline-flex items-center gap-3.5 mb-5 group">
+              <div className="w-12 h-12 bg-indigo-600 rounded-xl flex items-center justify-center p-2 shrink-0 border border-indigo-500/40">
                 <img
                   src={BRANDING.logoUrl}
                   alt={BRANDING.fullName}
@@ -215,37 +213,36 @@ function App() {
                 />
               </div>
               <div>
-                <span className="text-3xl font-black text-white tracking-tight block leading-none">{BRANDING.name}</span>
-                <span className="text-sm font-bold text-indigo-200 tracking-wide block mt-1">{BRANDING.subtitle}</span>
+                <span className="text-2xl font-extrabold text-white tracking-tight block leading-none">{BRANDING.name}</span>
               </div>
             </Link>
-            <p className="text-slate-100 max-w-sm leading-relaxed font-normal text-lg mb-8">
-              Online STEM, Mathematics, Science, Coding, and Early Literacy programmes for Grades 1–12 and Pre-K–Grade 2, serving families and educational partners across the UK, Europe, USA, and Canada.
+            <p className="text-slate-300 max-w-sm leading-relaxed text-sm sm:text-base mb-7">
+              Online STEM, Mathematics, Science, Coding, and Early Literacy programmes for Grades 1–12 and Pre-K–Grade 2, operated by {BRANDING.parentOrg} for families and educational partners across the UK, Europe, USA, and Canada.
             </p>
-            <div className="space-y-4 mb-10">
-              <a href={`mailto:${CONTACT.email}`} className="flex items-center gap-4 text-slate-100 hover:text-white transition-colors group">
-                <div className="w-11 h-11 rounded-2xl bg-slate-800 flex items-center justify-center group-hover:bg-indigo-600 transition-colors">
-                  <Mail className="w-5 h-5 text-indigo-300 group-hover:text-white" />
+            <div className="space-y-3">
+              <a href={`mailto:${CONTACT.email}`} className="flex items-center gap-3.5 text-slate-200 hover:text-white transition-colors group">
+                <div className="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700/80 flex items-center justify-center group-hover:bg-indigo-600 group-hover:border-indigo-500 transition-colors shrink-0">
+                  <Mail className="w-4 h-4 text-indigo-300 group-hover:text-white" />
                 </div>
-                <span className="font-bold text-base sm:text-lg">{CONTACT.email}</span>
+                <span className="font-semibold text-sm sm:text-base">{CONTACT.email}</span>
               </a>
               <a
                 href={`https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent("Hello Jet Tutor! I'd like to know more about your tutoring programmes.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-4 text-slate-100 hover:text-white transition-colors group"
+                className="flex items-center gap-3.5 text-slate-200 hover:text-white transition-colors group"
               >
-                <div className="w-11 h-11 rounded-2xl bg-slate-800 flex items-center justify-center group-hover:bg-[#25D366] transition-colors">
-                  <Phone className="w-5 h-5 text-emerald-300 group-hover:text-white" />
+                <div className="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700/80 flex items-center justify-center group-hover:bg-emerald-600 group-hover:border-emerald-500 transition-colors shrink-0">
+                  <Phone className="w-4 h-4 text-emerald-300 group-hover:text-white" />
                 </div>
-                <span className="font-bold text-base sm:text-lg">{CONTACT.whatsappDisplay} (WhatsApp)</span>
+                <span className="font-semibold text-sm sm:text-base">{CONTACT.whatsappDisplay} (WhatsApp)</span>
               </a>
             </div>
           </div>
 
           <div className="md:col-span-3 lg:col-start-7">
-            <h4 className="font-black text-indigo-200 mb-6 uppercase text-sm sm:text-base tracking-[0.16em]">Explore Pages</h4>
-            <ul className="space-y-4 text-base sm:text-lg font-bold">
+            <h4 className="font-bold text-slate-400 mb-4 uppercase text-xs tracking-[0.14em]">Explore Pages</h4>
+            <ul className="space-y-2.5 text-sm sm:text-base font-medium text-slate-200">
               {[
                 { label: 'Home', to: '/' },
                 { label: 'About Us', to: '/about' },
@@ -257,10 +254,9 @@ function App() {
                 <li key={item.to}>
                   <Link
                     to={item.to}
-                    className="hover:text-indigo-300 transition-colors flex items-center gap-3"
+                    className="hover:text-indigo-300 transition-colors inline-block py-0.5"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0" />
-                    <span>{item.label}</span>
+                    {item.label}
                   </Link>
                 </li>
               ))}
@@ -268,8 +264,8 @@ function App() {
           </div>
 
           <div className="md:col-span-2">
-            <h4 className="font-black text-indigo-200 mb-6 uppercase text-sm sm:text-base tracking-[0.16em]">Subjects</h4>
-            <ul className="space-y-3.5 text-base font-bold text-slate-300">
+            <h4 className="font-bold text-slate-400 mb-4 uppercase text-xs tracking-[0.14em]">Subjects</h4>
+            <ul className="space-y-2.5 text-sm sm:text-base font-medium text-slate-300">
               {[
                 'Coding / Comp. Sci',
                 'Mathematics',
@@ -278,7 +274,7 @@ function App() {
                 'Yoruba & Igbo',
               ].map((subject) => (
                 <li key={subject}>
-                  <Link to="/programmes" className="hover:text-indigo-300 transition-colors block">
+                  <Link to="/programmes" className="hover:text-indigo-300 transition-colors inline-block py-0.5">
                     {subject}
                   </Link>
                 </li>
@@ -287,29 +283,29 @@ function App() {
           </div>
 
           <div className="md:col-span-2">
-            <h4 className="font-black text-indigo-200 mb-6 uppercase text-sm sm:text-base tracking-[0.16em]">Get Started</h4>
-            <ul className="space-y-4 text-base sm:text-lg font-bold">
+            <h4 className="font-bold text-slate-400 mb-4 uppercase text-xs tracking-[0.14em]">Get Started</h4>
+            <ul className="space-y-2.5 text-sm sm:text-base font-medium text-slate-200">
               <li>
                 <button
                   type="button"
                   onClick={() => openIntroModal()}
-                  className="hover:text-indigo-300 transition-colors text-left"
+                  className="hover:text-indigo-300 transition-colors text-left py-0.5"
                 >
                   Book a Free Lesson
                 </button>
               </li>
               <li>
-                <Link to="/register" className="hover:text-indigo-300 transition-colors block">
+                <Link to="/register" className="hover:text-indigo-300 transition-colors inline-block py-0.5">
                   Enroll Now
                 </Link>
               </li>
               <li>
-                <Link to="/study-plan" className="hover:text-indigo-300 transition-colors block">
+                <Link to="/study-plan" className="hover:text-indigo-300 transition-colors inline-block py-0.5">
                   Get a Study Plan
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-indigo-300 transition-colors block">
+                <Link to="/contact" className="hover:text-indigo-300 transition-colors inline-block py-0.5">
                   Schedule a Call
                 </Link>
               </li>
@@ -317,13 +313,13 @@ function App() {
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto mt-20 pt-10 border-t border-slate-800/60 flex flex-col sm:flex-row justify-between items-center gap-6 text-base font-bold tracking-wide text-slate-200">
-          <span>© {new Date().getFullYear()} {BRANDING.fullName}.</span>
-          <div className="flex flex-wrap items-center gap-8">
+        <div className="max-w-7xl mx-auto mt-14 pt-8 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm font-medium text-slate-400">
+          <span>© {new Date().getFullYear()} {BRANDING.name} · {BRANDING.parentOrg}.</span>
+          <div className="flex flex-wrap items-center gap-6">
             <button type="button" onClick={() => openIntroModal()} className="hover:text-white transition-colors">
               Book a Free Lesson
             </button>
-            <Link to="/admin" className="text-slate-400 hover:text-white transition-colors text-sm">
+            <Link to="/admin" className="hover:text-white transition-colors">
               Staff Portal
             </Link>
           </div>

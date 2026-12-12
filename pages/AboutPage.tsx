@@ -46,7 +46,7 @@ const AboutPage: React.FC<AboutPageProps> = ({ onBookIntro }) => {
               />
 
               <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-medium">
-                {BRANDING.name}, operated by {BRANDING.parentOrg}, is an online education provider delivering live instruction in STEM, Mathematics, Science, Coding, Languages, and Early Literacy via Google Meet. Serving students in Grades 1–12 and Early Literacy learners in Pre-K–Grade 2 across the UK, Europe, USA, Canada, and Nigeria, we pair academic mastery with study discipline and character mentorship.
+                {BRANDING.name}, operated by {BRANDING.parentOrg}, is an online education provider delivering live instruction in STEM, Mathematics, Science, Coding, Languages, and Early Literacy via Google Meet for Grades 1–12 and Early Literacy (Pre-K–Grade 2) across the UK, Europe, USA, Canada, and Nigeria. We align our lessons with each student&apos;s school curriculum and syllabus—reinforcing classroom learning, strengthening understanding, filling knowledge gaps, and helping every student develop the knowledge, confidence, and skills needed to excel academically.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
@@ -66,7 +66,7 @@ const AboutPage: React.FC<AboutPageProps> = ({ onBookIntro }) => {
                   </div>
                   <h2 className="font-bold text-slate-900 text-lg mb-1.5">Strong Foundations</h2>
                   <p className="text-slate-700 font-medium leading-relaxed text-base">
-                    Closing foundational gaps in STEM, coding, mathematics, science, and early literacy.
+                    Reinforcing classroom topics, filling knowledge gaps, and helping students achieve mastery in STEM, coding, mathematics, science, and early literacy.
                   </p>
                 </div>
               </div>

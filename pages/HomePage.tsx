@@ -68,7 +68,7 @@ const HomePage: React.FC<HomePageProps> = ({ onBookIntro }) => {
             <SectionHeader
               kicker={`Curriculum Overview · ${BRANDING.name}`}
               title="Focused online programmes built for measurable school progress"
-              description="Every monthly plan includes 8 live 60-minute Google Meet lessons (twice weekly), available in One-on-One or Small-Group (3–5 students) formats."
+              description="We align every lesson with your child's school curriculum and syllabus to reinforce classroom learning, fill knowledge gaps, and build topic mastery—delivered across 8 live 60-minute Google Meet lessons per month in 1-on-1 or Small-Group (3–5 students) formats."
             />
             <Link
               to="/programmes"

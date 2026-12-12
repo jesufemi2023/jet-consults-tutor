@@ -5,9 +5,9 @@ import { BRANDING } from '../constants';
 
 const features = [
   {
-    title: 'Curriculum Reinforcement',
+    title: 'School Curriculum & Syllabus Alignment',
     description:
-      'We work on what school teachers have already taught. No confusing new systems—just deeper understanding and better performance.',
+      "We align our lessons with each student's school curriculum and syllabus to reinforce classroom learning, fill knowledge gaps, and help students achieve mastery of the topics they are taught in school.",
     icon: BookOpen,
   },
   {
@@ -50,7 +50,7 @@ const Features: React.FC = () => {
           <SectionHeader
             kicker={`The ${BRANDING.name} Identity`}
             title="Our Values & Teaching Approach"
-            description="We offer more than just tutoring. We provide a structured support system that builds technical mastery and strong personal character, preparing students to thrive academically and contribute positively."
+            description="Our goal is to strengthen understanding, fill knowledge gaps, and ensure every student develops the knowledge, confidence, character, and skills needed to excel academically."
           />
         </div>
 

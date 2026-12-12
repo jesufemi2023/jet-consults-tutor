@@ -56,7 +56,7 @@ const Hero: React.FC<HeroProps> = ({
             </h1>
 
             <p className="text-lg sm:text-xl text-slate-700 font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
-              Jet Tutor provides live online STEM, Mathematics, Science, Coding and Early Literacy programmes for students in Grades 1–12, with Early Literacy for Pre-K–Grade 2—delivered via Google Meet in 1-on-1 and small-group classes.
+              We align our live Google Meet lessons with each student&apos;s school curriculum and syllabus—reinforcing classroom learning, filling knowledge gaps, and building confidence across STEM, Mathematics, Science, Coding, and Early Literacy (Grades 1–12 &amp; Pre-K–Grade 2).
             </p>
 
             {/* Primary & Secondary Actions */}

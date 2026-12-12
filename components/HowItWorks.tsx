@@ -21,7 +21,7 @@ const steps = [
     number: '03',
     title: 'Attend the 60-Minute Trial',
     description:
-      'Your child joins a live 60-minute introductory session on Google Meet so we can assess their foundation and ensure a strong tutor match.',
+      'Your child joins a live 60-minute introductory session on Google Meet so we can align with their school syllabus, spot any knowledge gaps, and ensure a strong tutor match.',
     icon: Video,
   },
   {

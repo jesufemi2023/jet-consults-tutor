@@ -250,7 +250,7 @@ const ProgramsSection: React.FC<ProgramsSectionProps> = ({
             as="h1"
             kicker="Our Curriculum"
             title="Comprehensive Academic Programmes"
-            description="Live online tutoring via Google Meet for Grades 1–12, plus Early Literacy for Ages 4–8 (Pre-K – Grade 2). Choose personalised 1-on-1 coaching or small-group classes of 3 to 5 students."
+            description="Lessons are aligned with each student's school curriculum and syllabus to reinforce classroom learning, close knowledge gaps, and build topic mastery—delivered live via Google Meet for Grades 1–12 and Early Literacy (Ages 4–8) in 1-on-1 or small-group classes (3–5 students)."
           />
           <div className="shrink-0">
             <p className="px-5 py-3.5 bg-white rounded-xl border border-slate-200/90 text-sm sm:text-base font-bold text-slate-900 tabular-nums">
